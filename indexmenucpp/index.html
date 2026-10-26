@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visualisasi Memori C++: Array 2D & Array of Structs</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        slate: {
+                            850: '#151e2e',
+                            950: '#090d16',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #090d16;
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #475569;
+        }
+
+        /* Glow & Highlight Animations */
+        .glow-cyan {
+            box-shadow: 0 0 18px rgba(6, 182, 212, 0.55), inset 0 0 8px rgba(6, 182, 212, 0.3);
+            border-color: #22d3ee !important;
+        }
+        .glow-amber {
+            box-shadow: 0 0 18px rgba(245, 158, 11, 0.55), inset 0 0 8px rgba(245, 158, 11, 0.3);
+            border-color: #fbbf24 !important;
+        }
+        .glow-emerald {
+            box-shadow: 0 0 18px rgba(16, 185, 129, 0.55), inset 0 0 8px rgba(16, 185, 129, 0.3);
+            border-color: #34d399 !important;
+        }
+        .glow-purple {
+            box-shadow: 0 0 18px rgba(168, 85, 247, 0.55), inset 0 0 8px rgba(168, 85, 247, 0.3);
+            border-color: #c084fc !important;
+        }
+        .glow-rose {
+            box-shadow: 0 0 20px rgba(244, 63, 94, 0.65), inset 0 0 10px rgba(244, 63, 94, 0.35);
+            border-color: #fb7185 !important;
+        }
+
+        /* SVG Animated Connector Line */
+        .connector-path {
+            stroke-dasharray: 8 6;
+            animation: dashMove 0.6s linear infinite;
+        }
+        @keyframes dashMove {
+            to {
+                stroke-dashoffset: -14;
+            }
+        }
+
+        .code-line {
+            transition: all 0.15s ease;
+        }
+        .code-line.active-line {
+            background: linear-gradient(90deg, rgba(6, 182, 212, 0.25) 0%, rgba(6, 182, 212, 0.03) 100%);
+            border-left: 3px solid #22d3ee;
+        }
+        .code-line.error-line {
+            background: linear-gradient(90deg, rgba(244, 63, 94, 0.3) 0%, rgba(244, 63, 94, 0.05) 100%);
+            border-left: 3px solid #fb7185;
+        }
+
+        .mem-box {
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans selection:bg-cyan-500/30 selection:text-cyan-200">
+
+    <!-- SVG Overlay for Dynamic Memory Pointers -->
+    <svg id="pointer-svg" class="fixed inset-0 pointer-events-none z-40 w-full h-full" style="overflow: visible;">
+        <defs>
+            <marker id="arrow-cyan" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#22d3ee" />
+            </marker>
+            <marker id="arrow-amber" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24" />
+            </marker>
+            <marker id="arrow-emerald" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399" />
+            </marker>
+            <marker id="arrow-rose" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#fb7185" />
+            </marker>
+        </defs>
+        <g id="svg-paths"></g>
+    </svg>
+
+    <!-- Top Navigation & Control Bar -->
+    <header class="sticky top-0 z-30 bg-slate-900/90 backdrop-blur-md border-b border-slate-800 px-4 py-3 shadow-lg">
+        <div class="max-w-[1600px] mx-auto flex flex-wrap items-center justify-between gap-4">
+            <!-- Title & Subtitle -->
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center shadow-lg shadow-cyan-500/20 font-mono font-bold text-lg text-white">
+                    C++
+                </div>
+                <div>
+                    <h1 class="text-base md:text-lg font-bold tracking-tight text-white flex items-center gap-2">
+                        Visualisasi Dereferensi Indeks & Atribut Struct
+                        <span class="hidden sm:inline-block text-[11px] font-mono uppercase px-2 py-0.5 rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">Step-by-Step</span>
+                    </h1>
+                    <p class="text-xs text-slate-400">Simulasi interaktif <code class="text-amber-300 font-mono">daftarMenu[kerangjang[i][0]].atribut</code></p>
+                </div>
+            </div>
+
+            <!-- Playback Controls -->
+            <div class="flex flex-wrap items-center gap-2 sm:gap-3 bg-slate-950/80 p-1.5 rounded-xl border border-slate-800">
+                <button id="btn-reset" title="Ulang dari Awal" class="px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-300 hover:text-white hover:bg-slate-800 transition flex items-center gap-1.5">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                    <span class="hidden md:inline">Reset</span>
+                </button>
+
+                <button id="btn-prev" title="Langkah Sebelumnya" class="px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-300 hover:text-white hover:bg-slate-800 disabled:opacity-40 transition flex items-center gap-1">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+                    <span>Prev</span>
+                </button>
+
+                <button id="btn-play" class="px-4 py-1.5 rounded-lg text-xs font-semibold bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white shadow-md shadow-cyan-500/20 transition flex items-center gap-1.5">
+                    <svg id="icon-play" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                    <svg id="icon-pause" class="w-4 h-4 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+                    <span id="text-play">Play</span>
+                </button>
+
+                <button id="btn-next" title="Langkah Berikutnya" class="px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-300 hover:text-white hover:bg-slate-800 disabled:opacity-40 transition flex items-center gap-1">
+                    <span>Next</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                </button>
+
+                <div class="h-5 w-[1px] bg-slate-800 mx-1"></div>
+
+                <!-- Speed Control -->
+                <div class="flex items-center gap-2 px-2">
+                    <span class="text-[11px] text-slate-400 font-mono">Kecepatan:</span>
+                    <input id="speed-slider" type="range" min="1" max="5" value="3" class="w-20 accent-cyan-400 cursor-pointer h-1.5 bg-slate-800 rounded-lg">
+                    <span id="speed-label" class="text-[11px] font-mono text-cyan-400 w-8">1.0x</span>
+                </div>
+            </div>
+
+            <!-- Memory Behavior Mode Toggle -->
+            <div class="flex items-center gap-2 bg-slate-950/90 p-1.5 rounded-xl border border-slate-800">
+                <span class="text-[11px] text-slate-400 pl-2 hidden xl:inline">Baris [2..9]:</span>
+                <button id="mode-real" class="px-2.5 py-1 rounded-lg text-xs font-medium transition bg-rose-500/20 text-rose-300 border border-rose-500/40 flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-rose-400 animate-pulse"></span>
+                    Real C++ (Garbage Value)
+                </button>
+                <button id="mode-safe" class="px-2.5 py-1 rounded-lg text-xs font-medium transition text-slate-400 hover:text-slate-200 border border-transparent flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                    Asumsi Inisialisasi 0
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Interactive Workspace -->
+    <main class="flex-1 max-w-[1600px] w-full mx-auto p-4 flex flex-col gap-4">
+
+        <!-- Live Expression Breakdown & Narrator Banner -->
+        <section class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 shadow-xl relative overflow-hidden">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <!-- Left: Step Narrator -->
+                <div class="flex-1 space-y-1.5">
+                    <div class="flex items-center gap-2.5">
+                        <span id="step-badge" class="px-2.5 py-0.5 text-xs font-mono font-bold rounded-md bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">
+                            Langkah 0 / 0
+                        </span>
+                        <span id="phase-badge" class="px-2.5 py-0.5 text-xs font-mono rounded-md bg-slate-800 text-slate-300">
+                            Siap Menjalankan Program
+                        </span>
+                        <!-- Quick Jump Buttons -->
+                        <div class="ml-auto lg:ml-2 flex items-center gap-1.5">
+                            <button id="btn-jump-loop0" class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700 transition">
+                                Lompat i=0
+                            </button>
+                            <button id="btn-jump-loop1" class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 transition">
+                                Lompat i=1
+                            </button>
+                            <button id="btn-jump-loop2" class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-rose-300 border border-slate-700 transition">
+                                Lompat i=2 (Bug!)
+                            </button>
+                        </div>
+                    </div>
+                    <p id="narrator-text" class="text-sm md:text-base text-slate-200 leading-relaxed font-medium">
+                        Klik tombol <strong class="text-cyan-400">Play</strong> atau <strong class="text-cyan-400">Next</strong> untuk memulai visualisasi eksekusi kode C++ langkah demi langkah.
+                    </p>
+                </div>
+
+                <!-- Right: Nested Index Dereference Inspector -->
+                <div class="lg:w-[540px] bg-slate-950 border border-slate-800/90 rounded-xl p-3 flex flex-col justify-center">
+                    <div class="flex items-center justify-between mb-1.5">
+                        <span class="text-[11px] font-mono uppercase tracking-wider text-slate-400">Pembedah Ekspresi (Expression Evaluator)</span>
+                        <span id="loop-i-indicator" class="text-xs font-mono px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-500/30">
+                            i = -
+                        </span>
+                    </div>
+                    <div id="expression-stages" class="font-mono text-xs sm:text-sm flex flex-wrap items-center gap-1.5 min-h-[36px] text-slate-400">
+                        <span>Menunggu ekspresi dieksekusi...</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3-Column Visualization Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+
+            <!-- COLUMN 1: C++ Source Code & Terminal Output (4 Cols) -->
+            <div class="lg:col-span-4 flex flex-col gap-4">
+                <!-- C++ Source Code Panel -->
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
+                    <div class="bg-slate-950 px-4 py-2.5 border-b border-slate-800 flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
+                            <span class="w-3 h-3 rounded-full bg-amber-500/80"></span>
+                            <span class="w-3 h-3 rounded-full bg-emerald-500/80"></span>
+                            <span class="ml-2 text-xs font-mono text-slate-300 font-semibold">main.cpp</span>
+                        </div>
+                        <span class="text-[11px] font-mono text-slate-500">C++17 Compiler Sim</span>
+                    </div>
+                    <div id="code-container" class="p-2 font-mono text-[11.5px] leading-[1.45] overflow-x-auto select-none">
+                        <!-- Populated dynamically via JS -->
+                    </div>
+                </div>
+
+                <!-- Standard Output (std::cout) Terminal -->
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-xl flex flex-col">
+                    <div class="bg-slate-950 px-4 py-2 border-b border-slate-800 flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                            <span class="text-xs font-mono font-semibold text-slate-200">Terminal Output (std::cout)</span>
+                        </div>
+                        <span class="text-[10px] font-mono text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">stdout</span>
+                    </div>
+                    <div id="terminal-output" class="p-3.5 bg-slate-950/90 font-mono text-xs text-emerald-300 min-h-[175px] max-h-[240px] overflow-y-auto space-y-1">
+                        <!-- Populated dynamically -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- COLUMN 2: 2D Array kerangjang[10][2] + Variable i (3 Cols) -->
+            <div class="lg:col-span-3 flex flex-col gap-4">
+                <!-- Loop Counter Variable Card -->
+                <div id="var-i-card" class="mem-box bg-slate-900 border border-slate-800 rounded-2xl p-3.5 shadow-xl flex items-center justify-between">
+                    <div>
+                        <span class="text-[10px] font-mono uppercase tracking-wider text-purple-400 block">Variabel Loop</span>
+                        <div class="font-mono text-sm font-bold text-white flex items-center gap-2">
+                            <span class="text-purple-400">int</span> i
+                        </div>
+                        <span class="text-[11px] text-slate-400">Penunjuk baris <code class="font-mono text-slate-300">kerangjang[i]</code></span>
+                    </div>
+                    <div id="var-i-box" class="w-12 h-12 rounded-xl bg-slate-950 border-2 border-slate-700 flex items-center justify-center font-mono text-lg font-bold text-purple-300">
+                        -
+                    </div>
+                </div>
+
+                <!-- 2D Array kerangjang[10][2] -->
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-xl">
+                    <div class="flex items-center justify-between mb-2">
+                        <div>
+                            <h2 class="text-sm font-bold text-white font-mono flex items-center gap-1.5">
+                                <span class="w-2.5 h-2.5 rounded-sm bg-amber-400 inline-block"></span>
+                                int kerangjang[10][2]
+                            </h2>
+                            <p class="text-[11px] text-slate-400">Array 2 Dimensi (10 Baris × 2 Kolom)</p>
+                        </div>
+                    </div>
+
+                    <!-- Column Header Legend -->
+                    <div class="grid grid-cols-12 gap-1.5 text-[10px] font-mono text-slate-400 bg-slate-950/90 p-2 rounded-lg border border-slate-800/80 mb-2 text-center">
+                        <div class="col-span-3 text-left pl-1">Baris</div>
+                        <div class="col-span-5 text-cyan-300 font-semibold" title="Menyimpan indeks untuk daftarMenu">[0] (Idx Menu)</div>
+                        <div class="col-span-4 text-emerald-300 font-semibold" title="Menyimpan jumlah pesanan">[1] (Qty)</div>
+                    </div>
+
+                    <!-- 10 Rows Container -->
+                    <div id="keranjang-grid" class="space-y-1.5">
+                        <!-- Populated via JS -->
+                    </div>
+
+                    <!-- C++ Memory Note -->
+                    <div id="uninit-warning" class="mt-3 p-2.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-[11px] text-rose-200 leading-relaxed">
+                        <div class="font-semibold text-rose-300 flex items-center gap-1 mb-0.5">
+                            <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                            <span>Catatan Penting C++:</span>
+                        </div>
+                        Hanya baris <code class="font-mono text-white">[0]</code> dan <code class="font-mono text-white">[1]</code> yang diisi nilai! Baris <code class="font-mono text-white">[2]..[9]</code> tidak diinisialisasi sehingga berisi <strong>Garbage Value</strong> (angka acak memori) yang memicu <em>Out-of-Bounds Array Access</em> saat loop mencapai <code class="font-mono">i = 2</code>.
+                    </div>
+                </div>
+            </div>
+
+            <!-- COLUMN 3: Array of Structs daftarMenu[5] (5 Cols) -->
+            <div class="lg:col-span-5 flex flex-col gap-4">
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-xl">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <div>
+                            <h2 class="text-sm font-bold text-white font-mono flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-sm bg-cyan-400 inline-block"></span>
+                                Menu daftarMenu[5]
+                            </h2>
+                            <p class="text-[11px] text-slate-400">Array 1D berisi 5 objek <code class="text-cyan-300 font-mono">struct Menu</code> (Indeks 0 s/d 4)</p>
+                        </div>
+                        <div class="flex items-center gap-2 text-[11px] font-mono">
+                            <span class="px-2 py-0.5 rounded bg-slate-950 border border-slate-800 text-slate-400">.id (int)</span>
+                            <span class="px-2 py-0.5 rounded bg-slate-950 border border-slate-800 text-cyan-300">.nama (string)</span>
+                            <span class="px-2 py-0.5 rounded bg-slate-950 border border-slate-800 text-amber-300">.harga (int)</span>
+                            <span class="px-2 py-0.5 rounded bg-slate-950 border border-slate-800 text-slate-400">.stok (int)</span>
+                        </div>
+                    </div>
+
+                    <!-- Struct Elements Container -->
+                    <div id="daftarmenu-grid" class="space-y-2.5">
+                        <!-- Populated via JS -->
+                    </div>
+
+                    <!-- Out of Bounds Visual Trap Target -->
+                    <div id="oob-menu-card" class="mt-3 p-3 rounded-xl border-2 border-dashed border-slate-800 bg-slate-950/60 transition-all duration-300 flex items-center justify-between opacity-50">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-lg bg-rose-500/20 border border-rose-500/40 flex items-center justify-center font-mono font-bold text-rose-400">
+                                [?]
+                            </div>
+                            <div>
+                                <div class="text-xs font-mono font-bold text-rose-400">daftarMenu[Indeks Di Luar 0..4]</div>
+                                <div class="text-[11px] text-slate-400">Area Memori Ilegal (Undefined Behavior / Segmentation Fault)</div>
+                            </div>
+                        </div>
+                        <span class="text-[11px] font-mono px-2 py-1 rounded bg-rose-500/20 text-rose-300 border border-rose-500/30">
+                            OUT OF BOUNDS
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Educational Concept Card: How Nested Indexing & Struct Member Access Works -->
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-xl">
+                    <h3 class="text-xs font-mono uppercase tracking-wider text-cyan-400 font-bold mb-2.5 flex items-center gap-1.5">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        Cara Membaca: daftarMenu[kerangjang[i][0]].nama
+                    </h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+                        <div class="bg-slate-950/80 border border-slate-800/80 rounded-xl p-2.5">
+                            <div class="font-mono text-purple-300 font-bold mb-1">1. Ambil Indeks Dalam</div>
+                            <p class="text-slate-400 text-[11px] leading-relaxed">
+                                Evaluasi <code class="text-amber-300 font-mono">kerangjang[i][0]</code> terlebih dahulu. Kolom <code class="font-mono">[0]</code> menyimpan nomor indeks menu yang dibeli.
+                            </p>
+                        </div>
+                        <div class="bg-slate-950/80 border border-slate-800/80 rounded-xl p-2.5">
+                            <div class="font-mono text-cyan-300 font-bold mb-1">2. Lompat ke Struct</div>
+                            <p class="text-slate-400 text-[11px] leading-relaxed">
+                                Nilai dari langkah 1 dipakai untuk memilih elemen <code class="text-cyan-300 font-mono">daftarMenu[idx]</code> pada array of structs.
+                            </p>
+                        </div>
+                        <div class="bg-slate-950/80 border border-slate-800/80 rounded-xl p-2.5">
+                            <div class="font-mono text-emerald-300 font-bold mb-1">3. Operator Titik (.)</div>
+                            <p class="text-slate-400 text-[11px] leading-relaxed">
+                                Operator dot (<code class="text-emerald-300 font-mono">.nama</code> atau <code class="text-emerald-300 font-mono">.harga</code>) mengambil nilai atribut spesifik dari objek <code class="font-mono">Menu</code> tersebut.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        // ============================================================================
+        // 1. DATA & SOURCE CODE DEFINITION
+        // ============================================================================
+        const cppCodeLines = [
+            { line: 1,  code: '#include <iostream>' },
+            { line: 2,  code: 'using namespace std;' },
+            { line: 3,  code: 'int main() {' },
+            { line: 4,  code: '    struct Menu { int id; string nama; int harga; int stok; };' },
+            { line: 5,  code: '    Menu daftarMenu[5] = {' },
+            { line: 6,  code: '        {1, "Nasi Goreng", 15000, 10},' },
+            { line: 7,  code: '        {2, "Mie Ayam",    12000, 8},' },
+            { line: 8,  code: '        {3, "Es Teh",       4000, 20},' },
+            { line: 9,  code: '        {4, "Kopi Hitam",   6000, 15},' },
+            { line: 10, code: '        {5, "Roti Bakar",  10000, 5}' },
+            { line: 11, code: '    };' },
+            { line: 12, code: '    int kerangjang[10][2];' },
+            { line: 13, code: '    kerangjang[0][0] = 0;' },
+            { line: 14, code: '    kerangjang[0][1] = 5;' },
+            { line: 15, code: '    kerangjang[1][0] = 2;' },
+            { line: 16, code: '    kerangjang[1][1] = 10;' },
+            { line: 17, code: '    cout << kerangjang[1][1] << endl;' },
+            { line: 18, code: '    for (int i = 0; i < 10; i++) {' },
+            { line: 19, code: '        cout << daftarMenu[kerangjang[i][0]].nama << " ";' },
+            { line: 20, code: '        cout << daftarMenu[kerangjang[i][0]].harga << " ";' },
+            { line: 21, code: '        cout << kerangjang[i][1];' },
+            { line: 22, code: '        cout << endl;' },
+            { line: 23, code: '    }' },
+            { line: 24, code: '}' }
+        ];
+
+        const initialDaftarMenu = [
+            { id: 1, nama: "Nasi Goreng", harga: 15000, stok: 10 },
+            { id: 2, nama: "Mie Ayam",    harga: 12000, stok: 8  },
+            { id: 3, nama: "Es Teh",      harga: 4000,  stok: 20 },
+            { id: 4, nama: "Kopi Hitam",  harga: 6000,  stok: 15 },
+            { id: 5, nama: "Roti Bakar",  harga: 10000, stok: 5  }
+        ];
+
+        // Garbage values for uninitialized stack memory in C++
+        const garbageValues = [
+            [0, 0],         // row 0 (will be set)
+            [0, 0],         // row 1 (will be set)
+            [4199040, 0],   // row 2
+            [-858993, 32767], // row 3
+            [184291, -42],  // row 4
+            [0, 6422280],   // row 5
+            [32766, 19283], // row 6
+            [-10293, 8821], // row 7
+            [748291, 0],    // row 8
+            [99123, -1]     // row 9
+        ];
+
+        let isRealCppMode = true; // true = Garbage values on rows 2..9, false = Zero-initialized
+        let steps = [];
+        let currentStepIndex = 0;
+        let playInterval = null;
+        let playbackSpeedMs = 1100;
+
+        // ============================================================================
+        // 2. STEP GENERATOR ENGINE
+        // ============================================================================
+        function buildSimulationSteps() {
+            const generatedSteps = [];
+            let terminalLines = [""];
+
+            const cloneTerminal = () => [...terminalLines];
+            const appendStdout = (text, newline = false) => {
+                terminalLines[terminalLines.length - 1] += text;
+                if (newline) terminalLines.push("");
+            };
+
+            // Track initialized state of kerangjang cells
+            let kState = Array.from({ length: 10 }, (_, r) => [
+                { val: isRealCppMode ? "?" : 0, init: !isRealCppMode },
+                { val: isRealCppMode ? "?" : 0, init: !isRealCppMode }
+            ]);
+
+            const cloneKState = () => kState.map(row => row.map(cell => ({ ...cell })));
+
+            // Step 0: Initial state
+            generatedSteps.push({
+                line: 3,
+                phase: "Awal Program",
+                iVal: null,
+                narrator: "Program dimulai dari fungsi <code class='text-cyan-300 font-mono'>main()</code>. Klik <strong>Next</strong> atau <strong>Play</strong> untuk melihat alokasi memori struct dan array.",
+                exprHTML: `<span class="text-slate-400">Menunggu eksekusi statement...</span>`,
+                kState: cloneKState(),
+                menuVisible: false,
+                keranjangVisible: false,
+                highlights: {},
+                arrows: [],
+                terminal: cloneTerminal()
+            });
+
+            // Step 1: Struct & daftarMenu[5] initialization
+            generatedSteps.push({
+                line: 5,
+                phase: "Inisialisasi Array of Structs",
+                iVal: null,
+                narrator: "Mendeklarasikan <code class='text-cyan-300 font-mono'>struct Menu</code> (berisi atribut <code class='font-mono'>.id</code>, <code class='font-mono'>.nama</code>, <code class='font-mono'>.harga</code>, <code class='font-mono'>.stok</code>) dan mengisi array <code class='text-cyan-300 font-mono'>daftarMenu[5]</code> pada indeks 0 sampai 4.",
+                exprHTML: `<span class="text-cyan-300">Menu daftarMenu[5]</span> <span class="text-slate-500">=</span> <span class="text-emerald-300">{ {1, "Nasi Goreng"...}, ... }</span>`,
+                kState: cloneKState(),
+                menuVisible: true,
+                keranjangVisible: false,
+                highlights: { allMenu: true },
+                arrows: [],
+                terminal: cloneTerminal()
+            });
+
+            // Step 2: Declare int kerangjang[10][2]
+            generatedSteps.push({
+                line: 12,
+                phase: "Deklarasi Array 2D",
+                iVal: null,
+                narrator: isRealCppMode
+                    ? "Alokasi array 2D <code class='text-amber-300 font-mono'>int kerangjang[10][2]</code>. Karena dideklarasikan tanpa <code class='font-mono'>= {0}</code> di C++, seluruh 10 baris awalnya berisi <strong>Garbage Value</strong> (nilai acak sisa memori)."
+                    : "Alokasi array 2D <code class='text-amber-300 font-mono'>int kerangjang[10][2]</code> (Mode Aman: diasumsikan semua elemen bernilai awal <code class='font-mono'>0</code>).",
+                exprHTML: `<span class="text-amber-300">int kerangjang[10][2];</span> <span class="text-slate-500">// 10 baris x 2 kolom</span>`,
+                kState: cloneKState(),
+                menuVisible: true,
+                keranjangVisible: true,
+                highlights: {},
+                arrows: [],
+                terminal: cloneTerminal()
+            });
+
+            // Step 3: kerangjang[0][0] = 0
+            kState[0][0] = { val: 0, init: true };
+            generatedSteps.push({
+                line: 13,
+                phase: "Pengisian Indeks Array 2D",
+                iVal: null,
+                narrator: "Mengisi <code class='text-amber-300 font-mono'>kerangjang[0][0] = 0</code>. Artinya pesanan baris ke-0 menunjuk ke <code class='text-cyan-300 font-mono'>daftarMenu[0]</code> (Nasi Goreng).",
+                exprHTML: `<span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">kerangjang[0][0]</span> <span class="text-slate-400">&larr;</span> <span class="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 font-bold">0</span> <span class="text-xs text-slate-400 ml-1">(Indeks Menu: Nasi Goreng)</span>`,
+                kState: cloneKState(),
+                menuVisible: true,
+                keranjangVisible: true,
+                highlights: { kCell: [0, 0], menuCard: 0 },
+                arrows: [{ from: 'k-cell-0-0', to: 'menu-card-0', color: 'cyan' }],
+                terminal: cloneTerminal()
+            });
+
+            // Step 4: kerangjang[0][1] = 5
+            kState[0][1] = { val: 5, init: true };
+            generatedSteps.push({
+                line: 14,
+                phase: "Pengisian Indeks Array 2D",
+                iVal: null,
+                narrator: "Mengisi <code class='text-amber-300 font-mono'>kerangjang[0][1] = 5</code>. Kolom <code class='font-mono'>[1]</code> digunakan untuk menyimpan jumlah porsi (Quantity = 5).",
+                exprHTML: `<span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">kerangjang[0][1]</span> <span class="text-slate-400">&larr;</span> <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold">5</span> <span class="text-xs text-slate-400 ml-1">(Jumlah Pesanan)</span>`,
+                kState: cloneKState(),
+                menuVisible: true,
+                keranjangVisible: true,
+                highlights: { kCell: [0, 1] },
+                arrows: [],
+                terminal: cloneTerminal()
+            });
+
+            // Step 5: kerangjang[1][0] = 2
+            kState[1][0] = { val: 2, init: true };
+            generatedSteps.push({
+                line: 15,
+                phase: "Pengisian Indeks Array 2D",
+                iVal: null,
+                narrator: "Mengisi <code class='text-amber-300 font-mono'>kerangjang[1][0] = 2</code>. Pesanan baris ke-1 menunjuk ke <code class='text-cyan-300 font-mono'>daftarMenu[2]</code> (Es Teh).",
+                exprHTML: `<span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">kerangjang[1][0]</span> <span class="text-slate-400">&larr;</span> <span class="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 font-bold">2</span> <span class="text-xs text-slate-400 ml-1">(Indeks Menu: Es Teh)</span>`,
+                kState: cloneKState(),
+                menuVisible: true,
+                keranjangVisible: true,
+                highlights: { kCell: [1, 0], menuCard: 2 },
+                arrows: [{ from: 'k-cell-1-0', to: 'menu-card-2', color: 'cyan' }],
+                terminal: cloneTerminal()
+            });
+
+            // Step 6: kerangjang[1][1] = 10
+            kState[1][1] = { val: 10, init: true };
+            generatedSteps.push({
+                line: 16,
+                phase: "Pengisian Indeks Array 2D",
+                iVal: null,
+                narrator: "Mengisi <code class='text-amber-300 font-mono'>kerangjang[1][1] = 10</code>. Menyimpan jumlah pesanan untuk baris ke-1 sebanyak 10.",
+                exprHTML: `<span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">kerangjang[1][1]</span> <span class="text-slate-400">&larr;</span> <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold">10</span> <span class="text-xs text-slate-400 ml-1">(Jumlah Pesanan)</span>`,
+                kState: cloneKState(),
+                menuVisible: true,
+                keranjangVisible: true,
+                highlights: { kCell: [1, 1] },
+                arrows: [],
+                terminal: cloneTerminal()
+            });
+
+            // Step 7: cout << kerangjang[1][1] << endl;
+            appendStdout("10", true);
+            generatedSteps.push({
+                line: 17,
+                phase: "Akses Langsung Array 2D",
+                iVal: null,
+                narrator: "Mencetak langsung nilai <code class='text-amber-300 font-mono'>kerangjang[1][1]</code> (baris indeks 1, kolom indeks 1) yaitu <strong>10</strong> ke layar terminal disertai baris baru (<code class='font-mono'>endl</code>).",
+                exprHTML: `<span class="text-slate-400">cout &lt;&lt;</span> <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">kerangjang[1][1]</span> <span class="text-slate-400">&rarr;</span> <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold">10</span>`,
+                kState: cloneKState(),
+                menuVisible: true,
+                keranjangVisible: true,
+                highlights: { kCell: [1, 1], terminalPulse: true },
+                arrows: [{ from: 'k-cell-1-1', to: 'terminal-output', color: 'emerald' }],
+                terminal: cloneTerminal()
+            });
+
+            // Loop i = 0 to 9
+            for (let i = 0; i < 10; i++) {
+                const isUninitRow = i >= 2 && isRealCppMode;
+                const menuIdx = isUninitRow ? garbageValues[i][0] : kState[i][0].val;
+                const qtyVal = isUninitRow ? garbageValues[i][1] : kState[i][1].val;
+                const isValidMenuIdx = menuIdx >= 0 && menuIdx < 5;
+
+                // Reveal actual garbage numbers when accessed in Real C++ mode
+                if (isUninitRow) {
+                    kState[i][0] = { val: menuIdx, init: false, garbageRevealed: true };
+                    kState[i][1] = { val: qtyVal, init: false, garbageRevealed: true };
+                }
+
+                // Loop Header Step
+                generatedSteps.push({
+                    line: 18,
+                    phase: `Iterasi Loop (i = ${i})`,
+                    iVal: i,
+                    narrator: i < 2
+                        ? `Memasuki perulangan <code class='text-purple-300 font-mono'>for</code> dengan <code class='text-purple-300 font-mono'>i = ${i}</code> (kondisi <code class='font-mono'>${i} &lt; 10</code> bernilai <strong>true</strong>). Menunjuk ke baris <code class='text-amber-300 font-mono'>kerangjang[${i}]</code>.`
+                        : (isRealCppMode
+                            ? `⚠️ <strong>PERINGATAN (i = ${i}):</strong> Loop tetap berjalan sampai <code class='font-mono'>i &lt; 10</code>, padahal baris <code class='text-rose-300 font-mono'>kerangjang[${i}]</code> belum pernah diisi nilai!`
+                            : `Iterasi <code class='text-purple-300 font-mono'>i = ${i}</code>. Pada mode aman (inisialisasi 0), baris <code class='font-mono'>kerangjang[${i}]</code> berisi indeks <code class='font-mono'>0</code> dan jumlah <code class='font-mono'>0</code>.`),
+                    exprHTML: `<span class="px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-500/30">i = ${i}</span> <span class="text-slate-400">&rarr;</span> <span class="text-emerald-400">${i} &lt; 10 (True)</span>`,
+                    kState: cloneKState(),
+                    menuVisible: true,
+                    keranjangVisible: true,
+                    highlights: { varI: true, kRow: i, errorState: isUninitRow },
+                    arrows: [{ from: 'var-i-box', to: `k-row-${i}`, color: isUninitRow ? 'rose' : 'amber' }],
+                    terminal: cloneTerminal()
+                });
+
+                // Detailed Breakdown for i = 0, i = 1, and i = 2
+                if (i <= 2) {
+                    // Sub-step A: Evaluate inner index kerangjang[i][0]
+                    generatedSteps.push({
+                        line: 19,
+                        phase: `Evaluasi Indeks Dalam [i=${i}]`,
+                        iVal: i,
+                        narrator: isValidMenuIdx
+                            ? `<strong>Langkah 1 (Indeks Dalam):</strong> Membaca nilai <code class='text-amber-300 font-mono'>kerangjang[${i}][0]</code>. Nilainya adalah <strong>${menuIdx}</strong>, yang akan digunakan sebagai indeks untuk <code class='text-cyan-300 font-mono'>daftarMenu[${menuIdx}]</code>.`
+                            : `🚨 <strong>Langkah 1 (Garbage Index!):</strong> Membaca <code class='text-rose-300 font-mono'>kerangjang[${i}][0]</code> yang berisi nilai sampah memori <strong>${menuIdx}</strong>!`,
+                        exprHTML: `
+                            <span class="text-slate-400">daftarMenu[</span>
+                            <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 font-bold">kerangjang[${i}][0] &rarr; ${menuIdx}</span>
+                            <span class="text-slate-400">].nama</span>
+                        `,
+                        kState: cloneKState(),
+                        menuVisible: true,
+                        keranjangVisible: true,
+                        highlights: {
+                            varI: true,
+                            kCell: [i, 0],
+                            menuCard: isValidMenuIdx ? menuIdx : 'oob',
+                            errorState: !isValidMenuIdx
+                        },
+                        arrows: [
+                            { from: 'var-i-box', to: `k-cell-${i}-0`, color: 'amber' },
+                            { from: `k-cell-${i}-0`, to: isValidMenuIdx ? `menu-card-${menuIdx}` : 'oob-menu-card', color: isValidMenuIdx ? 'cyan' : 'rose' }
+                        ],
+                        terminal: cloneTerminal()
+                    });
+                }
+
+                // Step: Execute cout << daftarMenu[kerangjang[i][0]].nama << " ";
+                const namaResult = isValidMenuIdx ? initialDaftarMenu[menuIdx].nama : "<GARBAGE_MEMORY / SEGFAULT>";
+                appendStdout(namaResult + " ", false);
+
+                generatedSteps.push({
+                    line: 19,
+                    phase: `Akses Atribut .nama [i=${i}]`,
+                    iVal: i,
+                    narrator: isValidMenuIdx
+                        ? `<strong>Akses Struct (.nama):</strong> Dari <code class='text-cyan-300 font-mono'>daftarMenu[${menuIdx}]</code>, operator titik (<code class='text-emerald-300 font-mono'>.nama</code>) mengambil string <strong>"${namaResult}"</strong> dan mencetaknya ke terminal.`
+                        : `💥 <strong>Out-of-Bounds Access!</strong> Mengakses <code class='text-rose-300 font-mono'>daftarMenu[${menuIdx}].nama</code> melompat keluar batas array <code class='font-mono'>[0..4]</code>. Program C++ bisa langsung crash (<em>Segmentation Fault</em>) atau mencetak karakter rusak!`,
+                    exprHTML: isValidMenuIdx
+                        ? `<span class="text-slate-400">daftarMenu[</span><span class="text-amber-300">${menuIdx}</span><span class="text-slate-400">]</span><span class="px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 font-bold">.nama</span> <span class="text-slate-400">&rarr;</span> <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold">"${namaResult}"</span>`
+                        : `<span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/40 font-bold">daftarMenu[${menuIdx}].nama &rarr; UNDEFINED BEHAVIOR!</span>`,
+                    kState: cloneKState(),
+                    menuVisible: true,
+                    keranjangVisible: true,
+                    highlights: {
+                        kCell: [i, 0],
+                        menuCard: isValidMenuIdx ? menuIdx : 'oob',
+                        menuAttr: isValidMenuIdx ? { idx: menuIdx, attr: 'nama' } : null,
+                        terminalPulse: true,
+                        errorState: !isValidMenuIdx
+                    },
+                    arrows: [
+                        { from: `k-cell-${i}-0`, to: isValidMenuIdx ? `menu-attr-${menuIdx}-nama` : 'oob-menu-card', color: isValidMenuIdx ? 'cyan' : 'rose' }
+                    ],
+                    terminal: cloneTerminal()
+                });
+
+                // Step: Execute cout << daftarMenu[kerangjang[i][0]].harga << " ";
+                const hargaResult = isValidMenuIdx ? initialDaftarMenu[menuIdx].harga : "???";
+                appendStdout(hargaResult + " ", false);
+
+                generatedSteps.push({
+                    line: 20,
+                    phase: `Akses Atribut .harga [i=${i}]`,
+                    iVal: i,
+                    narrator: isValidMenuIdx
+                        ? `<strong>Akses Struct (.harga):</strong> Mengambil nilai <code class='text-amber-300 font-mono'>kerangjang[${i}][0]</code> (${menuIdx}) &rarr; lompat ke <code class='text-cyan-300 font-mono'>daftarMenu[${menuIdx}]</code> &rarr; ambil atribut <code class='text-amber-300 font-mono'>.harga</code> bernilai <strong>${hargaResult}</strong>.`
+                        : `💥 <strong>Out-of-Bounds Access!</strong> Mencoba membaca atribut <code class='text-rose-300 font-mono'>.harga</code> dari indeks tidak valid <code class='font-mono'>daftarMenu[${menuIdx}]</code>.`,
+                    exprHTML: isValidMenuIdx
+                        ? `<span class="text-slate-400">daftarMenu[</span><span class="text-amber-300">${menuIdx}</span><span class="text-slate-400">]</span><span class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 font-bold">.harga</span> <span class="text-slate-400">&rarr;</span> <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold">${hargaResult}</span>`
+                        : `<span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/40 font-bold">daftarMenu[${menuIdx}].harga &rarr; GARBAGE (${hargaResult})</span>`,
+                    kState: cloneKState(),
+                    menuVisible: true,
+                    keranjangVisible: true,
+                    highlights: {
+                        kCell: [i, 0],
+                        menuCard: isValidMenuIdx ? menuIdx : 'oob',
+                        menuAttr: isValidMenuIdx ? { idx: menuIdx, attr: 'harga' } : null,
+                        terminalPulse: true,
+                        errorState: !isValidMenuIdx
+                    },
+                    arrows: [
+                        { from: `k-cell-${i}-0`, to: isValidMenuIdx ? `menu-attr-${menuIdx}-harga` : 'oob-menu-card', color: isValidMenuIdx ? 'amber' : 'rose' }
+                    ],
+                    terminal: cloneTerminal()
+                });
+
+                // Step: Execute cout << kerangjang[i][1]; and cout << endl;
+                appendStdout(String(qtyVal), true);
+
+                generatedSteps.push({
+                    line: 21,
+                    phase: `Akses Jumlah Pesanan [i=${i}]`,
+                    iVal: i,
+                    narrator: isUninitRow
+                        ? `Membaca kolom kedua <code class='text-rose-300 font-mono'>kerangjang[${i}][1]</code> yang belum diinisialisasi (berisi angka acak <strong>${qtyVal}</strong>) lalu ganti baris (<code class='font-mono'>endl</code>).`
+                        : `Membaca kolom kedua <code class='text-emerald-300 font-mono'>kerangjang[${i}][1]</code> untuk mencetak jumlah pesanan (<strong>${qtyVal}</strong>) lalu ganti baris (<code class='font-mono'>endl</code>).`,
+                    exprHTML: `<span class="text-slate-400">cout &lt;&lt;</span> <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-bold">kerangjang[${i}][1]</span> <span class="text-slate-400">&rarr;</span> <span class="font-bold text-white">${qtyVal}</span>`,
+                    kState: cloneKState(),
+                    menuVisible: true,
+                    keranjangVisible: true,
+                    highlights: {
+                        kCell: [i, 1],
+                        terminalPulse: true,
+                        errorState: isUninitRow
+                    },
+                    arrows: [
+                        { from: `k-cell-${i}-1`, to: 'terminal-output', color: isUninitRow ? 'rose' : 'emerald' }
+                    ],
+                    terminal: cloneTerminal()
+                });
+            }
+
+            // Final step
+            generatedSteps.push({
+                line: 24,
+                phase: "Selesai",
+                iVal: 10,
+                narrator: "Perulangan berhenti karena <code class='font-mono'>i = 10</code> (<code class='font-mono'>10 &lt; 10</code> bernilai <strong>false</strong>). Program selesai dieksekusi!",
+                exprHTML: `<span class="text-emerald-400 font-bold">Program Selesai (return 0)</span>`,
+                kState: cloneKState(),
+                menuVisible: true,
+                keranjangVisible: true,
+                highlights: {},
+                arrows: [],
+                terminal: cloneTerminal()
+            });
+
+            return generatedSteps;
+        }
+
+        // ============================================================================
+        // 3. DOM RENDERING FUNCTIONS
+        // ============================================================================
+        function renderCodePanel() {
+            const container = document.getElementById('code-container');
+            container.innerHTML = cppCodeLines.map(item => `
+                <div id="code-line-${item.line}" class="code-line px-2 py-0.5 rounded flex items-center gap-3">
+                    <span class="w-5 text-right text-slate-600 select-none">${item.line}</span>
+                    <pre class="text-slate-300 whitespace-pre">${escapeHtml(item.code)}</pre>
+                </div>
+            `).join('');
+        }
+
+        function renderDaftarMenuCards() {
+            const grid = document.getElementById('daftarmenu-grid');
+            grid.innerHTML = initialDaftarMenu.map((item, idx) => `
+                <div id="menu-card-${idx}" class="mem-box bg-slate-950/90 border border-slate-800 rounded-xl p-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <!-- Index Badge -->
+                    <div class="flex items-center gap-2.5 min-w-[135px]">
+                        <div class="w-8 h-8 rounded-lg bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center font-mono font-bold text-xs text-cyan-300 shrink-0">
+                            [${idx}]
+                        </div>
+                        <div>
+                            <div class="text-[10px] font-mono text-slate-500">daftarMenu[${idx}]</div>
+                            <div class="text-xs font-mono font-semibold text-slate-200">struct Menu</div>
+                        </div>
+                    </div>
+
+                    <!-- 4 Struct Attributes -->
+                    <div class="grid grid-cols-4 gap-1.5 flex-1 font-mono">
+                        <div id="menu-attr-${idx}-id" class="mem-box bg-slate-900 border border-slate-800 rounded-lg px-2 py-1 text-center">
+                            <span class="text-[9px] text-slate-500 block">.id</span>
+                            <span class="text-xs text-slate-300 font-semibold">${item.id}</span>
+                        </div>
+                        <div id="menu-attr-${idx}-nama" class="mem-box col-span-1 sm:col-span-1 bg-slate-900 border border-slate-800 rounded-lg px-2 py-1 text-center overflow-hidden">
+                            <span class="text-[9px] text-cyan-400/80 block">.nama</span>
+                            <span class="text-[11px] text-cyan-200 font-semibold truncate block" title="${item.nama}">"${item.nama}"</span>
+                        </div>
+                        <div id="menu-attr-${idx}-harga" class="mem-box bg-slate-900 border border-slate-800 rounded-lg px-2 py-1 text-center">
+                            <span class="text-[9px] text-amber-400/80 block">.harga</span>
+                            <span class="text-xs text-amber-200 font-semibold">${item.harga}</span>
+                        </div>
+                        <div id="menu-attr-${idx}-stok" class="mem-box bg-slate-900 border border-slate-800 rounded-lg px-2 py-1 text-center">
+                            <span class="text-[9px] text-slate-500 block">.stok</span>
+                            <span class="text-xs text-slate-300 font-semibold">${item.stok}</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderKeranjangGrid(kState, highlights = {}) {
+            const grid = document.getElementById('keranjang-grid');
+            grid.innerHTML = kState.map((row, rIdx) => {
+                const isRowHighlighted = highlights.kRow === rIdx;
+                const isCell0Highlighted = highlights.kCell && highlights.kCell[0] === rIdx && highlights.kCell[1] === 0;
+                const isCell1Highlighted = highlights.kCell && highlights.kCell[0] === rIdx && highlights.kCell[1] === 1;
+
+                const cell0 = row[0];
+                const cell1 = row[1];
+
+                const cell0Style = isCell0Highlighted
+                    ? (highlights.errorState ? 'glow-rose bg-rose-950/60 text-rose-200' : 'glow-amber bg-amber-950/50 text-amber-200')
+                    : (cell0.init ? 'bg-slate-900 border-slate-700 text-cyan-300' : 'bg-slate-950/60 border-slate-800/80 text-rose-400/70');
+
+                const cell1Style = isCell1Highlighted
+                    ? (highlights.errorState ? 'glow-rose bg-rose-950/60 text-rose-200' : 'glow-emerald bg-emerald-950/50 text-emerald-200')
+                    : (cell1.init ? 'bg-slate-900 border-slate-700 text-emerald-300' : 'bg-slate-950/60 border-slate-800/80 text-rose-400/70');
+
+                return `
+                    <div id="k-row-${rIdx}" class="mem-box grid grid-cols-12 gap-1.5 items-center p-1 rounded-lg border ${isRowHighlighted ? 'border-purple-500/60 bg-purple-500/10' : 'border-transparent'}">
+                        <div class="col-span-3 font-mono text-xs pl-1.5 flex items-center gap-1">
+                            <span class="text-slate-500">[</span>
+                            <span class="${rIdx < 2 ? 'text-amber-300 font-bold' : 'text-slate-400'}">${rIdx}</span>
+                            <span class="text-slate-500">]</span>
+                        </div>
+                        <div id="k-cell-${rIdx}-0" class="mem-box col-span-5 border rounded-md py-1 px-2 font-mono text-xs font-bold text-center ${cell0Style}">
+                            ${cell0.val}
+                        </div>
+                        <div id="k-cell-${rIdx}-1" class="mem-box col-span-4 border rounded-md py-1 px-2 font-mono text-xs font-bold text-center ${cell1Style}">
+                            ${cell1.val}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // ============================================================================
+        // 4. APPLY STEP TO UI & DRAW SVG POINTER ARROWS
+        // ============================================================================
+        function renderCurrentStep() {
+            const step = steps[currentStepIndex];
+            if (!step) return;
+
+            // Update Badges & Narrator
+            document.getElementById('step-badge').textContent = `Langkah ${currentStepIndex} / ${steps.length - 1}`;
+            const phaseBadge = document.getElementById('phase-badge');
+            phaseBadge.textContent = step.phase;
+            phaseBadge.className = `px-2.5 py-0.5 text-xs font-mono rounded-md ${
+                step.highlights.errorState
+                    ? 'bg-rose-500/20 text-rose-300 border border-rose-500/40'
+                    : 'bg-slate-800 text-slate-300'
+            }`;
+
+            document.getElementById('narrator-text').innerHTML = step.narrator;
+            document.getElementById('expression-stages').innerHTML = step.exprHTML;
+
+            // Update Loop Variable i
+            const varIBox = document.getElementById('var-i-box');
+            const varICard = document.getElementById('var-i-card');
+            const loopIndicator = document.getElementById('loop-i-indicator');
+
+            varIBox.textContent = step.iVal !== null ? step.iVal : '-';
+            loopIndicator.textContent = `i = ${step.iVal !== null ? step.iVal : '-'}`;
+
+            if (step.highlights.varI) {
+                varICard.classList.add('glow-purple');
+                varIBox.classList.add('border-purple-400', 'bg-purple-950/50');
+            } else {
+                varICard.classList.remove('glow-purple');
+                varIBox.classList.remove('border-purple-400', 'bg-purple-950/50');
+            }
+
+            // Highlight Active C++ Line
+            document.querySelectorAll('.code-line').forEach(el => {
+                el.classList.remove('active-line', 'error-line');
+            });
+            const activeCodeEl = document.getElementById(`code-line-${step.line}`);
+            if (activeCodeEl) {
+                activeCodeEl.classList.add(step.highlights.errorState ? 'error-line' : 'active-line');
+            }
+
+            // Render 2D Array kerangjang
+            renderKeranjangGrid(step.kState, step.highlights);
+
+            // Highlight daftarMenu Cards & Attributes
+            for (let idx = 0; idx < 5; idx++) {
+                const card = document.getElementById(`menu-card-${idx}`);
+                card.classList.remove('glow-cyan', 'glow-amber', 'glow-emerald');
+                if (step.highlights.allMenu || step.highlights.menuCard === idx) {
+                    card.classList.add('glow-cyan');
+                }
+
+                ['id', 'nama', 'harga', 'stok'].forEach(attr => {
+                    const attrEl = document.getElementById(`menu-attr-${idx}-${attr}`);
+                    attrEl.classList.remove('glow-cyan', 'glow-amber', 'glow-emerald', 'scale-105');
+                });
+            }
+
+            if (step.highlights.menuAttr) {
+                const { idx, attr } = step.highlights.menuAttr;
+                const attrEl = document.getElementById(`menu-attr-${idx}-${attr}`);
+                if (attrEl) {
+                    attrEl.classList.add(attr === 'nama' ? 'glow-cyan' : 'glow-amber', 'scale-105');
+                }
+            }
+
+            // Out of Bounds Trap Card
+            const oobCard = document.getElementById('oob-menu-card');
+            if (step.highlights.menuCard === 'oob') {
+                oobCard.classList.remove('opacity-50', 'border-slate-800');
+                oobCard.classList.add('opacity-100', 'glow-rose', 'bg-rose-950/40');
+            } else {
+                oobCard.classList.add('opacity-50', 'border-slate-800');
+                oobCard.classList.remove('opacity-100', 'glow-rose', 'bg-rose-950/40');
+            }
+
+            // Render Terminal Output
+            const termEl = document.getElementById('terminal-output');
+            termEl.innerHTML = step.terminal.map((line, idx) => {
+                const isLast = idx === step.terminal.length - 1;
+                const isGarbageLine = line.includes('GARBAGE') || line.includes('???');
+                return `<div class="flex items-start gap-2 ${isGarbageLine ? 'text-rose-400 font-semibold' : 'text-emerald-300'}">
+                    <span class="text-slate-600 select-none">${idx + 1}&gt;</span>
+                    <span class="break-all">${escapeHtml(line)}${isLast ? '<span class="inline-block w-2 h-3.5 bg-emerald-400 ml-0.5 animate-pulse align-middle"></span>' : ''}</span>
+                </div>`;
+            }).join('');
+            termEl.scrollTop = termEl.scrollHeight;
+
+            // Update Prev/Next button states
+            document.getElementById('btn-prev').disabled = currentStepIndex === 0;
+            document.getElementById('btn-next').disabled = currentStepIndex === steps.length - 1;
+
+            // Draw SVG Connector Arrows
+            requestAnimationFrame(() => drawPointerArrows(step.arrows));
+        }
+
+        function drawPointerArrows(arrows) {
+            const svgGroup = document.getElementById('svg-paths');
+            svgGroup.innerHTML = '';
+            if (!arrows || arrows.length === 0) return;
+
+            const colorHexMap = {
+                cyan: '#22d3ee',
+                amber: '#fbbf24',
+                emerald: '#34d399',
+                rose: '#fb7185'
+            };
+
+            arrows.forEach(arrow => {
+                const fromEl = document.getElementById(arrow.from);
+                const toEl = document.getElementById(arrow.to);
+                if (!fromEl || !toEl) return;
+
+                const r1 = fromEl.getBoundingClientRect();
+                const r2 = toEl.getBoundingClientRect();
+
+                // Determine start and end coordinates
+                const startX = r1.right - 4;
+                const startY = r1.top + r1.height / 2;
+
+                let endX = r2.left + 4;
+                let endY = r2.top + r2.height / 2;
+
+                // If target is to the left or directly below
+                if (r2.left < r1.left) {
+                    endX = r2.right - 4;
+                }
+
+                const deltaX = Math.abs(endX - startX);
+                const ctrlOffset = Math.max(deltaX * 0.45, 50);
+
+                const c1X = startX + (r2.left >= r1.left ? ctrlOffset : -ctrlOffset);
+                const c1Y = startY;
+                const c2X = endX - (r2.left >= r1.left ? ctrlOffset : -ctrlOffset);
+                const c2Y = endY;
+
+                const pathData = `M ${startX} ${startY} C ${c1X} ${c1Y}, ${c2X} ${c2Y}, ${endX} ${endY}`;
+                const strokeColor = colorHexMap[arrow.color] || '#22d3ee';
+
+                const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                path.setAttribute('d', pathData);
+                path.setAttribute('fill', 'none');
+                path.setAttribute('stroke', strokeColor);
+                path.setAttribute('stroke-width', '2.5');
+                path.setAttribute('class', 'connector-path');
+                path.setAttribute('marker-end', `url(#arrow-${arrow.color || 'cyan'})`);
+
+                svgGroup.appendChild(path);
+            });
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;');
+        }
+
+        // ============================================================================
+        // 5. PLAYBACK & EVENT LISTENERS
+        // ============================================================================
+        function togglePlay() {
+            if (playInterval) {
+                pausePlayback();
+            } else {
+                if (currentStepIndex >= steps.length - 1) {
+                    currentStepIndex = 0;
+                }
+                startPlayback();
+            }
+        }
+
+        function startPlayback() {
+            document.getElementById('icon-play').classList.add('hidden');
+            document.getElementById('icon-pause').classList.remove('hidden');
+            document.getElementById('text-play').textContent = 'Pause';
+
+            playInterval = setInterval(() => {
+                if (currentStepIndex < steps.length - 1) {
+                    currentStepIndex++;
+                    renderCurrentStep();
+                } else {
+                    pausePlayback();
+                }
+            }, playbackSpeedMs);
+        }
+
+        function pausePlayback() {
+            clearInterval(playInterval);
+            playInterval = null;
+            document.getElementById('icon-play').classList.remove('hidden');
+            document.getElementById('icon-pause').classList.add('hidden');
+            document.getElementById('text-play').textContent = 'Play';
+        }
+
+        function jumpToIteration(targetI) {
+            pausePlayback();
+            const idx = steps.findIndex(s => s.iVal === targetI && s.line === 18);
+            if (idx !== -1) {
+                currentStepIndex = idx;
+                renderCurrentStep();
+            }
+        }
+
+        function setSimulationMode(realMode) {
+            pausePlayback();
+            isRealCppMode = realMode;
+
+            const btnReal = document.getElementById('mode-real');
+            const btnSafe = document.getElementById('mode-safe');
+
+            if (isRealCppMode) {
+                btnReal.className = 'px-2.5 py-1 rounded-lg text-xs font-medium transition bg-rose-500/20 text-rose-300 border border-rose-500/40 flex items-center gap-1.5';
+                btnSafe.className = 'px-2.5 py-1 rounded-lg text-xs font-medium transition text-slate-400 hover:text-slate-200 border border-transparent flex items-center gap-1.5';
+            } else {
+                btnSafe.className = 'px-2.5 py-1 rounded-lg text-xs font-medium transition bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 flex items-center gap-1.5';
+                btnReal.className = 'px-2.5 py-1 rounded-lg text-xs font-medium transition text-slate-400 hover:text-slate-200 border border-transparent flex items-center gap-1.5';
+            }
+
+            steps = buildSimulationSteps();
+            if (currentStepIndex >= steps.length) {
+                currentStepIndex = steps.length - 1;
+            }
+            renderCurrentStep();
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderCodePanel();
+            renderDaftarMenuCards();
+            steps = buildSimulationSteps();
+            renderCurrentStep();
+
+            // Controls
+            document.getElementById('btn-play').addEventListener('click', togglePlay);
+            document.getElementById('btn-next').addEventListener('click', () => {
+                pausePlayback();
+                if (currentStepIndex < steps.length - 1) {
+                    currentStepIndex++;
+                    renderCurrentStep();
+                }
+            });
+            document.getElementById('btn-prev').addEventListener('click', () => {
+                pausePlayback();
+                if (currentStepIndex > 0) {
+                    currentStepIndex--;
+                    renderCurrentStep();
+                }
+            });
+            document.getElementById('btn-reset').addEventListener('click', () => {
+                pausePlayback();
+                currentStepIndex = 0;
+                renderCurrentStep();
+            });
+
+            // Quick Jump Buttons
+            document.getElementById('btn-jump-loop0').addEventListener('click', () => jumpToIteration(0));
+            document.getElementById('btn-jump-loop1').addEventListener('click', () => jumpToIteration(1));
+            document.getElementById('btn-jump-loop2').addEventListener('click', () => jumpToIteration(2));
+
+            // Speed Slider
+            const speedSlider = document.getElementById('speed-slider');
+            const speedLabel = document.getElementById('speed-label');
+            const speedMultipliers = {
+                1: { ms: 2000, label: '0.5x' },
+                2: { ms: 1500, label: '0.75x' },
+                3: { ms: 1050, label: '1.0x' },
+                4: { ms: 650,  label: '1.5x' },
+                5: { ms: 350,  label: '2.5x' }
+            };
+
+            speedSlider.addEventListener('input', (e) => {
+                const val = e.target.value;
+                playbackSpeedMs = speedMultipliers[val].ms;
+                speedLabel.textContent = speedMultipliers[val].label;
+                if (playInterval) {
+                    pausePlayback();
+                    startPlayback();
+                }
+            });
+
+            // Mode Toggle Buttons
+            document.getElementById('mode-real').addEventListener('click', () => setSimulationMode(true));
+            document.getElementById('mode-safe').addEventListener('click', () => setSimulationMode(false));
+
+            // Keyboard Navigation (Left/Right/Space)
+            window.addEventListener('keydown', (e) => {
+                if (e.code === 'ArrowRight') {
+                    e.preventDefault();
+                    document.getElementById('btn-next').click();
+                } else if (e.code === 'ArrowLeft') {
+                    e.preventDefault();
+                    document.getElementById('btn-prev').click();
+                } else if (e.code === 'Space') {
+                    e.preventDefault();
+                    togglePlay();
+                }
+            });
+
+            // Redraw SVG arrows on window resize or scroll
+            window.addEventListener('resize', () => {
+                if (steps[currentStepIndex]) drawPointerArrows(steps[currentStepIndex].arrows);
+            });
+            window.addEventListener('scroll', () => {
+                if (steps[currentStepIndex]) drawPointerArrows(steps[currentStepIndex].arrows);
+            }, { passive: true });
+        });
+    </script>
+</body>
+</html>
