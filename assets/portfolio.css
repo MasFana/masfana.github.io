@@ -117,6 +117,7 @@ body::before {
   background-size: 7px 7px, 11px 11px;
   background-position: 0 0, 3px 5px;
   opacity: .06;
+  contain: strict;
 }
 
 body > * { position: relative; z-index: 1; }
@@ -209,7 +210,7 @@ a { color: inherit; }
 
 /* ---- shell ---- */
 .shell { width: var(--shell); margin-inline: auto; }
-section { padding-block: clamp(2.5rem, 9vw, 7rem); }
+section { padding-block: clamp(2.5rem, 9vw, 7rem); scroll-margin-top: 4.5rem; }
 .rule { border: 0; border-top: 1px solid var(--hair); margin: 0; }
 
 /* ---- cover ---- */
@@ -337,6 +338,7 @@ section { padding-block: clamp(2.5rem, 9vw, 7rem); }
   display: flex; align-items: center; gap: .5rem; margin: 0; padding: .2rem .5rem .2rem 0;
   list-style: none; flex-shrink: 0; width: max-content;
   animation: skill-marquee 42s linear infinite;
+  will-change: transform;
 }
 .skill-track li {
   display: inline-flex; align-items: center; gap: .45rem;
@@ -697,14 +699,22 @@ footer .sp { margin-left: auto; }
     padding: .5rem .35rem; border-left: 1px solid var(--hair);
   }
   .chapter-rail a {
+    position: relative;
     text-decoration: none; font: 600 11px/1 var(--mono); color: var(--on-ink-muted);
     display: flex; align-items: center; gap: .35rem; padding: .28rem .35rem;
-    transition: color .16s ease, transform .16s ease;
+    transition: color .18s cubic-bezier(.22, 1, .36, 1), transform .18s cubic-bezier(.22, 1, .36, 1);
   }
   .chapter-rail a::before {
     content: ""; width: 8px; height: 2px; background: var(--hair);
-    transition: width .18s ease, background-color .18s ease;
+    transition: width .2s cubic-bezier(.22, 1, .36, 1), background-color .18s ease;
   }
+  .chapter-rail a::after {
+    content: attr(data-label); margin-left: .25rem; opacity: 0;
+    transform: translateX(-6px); pointer-events: none;
+    font: 600 10px/1 var(--mono); text-transform: uppercase; letter-spacing: .08em;
+    transition: opacity .16s ease, transform .18s cubic-bezier(.22, 1, .36, 1);
+  }
+  .chapter-rail:hover a::after, .chapter-rail a:focus-visible::after { opacity: .82; transform: translateX(0); }
   .chapter-rail a:hover, .chapter-rail a.is-active { color: var(--spot); transform: translateX(3px); }
   .chapter-rail a:hover::before, .chapter-rail a.is-active::before { width: 16px; background: var(--spot); }
 }
@@ -715,7 +725,7 @@ footer .sp { margin-left: auto; }
   position: relative; padding: 0; border: 0; background: none; cursor: pointer;
   filter: drop-shadow(0 6px 14px rgba(0, 0, 0, .42)) drop-shadow(3px 3px 0 var(--spot));
   transform: rotate(-3deg);
-  transition: transform .24s cubic-bezier(.22, 1, .36, 1), filter .24s ease;
+  transition: transform .26s cubic-bezier(.22, 1, .36, 1), filter .24s ease;
 }
 .mascot img { display: block; width: 92px; height: 92px; object-fit: contain; }
 .mascot-sparks {
@@ -724,27 +734,28 @@ footer .sp { margin-left: auto; }
   transition: opacity .2s ease, transform .28s cubic-bezier(.22, 1, .36, 1);
 }
 .mascot:hover .mascot-sparks, .mascot:focus-visible .mascot-sparks, .mascot.is-pop .mascot-sparks {
-  opacity: 1; transform: scale(1) rotate(8deg);
+  opacity: 1; transform: scale(1.08) rotate(10deg);
 }
 .mascot-tag {
   position: absolute; left: 50%; bottom: -6px; transform: translateX(-50%);
   background: var(--spot); color: var(--spot-ink); border: 1.5px solid var(--ink);
   font: 700 11px/1 var(--mono); letter-spacing: .06em; padding: 3px 7px; border-radius: 2px;
-  white-space: nowrap;
+  white-space: nowrap; transition: transform .2s cubic-bezier(.22, 1, .36, 1);
 }
 .mascot:hover, .mascot:focus-visible {
-  transform: translateY(-10px) scale(1.1) rotate(2deg);
-  filter: drop-shadow(0 14px 20px rgba(0, 0, 0, .5)) drop-shadow(5px 5px 0 var(--spot));
+  transform: translate3d(0, -12px, 0) scale(1.12) rotate(3deg);
+  filter: drop-shadow(0 16px 22px rgba(0, 0, 0, .52)) drop-shadow(5px 5px 0 var(--spot));
 }
-.mascot.is-pop { animation: mascot-pop .34s cubic-bezier(.22, 1, .36, 1); }
+.mascot:hover .mascot-tag { transform: translateX(-50%) scale(1.06); }
+.mascot.is-pop { animation: mascot-pop .36s cubic-bezier(.22, 1, .36, 1); }
 @keyframes mascot-pop {
   0% { transform: scale(.86) translateY(6px) rotate(-6deg); }
-  55% { transform: scale(1.12) translateY(-10px) rotate(3deg); }
+  55% { transform: scale(1.14) translateY(-12px) rotate(4deg); }
   100% { transform: scale(1) translateY(0) rotate(-3deg); }
 }
 @media (min-width: 1280px) {
   .mascot-dock { padding: 0; height: 0; overflow: visible; }
-  .mascot { position: fixed; right: 1rem; bottom: 1.25rem; z-index: 45; }
+  .mascot { position: fixed; right: 1rem; bottom: 1.25rem; z-index: 45; will-change: transform; }
   .mascot img { width: 108px; height: 108px; }
 }
 

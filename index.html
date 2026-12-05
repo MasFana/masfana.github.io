@@ -140,7 +140,7 @@
     <div class="cover-copy">
       <h1 class="disp hero-name">Adrian Fathan</h1>
       <p class="aka">aka <em>MasFana</em></p>
-      <p class="lede">Informatics student (IF 23) in Indonesia, most at home in a terminal. Everything down here starts the same way: <b>I run into a problem, then write the program that fixes it</b>. A rent ledger for a boarding house, a fertilizer quota for the people handing it out, a manga reader that does not fight you with ads.</p>
+      <p class="lede">Computer science student in Indonesia, most at home in a terminal. Everything down here starts the same way: <b>I run into a problem, then write the program that fixes it</b>. A rent ledger for a boarding house, a fertilizer quota for the people handing it out, a manga reader that does not fight you with ads.</p>
       <ul class="facts">
         <li><b data-figure="own_repos">98</b> own repos</li>
         <li><b data-figure="public_repos">121</b> public in all</li>
@@ -400,7 +400,7 @@
     </div>
     <div class="about">
       <div class="prose">
-        <p>I am Adrian Fathan Imama, an Informatics student (IF 23) in Indonesia who goes by MasFana online. I opened this GitHub account in late 2023 and have started 98 repositories of my own since, keeping the ones that still solve something daily.</p>
+        <p>I am Adrian Fathan Imama, a computer science student in Indonesia who goes by MasFana online. I opened my GitHub account in late 2023 and have started 98 repositories of my own since, keeping the ones that still solve something daily.</p>
         <p>I work mostly from a Linux terminal with Podman containers, keyboard-driven TUI tools and low-memory Alpine or Cloudflare Workers boxes. My GitHub bio is "I Like Learning Something New OwO", which is still the pattern: learning a new language, runtime or neural-network paper by building with it end to end, alongside anime-inspired bots and class toys.</p>
         <p>When I work out a topic for coursework or experiments, I write short study notes in Indonesian on <a href="https://fana.my.id">fana.my.id</a> covering web backends, mobile UI, computer vision and thesis ideas, and keep small browser utilities at <a href="https://tools.fana.my.id">tools.fana.my.id</a>.</p>
       </div>
@@ -416,7 +416,7 @@
           <dt>Blog</dt><dd><a href="https://fana.my.id">fana.my.id</a></dd>
           <dt>Tools</dt><dd><a href="https://tools.fana.my.id">tools.fana.my.id</a></dd>
         </dl>
-        <p class="sub fig-note" data-figures-note>Figures read from the GitHub API on 6 December 2026 and kept in this page as a snapshot.</p>
+        <p class="sub fig-note">Figures snapshot from GitHub as of 6 December 2026.</p>
       </aside>
     </div>
   </section>
@@ -439,13 +439,13 @@
   </section>
 
   <nav class="chapter-rail" aria-label="Chapter index">
-    <a href="#top" data-ch="top" class="is-active"><span>00</span></a>
-    <a href="#work" data-ch="work"><span>01</span></a>
-    <a href="#bench" data-ch="bench"><span>02</span></a>
-    <a href="#demos" data-ch="demos"><span>03</span></a>
-    <a href="#published" data-ch="published"><span>04</span></a>
-    <a href="#about" data-ch="about"><span>05</span></a>
-    <a href="#contact" data-ch="contact"><span>06</span></a>
+    <a href="#top" data-ch="top" data-label="Cover" class="is-active"><span>00</span></a>
+    <a href="#work" data-ch="work" data-label="Work"><span>01</span></a>
+    <a href="#bench" data-ch="bench" data-label="Bench"><span>02</span></a>
+    <a href="#demos" data-ch="demos" data-label="Demos"><span>03</span></a>
+    <a href="#published" data-ch="published" data-label="Starters"><span>04</span></a>
+    <a href="#about" data-ch="about" data-label="About"><span>05</span></a>
+    <a href="#contact" data-ch="contact" data-label="Contact"><span>06</span></a>
   </nav>
   <div class="mascot-dock shell">
     <button class="mascot" type="button" data-mood="portrait" aria-label="FanaCumik mascot, click to change expression">
@@ -458,7 +458,7 @@
 
 <footer>
   <span><svg class="reg-mark" width="14" height="14" aria-hidden="true"><use href="#ic-reg"/></svg> Adrian Fathan Imama · <time datetime="2026">2026</time></span>
-  <span>No trackers, no analytics. Only the GitHub API is called for live star counts; fonts and images stay on this domain.</span>
+  <span>No trackers, no analytics, no third-party requests; fonts and images stay on this domain.</span>
   <span class="sp"><a href="https://github.com/MasFana/masfana.github.io">Source of this page</a></span>
 </footer>
 
@@ -546,55 +546,6 @@
     targets.forEach(function (s) { io2.observe(s); });
   }
 
-  // the figures come from GitHub; whatever is written in the page stands if the API is asleep
-  var note = document.querySelector('[data-figures-note]');
-  function put(name, value) {
-    document.querySelectorAll('[data-figure="' + name + '"]').forEach(function (el) {
-      el.textContent = value.toLocaleString('en-US');
-    });
-  }
-  function putStars(repo, value) {
-    document.querySelectorAll('[data-stars="' + repo + '"]').forEach(function (el) {
-      el.textContent = el.textContent.replace(/\d+/, value.toLocaleString('en-US'));
-    });
-  }
-  function say(text, live) {
-    note.textContent = text;
-    note.classList.toggle('is-live', !!live);
-  }
-  function get(url) {
-    return fetch(url, { headers: { Accept: 'application/vnd.github+json' } }).then(function (r) {
-      if (!r.ok) throw new Error(r.status);
-      return r.json();
-    });
-  }
-  if (window.fetch && note) {
-    // one request first: if the hourly limit is spent, only that one is wasted
-    get('https://api.github.com/users/MasFana').then(function (user) {
-      put('public_repos', user.public_repos);
-      put('followers', user.followers);
-      return Promise.all([
-        get('https://api.github.com/users/MasFana/repos?per_page=100&page=1'),
-        get('https://api.github.com/users/MasFana/repos?per_page=100&page=2')
-      ]).then(function (res) {
-        var repos = res[0].concat(res[1]).filter(function (r) { return !r.fork; });
-        var total = 0;
-        repos.forEach(function (r) {
-          total += r.stargazers_count;
-          putStars(r.name, r.stargazers_count);
-        });
-        put('own_repos', repos.length);
-        put('stars_total', total);
-        say('Live from the GitHub API: ' + repos.length + ' repositories and ' + total + ' stars. Reload for numbers newer than these.', true);
-      }, function () {
-        say('Repositories and followers are live from the GitHub API. The star counts are the 6 December 2026 snapshot.', false);
-      });
-    }, function () {
-      say('GitHub did not answer, so the 6 December 2026 snapshot written into this page stands.', false);
-    });
-  }
-
-  // FanaCumik mascot: section-aware mood reactions + click cycle
   var mascot = document.querySelector('.mascot');
   if (mascot) {
     var mImg = mascot.querySelector('img');
@@ -627,7 +578,7 @@
       setMood(moods[moodIdx][0], moods[moodIdx][1]);
     });
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      var secMoods = { top: ['portrait', 'OwO'], work: ['happy', '^_^'], bench: ['hmm', '...'], demos: ['hmm', 'hmm'], published: ['smug', 'heh'], about: ['smug', 'IF 23'], contact: ['happy', 'hi!'] };
+      var secMoods = { top: ['portrait', 'OwO'], work: ['happy', '^_^'], bench: ['hmm', '...'], demos: ['hmm', 'hmm'], published: ['smug', 'heh'], about: ['smug', 'comsci'], contact: ['happy', 'hi!'] };
       var railLinks = {};
       document.querySelectorAll('.chapter-rail a').forEach(function (a) { railLinks[a.dataset.ch] = a; });
       if ('IntersectionObserver' in window) {
@@ -645,9 +596,11 @@
         el.addEventListener('pointerenter', function () { setMood('happy', '^_^'); });
       });
     }
-    addEventListener('load', function () {
+    var preloadMoods = function () {
       moods.slice(1).forEach(function (m) { var im = new Image(); im.src = './assets/mascot/' + m[0] + '.webp'; });
-    });
+    };
+    if ('requestIdleCallback' in window) requestIdleCallback(preloadMoods, { timeout: 2500 });
+    else addEventListener('load', function () { setTimeout(preloadMoods, 800); });
   }
 
   // Scroll-velocity boost on skill marquee tracks
@@ -729,7 +682,7 @@
       var uTime = gl.getUniformLocation(prog, 'uTime');
       var uHover = gl.getUniformLocation(prog, 'uHover');
       var uPulse = gl.getUniformLocation(prog, 'uPulse');
-      var mx = .5, my = .5, tx = .5, ty = .5, hv = 0, thv = 0, pulse = 0, inView = true, sRaf = 0, t0 = performance.now();
+      var mx = .5, my = .5, tx = .5, ty = .5, hv = 0, thv = 0, pulse = 0, inView = true, sRaf = 0, t0 = performance.now(), lastDraw = 0;
       var resizeC = function () {
         var w = Math.max(1, frame.clientWidth);
         var h = Math.max(1, frame.clientHeight);
@@ -738,6 +691,9 @@
       var draw = function (now) {
         sRaf = 0;
         if (!inView || document.hidden) return;
+        var active = thv > 0 || hv > .01 || pulse > 0;
+        if (!active && now - lastDraw < 42) { sRaf = requestAnimationFrame(draw); return; }
+        lastDraw = now;
         resizeC();
         gl.clearColor(0, 0, 0, 0);
         gl.clear(gl.COLOR_BUFFER_BIT);
@@ -780,7 +736,8 @@
       plateCanvas.classList.add('is-on');
       kick();
     };
-    bootShader();
+    if ('requestIdleCallback' in window) requestIdleCallback(bootShader, { timeout: 350 });
+    else setTimeout(bootShader, 120);
   }
 
   // Two-layer Manga Crop-Bracket & Crosshair Cursor (fine pointer + no reduced motion only)
