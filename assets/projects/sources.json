@@ -551,11 +551,11 @@
     "image": {
       "file": "assets/projects/fanacumik-app.webp",
       "kind": "screenshot",
-      "source": "screenshot of https://app.fmo.qzz.io",
+      "source": "/home/masfana/Documents/Projects/KOTLIN/fana-cumik/docs/screenshots/mobile-browse.png, composed onto a 1280x800 ink plate",
       "width": 1280,
       "height": 800,
-      "bytes": 13134,
-      "alt": "Fana Cumik Web (Wasm) app on a desktop viewport: light theme Sources screen listing sources such as [EN] Asura Scans (marked Recent), [EN] MangaDex, [EN] Mgeko, [ID] Komikapk and [ID] Komiku."
+      "bytes": 59332,
+      "alt": "The FanaCumik app on a phone: a library shelf of manga covers from Asura Scans, with search, filter and sort controls above it."
     },
     "placeholderNeeded": false,
     "evidence": [
@@ -563,7 +563,8 @@
       "gh api repos/MasFana/FanaCumik-App/readme -q .content | base64 -d (KMP reader, app.fmo.qzz.io, docs/screenshots)",
       "read /home/masfana/Documents/Projects/KOTLIN/fana-cumik/libs.versions.toml (ktor 3.6.2, coil 3.4.0, androidx-sqlite 2.6.2)",
       "https://raw.githubusercontent.com/github/linguist/master/lib/linguist/languages.yml (Kotlin color #A97BFF)",
-      "node /tmp/shot/shot.js https://app.fmo.qzz.io .work/projects/fanacumik-app/source.png 1280 800 crop 12000 -> ok,title='Fana Cumik'"
+      "node /tmp/shot/shot.js https://app.fmo.qzz.io .work/projects/fanacumik-app/source.png 1280 800 crop 12000 -> ok,title='Fana Cumik'",
+      "magick mobile-browse.png (520x1125) resized to x716 and centred on a 1280x800 canvas"
     ]
   },
   {

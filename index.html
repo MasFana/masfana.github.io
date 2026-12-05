@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Adrian Fathan Imama (MasFana) · fullstack developer in Indonesia</title>
-<meta name="description" content="Adrian Fathan Imama, known as MasFana, is a computer science student in Indonesia. 121 public repositories of web apps, terminal tools and machine learning demos, most of them written to fix a problem he found himself.">
+<meta name="description" content="Adrian Fathan Imama (MasFana) is a computer science student in Indonesia building web apps, terminal tools and machine learning demos.">
 <meta name="author" content="Adrian Fathan Imama">
 <link rel="canonical" href="https://masfana.github.io/">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -14,20 +14,21 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MasFana">
 <meta property="og:title" content="Adrian Fathan Imama (MasFana) · fullstack developer in Indonesia">
-<meta property="og:description" content="121 public repositories: web apps, terminal tools and machine learning demos. Most of them written to fix a problem he found himself.">
+<meta property="og:description" content="98 repositories of his own, out of 121 public: web apps, terminal tools and machine learning demos, each one written to fix a problem he ran into.">
 <meta property="og:url" content="https://masfana.github.io/">
 <meta property="og:image" content="https://masfana.github.io/assets/og.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="MasFana plate: the name in heavy condensed type beside a vermilion square with an ink F.">
-<meta property="og:locale" content="en">
+<meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@masfana_">
 <meta name="twitter:creator" content="@masfana_">
 <meta name="twitter:title" content="Adrian Fathan Imama (MasFana)">
 <meta name="twitter:description" content="121 public repositories: web apps, terminal tools and machine learning demos from Indonesia.">
 <meta name="twitter:image" content="https://masfana.github.io/assets/og.png">
+<meta name="twitter:image:alt" content="MasFana plate: the name in heavy condensed type beside a vermilion square with an ink F.">
 
 <link rel="icon" href="./assets/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="./assets/favicon-32.png" sizes="32x32">
@@ -36,7 +37,9 @@
 <link rel="manifest" href="./assets/site.webmanifest">
 <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/fira-sans-condensed-900.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/fira-sans-400.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="./assets/fonts/jetbrains-mono-500.woff2" crossorigin>
 <link rel="stylesheet" href="./assets/portfolio.css">
+<noscript><style>html [data-reveal]{opacity:1;transform:none}</style></noscript>
 <script>/* set the ground before first paint so nothing flashes */
 (function(){try{var s=localStorage.getItem("theme");var d=s?s==="night":matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.dataset.theme=d?"night":"paper";}catch(e){}})();
 </script>
@@ -51,11 +54,11 @@
       "name": "Adrian Fathan Imama",
       "alternateName": "MasFana",
       "url": "https://masfana.github.io/",
-      "image": "https://masfana.github.io/assets/og.png",
-      "email": "mailto:fanaapi425@gmail.com",
+      "email": "fanaapi425@gmail.com",
       "jobTitle": "Fullstack developer",
       "description": "Computer science student in Indonesia building web apps, terminal tools and machine learning demos.",
-      "knowsAbout": ["Go", "Rust", "Kotlin", "TypeScript", "Svelte", "Python", "PostgreSQL", "Cloudflare Workers", "Laravel", "TensorFlow"],
+      "image": "https://masfana.github.io/assets/fana.webp",
+      "knowsAbout": ["Go", "Rust", "Kotlin", "TypeScript", "Svelte", "SvelteKit", "React", "Python", "PostgreSQL", "SQLite", "Cloudflare Workers", "Cloudflare D1", "Laravel", "Tailwind CSS", "TensorFlow", "Tauri", "Hono", "Docker", "Compose Multiplatform", "Ratatui"],
       "address": { "@type": "PostalAddress", "addressCountry": "ID" },
       "sameAs": [
         "https://github.com/MasFana",
@@ -102,7 +105,7 @@
     <a href="#about">About</a>
     <a href="#contact">Contact</a>
   </nav>
-  <button class="theme" type="button" aria-pressed="true" aria-label="Night theme">Night</button>
+  <button class="theme" type="button" hidden>Night</button>
   <span class="ruler-progress" aria-hidden="true"><i></i></span>
 </header>
 
@@ -115,9 +118,9 @@
       <h1 class="disp">Adrian Fathan Imama</h1>
       <p class="lede">Computer science student in Indonesia, most at home in a terminal. Everything down here starts the same way: <b>I run into a problem, then write the program that fixes it</b>. A rent ledger for a boarding house, a fertilizer quota for the people handing it out, a manga reader that does not fight you with ads.</p>
       <ul class="facts">
-        <li>121 public repos</li>
-        <li>98 started since Nov 2023</li>
-        <li>sveltemark 76★</li>
+        <li><b data-figure="own_repos">98</b> own repos</li>
+        <li><b data-figure="public_repos">121</b> public in all</li>
+        <li><b data-figure="stars_total">184</b> stars across them</li>
       </ul>
       <div class="actions">
         <a class="btn btn-solid" href="#work">Read the catalogue</a>
@@ -130,7 +133,7 @@
         <b>005</b>
         <span>006</span><span>007</span><span>008</span><span>009</span>
       </div>
-      <img src="./assets/fana.webp" width="1024" height="1024" fetchpriority="high" decoding="async" alt="Portrait plate of the author: a manga-style drawing of a young man in a dark suit and tie in front of a burning city skyline.">
+      <img src="./assets/fana.webp" srcset="./assets/fana-640.webp 640w, ./assets/fana.webp 1024w" sizes="(min-width: 900px) 40vw, 88vw" width="1024" height="1024" fetchpriority="high" decoding="async" alt="Portrait plate of the author: a manga-style drawing of a young man in a dark suit and tie in front of a burning city skyline.">
       <figcaption>plate 005 / the author</figcaption>
     </figure>
   </section>
@@ -148,37 +151,37 @@
     <div class="episodes">
 
       <article class="ep lead" data-reveal>
-        <div class="shot"><img src="./assets/projects/fana-cumik.webp" width="1280" height="800" loading="lazy" decoding="async" alt="FanaCumik browse page: a source picker set to Asura Scans, a search box, and a grid of manga covers with titles."><span class="no">EP. 01</span></div>
+        <div class="shot"><img src="./assets/projects/fana-cumik.webp" srcset="./assets/projects/fana-cumik-640.webp 640w, ./assets/projects/fana-cumik.webp 1280w" sizes="(min-width: 1080px) 34vw, (min-width: 760px) 46vw, 92vw" width="1280" height="800" loading="lazy" decoding="async" alt="FanaCumik browse page: a source picker set to Asura Scans, a search box, and a grid of manga covers with titles."><span class="no">EP. 01</span></div>
         <div class="body">
           <h3 class="disp"><a href="https://fmo.qzz.io">FanaCumik</a></h3>
           <p class="need">for reading manga on a phone, without the ads</p>
           <p class="desc">SvelteKit manga aggregator on Cloudflare Workers. It scrapes sources in real time, strips trackers and serves chapters with zero bloat.</p>
-          <p class="meta"><span class="st">★ 19</span><span>TypeScript</span><a class="go" href="https://fmo.qzz.io">Open app</a><a href="https://github.com/MasFana/fana-cumik">Source</a></p>
+          <p class="meta"><span class="st" data-stars="fana-cumik">★ 19</span><span>TypeScript</span><a class="go" href="https://fmo.qzz.io">Open app</a><a href="https://github.com/MasFana/fana-cumik">Source</a></p>
         </div>
       </article>
 
       <article class="ep third" data-reveal>
-        <div class="shot"><img src="./assets/projects/fanacumik-app.webp" width="1120" height="700" loading="lazy" decoding="async" alt="The FanaCumik desktop reader shelf: a list of manga covers fetched from the Asura Scans source."><span class="no">EP. 02</span></div>
+        <div class="shot"><img src="./assets/projects/fanacumik-app.webp" srcset="./assets/projects/fanacumik-app-640.webp 640w, ./assets/projects/fanacumik-app.webp 1280w" sizes="(min-width: 1080px) 34vw, (min-width: 760px) 46vw, 92vw" width="1280" height="800" loading="lazy" decoding="async" alt="The FanaCumik app on a phone: a library shelf of manga covers from Asura Scans, with a search field, filter and sort controls above it."><span class="no">EP. 02</span></div>
         <div class="body">
           <h3 class="disp"><a href="https://masfana.github.io/FanaCumik-App/">FanaCumik App</a></h3>
           <p class="need">to carry the same reader to Android, desktop and the browser</p>
           <p class="desc">Kotlin Multiplatform reader for Android, desktop and WebAssembly, backed by the same API.</p>
-          <p class="meta"><span class="st">★ 2</span><span>Kotlin</span><a class="go" href="https://masfana.github.io/FanaCumik-App/">Open app</a></p>
+          <p class="meta"><span class="st" data-stars="FanaCumik-App">★ 2</span><span>Kotlin</span><a class="go" href="https://masfana.github.io/FanaCumik-App/">Open app</a></p>
         </div>
       </article>
 
       <article class="ep half" data-reveal>
-        <div class="shot"><img src="./assets/projects/sveltemark.webp" width="1280" height="800" loading="lazy" decoding="async" alt="SvelteMark editor: a markdown pane on the left and the rendered document on the right, with the SvelteMark logo between them."><span class="no">EP. 03</span></div>
+        <div class="shot"><img src="./assets/projects/sveltemark.webp" srcset="./assets/projects/sveltemark-640.webp 640w, ./assets/projects/sveltemark.webp 1280w" sizes="(min-width: 1080px) 34vw, (min-width: 760px) 46vw, 92vw" width="1280" height="800" loading="lazy" decoding="async" alt="SvelteMark editor: a markdown pane on the left and the rendered document on the right, with the SvelteMark logo between them."><span class="no">EP. 03</span></div>
         <div class="body">
           <h3 class="disp"><a href="https://sm.fana.my.id/">SvelteMark</a></h3>
           <p class="need">for my own notes: nothing is ever uploaded</p>
           <p class="desc">Local-only markdown editor with CodeMirror, Mermaid diagrams and KaTeX math. Notes live in the browser's IndexedDB, so there is no account to make and no server to leak them.</p>
-          <p class="meta"><span class="st">★ 76</span><span>Svelte</span><a class="go" href="https://sm.fana.my.id/">Open app</a><a href="https://github.com/MasFana/sveltemark">Source</a></p>
+          <p class="meta"><span class="st" data-stars="sveltemark">★ 76</span><span>Svelte</span><a class="go" href="https://sm.fana.my.id/">Open app</a><a href="https://github.com/MasFana/sveltemark">Source</a></p>
         </div>
       </article>
 
       <article class="ep half" data-reveal>
-        <div class="shot"><img src="./assets/projects/buku-kost.webp" width="1280" height="900" loading="lazy" decoding="async" alt="Buku Kost home screen: a month picker and cards for new occupants, cash in, cash out and debt."><span class="no">EP. 04</span></div>
+        <div class="shot"><img src="./assets/projects/buku-kost.webp" srcset="./assets/projects/buku-kost-640.webp 640w, ./assets/projects/buku-kost.webp 1280w" sizes="(min-width: 1080px) 34vw, (min-width: 760px) 46vw, 92vw" width="1280" height="900" loading="lazy" decoding="async" alt="Buku Kost home screen: a month picker and cards for new occupants, cash in, cash out and debt."><span class="no">EP. 04</span></div>
         <div class="body">
           <h3 class="disp"><a href="https://buku-kost.pages.dev">Buku Kost</a></h3>
           <p class="need">for people renting rooms: bills that come out ready to send over WhatsApp</p>
@@ -188,7 +191,7 @@
       </article>
 
       <article class="ep third" data-reveal>
-        <div class="shot"><img src="./assets/projects/uangku.webp" width="1280" height="900" loading="lazy" decoding="async" alt="Uangku dashboard after sign-in: a total balance panel with the rupiah figure at zero and an empty transaction list."><span class="no">EP. 05</span></div>
+        <div class="shot"><img src="./assets/projects/uangku.webp" srcset="./assets/projects/uangku-640.webp 640w, ./assets/projects/uangku.webp 1280w" sizes="(min-width: 1080px) 34vw, (min-width: 760px) 46vw, 92vw" width="1280" height="900" loading="lazy" decoding="async" alt="Uangku dashboard after sign-in: a total balance panel with the rupiah figure at zero and an empty transaction list."><span class="no">EP. 05</span></div>
         <div class="body">
           <h3 class="disp"><a href="https://akularping.my.id">Uangku</a></h3>
           <p class="need">for me: rupiah wallets, transfers, analytics, CSV export</p>
@@ -198,27 +201,27 @@
       </article>
 
       <article class="ep third" data-reveal>
-        <div class="shot"><img src="./assets/projects/anonchat.webp" width="1280" height="900" loading="lazy" decoding="async" alt="AnonChat landing page: the title real-time anonymous chat with live polls, a nickname field, a join button and a list of public rooms."><span class="no">EP. 06</span></div>
+        <div class="shot"><img src="./assets/projects/anonchat.webp" srcset="./assets/projects/anonchat-640.webp 640w, ./assets/projects/anonchat.webp 1280w" sizes="(min-width: 1080px) 34vw, (min-width: 760px) 46vw, 92vw" width="1280" height="900" loading="lazy" decoding="async" alt="AnonChat landing page: the title real-time anonymous chat with live polls, a nickname field, a join button and a list of public rooms."><span class="no">EP. 06</span></div>
         <div class="body">
           <h3 class="disp"><a href="https://chat.fana.my.id/">AnonChat</a></h3>
           <p class="need">for people who want to talk without an account</p>
           <p class="desc">Chat rooms and live polls served by one Go process over server-sent events, with state held in memory.</p>
-          <p class="meta"><span class="st">★ 4</span><span>Go</span><a class="go" href="https://chat.fana.my.id/">Open app</a><a href="https://github.com/MasFana/AnonChat">Source</a></p>
+          <p class="meta"><span class="st" data-stars="AnonChat">★ 4</span><span>Go</span><a class="go" href="https://chat.fana.my.id/">Open app</a><a href="https://github.com/MasFana/AnonChat">Source</a></p>
         </div>
       </article>
 
       <article class="ep third" data-reveal>
-        <div class="shot"><img src="./assets/projects/laravel-shortlink.webp" width="1280" height="900" loading="lazy" decoding="async" alt="ShortLink dashboard: an input for a destination URL and a table of short links with click counts."><span class="no">EP. 07</span></div>
+        <div class="shot"><img src="./assets/projects/laravel-shortlink.webp" srcset="./assets/projects/laravel-shortlink-640.webp 640w, ./assets/projects/laravel-shortlink.webp 1280w" sizes="(min-width: 1080px) 34vw, (min-width: 760px) 46vw, 92vw" width="1280" height="900" loading="lazy" decoding="async" alt="ShortLink dashboard: an input for a destination URL and a table of short links with click counts."><span class="no">EP. 07</span></div>
         <div class="body">
           <h3 class="disp"><a href="https://s.fana.my.id">ShortLink</a></h3>
           <p class="need">for links I keep pasting</p>
           <p class="desc">Laravel app that creates, edits and tracks short URLs with click counts. It runs on s.fana.my.id.</p>
-          <p class="meta"><span class="st">★ 1</span><span>PHP</span><a class="go" href="https://s.fana.my.id">Open app</a><a href="https://github.com/MasFana/laravel-shortlink">Source</a></p>
+          <p class="meta"><span class="st" data-stars="laravel-shortlink">★ 1</span><span>PHP</span><a class="go" href="https://s.fana.my.id">Open app</a><a href="https://github.com/MasFana/laravel-shortlink">Source</a></p>
         </div>
       </article>
 
       <article class="ep third" data-reveal>
-        <div class="shot"><img src="./assets/projects/if-tabrak.webp" width="1280" height="800" loading="lazy" decoding="async" alt="IF-TABRAK class picker: a list of semester 5 courses, each with credits, schedule and a checkbox."><span class="no">EP. 08</span></div>
+        <div class="shot"><img src="./assets/projects/if-tabrak.webp" srcset="./assets/projects/if-tabrak-640.webp 640w, ./assets/projects/if-tabrak.webp 1280w" sizes="(min-width: 1080px) 34vw, (min-width: 760px) 46vw, 92vw" width="1280" height="800" loading="lazy" decoding="async" alt="IF-TABRAK class picker: a list of semester 5 courses, each with credits, schedule and a checkbox."><span class="no">EP. 08</span></div>
         <div class="body">
           <h3 class="disp"><a href="https://masfana.github.io/IF-TABRAK/">IF-TABRAK</a></h3>
           <p class="need">for picking next semester's classes out of everything the program offers</p>
@@ -228,7 +231,7 @@
       </article>
 
       <article class="ep third" data-reveal>
-        <div class="shot"><img src="./assets/projects/fanagacha.webp" width="1280" height="800" loading="lazy" decoding="async" alt="FanaGacha page: a name field with a small avatar, a balance, and a large red pull button."><span class="no">EP. 09</span></div>
+        <div class="shot"><img src="./assets/projects/fanagacha.webp" srcset="./assets/projects/fanagacha-640.webp 640w, ./assets/projects/fanagacha.webp 1280w" sizes="(min-width: 1080px) 34vw, (min-width: 760px) 46vw, 92vw" width="1280" height="800" loading="lazy" decoding="async" alt="FanaGacha page: a name field with a small avatar, a balance, and a large red pull button."><span class="no">EP. 09</span></div>
         <div class="body">
           <h3 class="disp"><a href="https://gacha.fana.my.id/">FanaGacha</a></h3>
           <p class="need">a gacha toy for a class group</p>
@@ -238,7 +241,7 @@
       </article>
 
       <article class="ep third" data-reveal>
-        <div class="shot"><img src="./assets/projects/fanacumik-api.webp" width="1280" height="800" loading="lazy" decoding="async" alt="FanaCumik API reference page with endpoint groups for mangas, sources, chapters and pages."><span class="no">EP. 10</span></div>
+        <div class="shot"><img src="./assets/projects/fanacumik-api.webp" srcset="./assets/projects/fanacumik-api-640.webp 640w, ./assets/projects/fanacumik-api.webp 1280w" sizes="(min-width: 1080px) 34vw, (min-width: 760px) 46vw, 92vw" width="1280" height="800" loading="lazy" decoding="async" alt="FanaCumik API reference page with endpoint groups for mangas, sources, chapters and pages."><span class="no">EP. 10</span></div>
         <div class="body">
           <h3 class="disp"><a href="https://api.fmo.qzz.io">FanaCumik API</a></h3>
           <p class="need">the JSON the reader apps read from</p>
@@ -253,7 +256,7 @@
   <hr class="rule">
 
   <!-- 02 / bench -->
-  <section class="shell">
+  <section class="shell" id="bench" data-nav="work">
     <div class="head">
       <span class="mono">file 02</span>
       <h2 class="disp">Still on the bench</h2>
@@ -262,28 +265,28 @@
 
     <ul class="bench">
       <li><a href="https://github.com/MasFana/pw-matrix-router">
-        <span class="no">B.01</span><img src="./assets/projects/pw-matrix-router.webp" width="1200" height="813" loading="lazy" decoding="async" alt="pw-matrix-router window: a dark GPUI interface with route cards and per-output volume and delay sliders."><span class="name">pw-matrix-router</span><span class="what">One stereo input to many PipeWire outputs, each at its own sample rate, with per-output volume and delay.</span><span class="lang">Rust</span>
+        <span class="no">B.01</span><img src="./assets/projects/pw-matrix-router.webp" srcset="./assets/projects/pw-matrix-router-640.webp 640w, ./assets/projects/pw-matrix-router.webp 1200w" sizes="88px" width="1200" height="813" loading="lazy" decoding="async" alt="pw-matrix-router window: a dark GPUI interface with route cards and per-output volume and delay sliders."><span class="name">pw-matrix-router</span><span class="what">One stereo input to many PipeWire outputs, each at its own sample rate, with per-output volume and delay.</span><span class="lang">Rust</span>
       </a></li>
       <li><a href="https://github.com/MasFana/wasapi-router-go">
-        <span class="no">B.02</span><img src="./assets/projects/wasapi-router-go.webp" width="1235" height="498" loading="lazy" decoding="async" alt="wasapi-router-go TUI: a spectrum analyser, a device list and a run log on one dark terminal screen."><span class="name">wasapi-router-go</span><span class="what">The same job on Windows, with a Bubble Tea spectrum TUI and an MMCSS Pro Audio thread.</span><span class="lang">Go <b class="st">★ 4</b></span>
+        <span class="no">B.02</span><img src="./assets/projects/wasapi-router-go.webp" srcset="./assets/projects/wasapi-router-go-640.webp 640w, ./assets/projects/wasapi-router-go.webp 1235w" sizes="88px" width="1235" height="498" loading="lazy" decoding="async" alt="wasapi-router-go TUI: a spectrum analyser, a device list and a run log on one dark terminal screen."><span class="name">wasapi-router-go</span><span class="what">The same job on Windows, with a Bubble Tea spectrum TUI and an MMCSS Pro Audio thread.</span><span class="lang">Go <b class="st" data-stars="wasapi-router-go">★ 4</b></span>
       </a></li>
       <li><a href="https://github.com/MasFana/rust-bench">
-        <span class="no">B.03</span><img src="./assets/projects/rust-bench.webp" width="1180" height="520" loading="lazy" decoding="async" alt="rust-bench terminal output: throughput, error rate and latency percentiles up to p99.99 from a real run."><span class="name">rust-bench</span><span class="what">HTTP load tester with closed and open models, latency corrected for coordinated omission, JSON output and SLO exit codes.</span><span class="lang">Rust</span>
+        <span class="no">B.03</span><img src="./assets/projects/rust-bench.webp" srcset="./assets/projects/rust-bench-640.webp 640w, ./assets/projects/rust-bench.webp 1180w" sizes="88px" width="1180" height="520" loading="lazy" decoding="async" alt="rust-bench terminal output: throughput, error rate and latency percentiles up to p99.99 from a real run."><span class="name">rust-bench</span><span class="what">HTTP load tester with closed and open models, latency corrected for coordinated omission, JSON output and SLO exit codes.</span><span class="lang">Rust</span>
       </a></li>
       <li><a href="https://github.com/MasFana/FanaBabel">
-        <span class="no">B.04</span><img src="./assets/projects/FanaBabel.webp" width="1280" height="800" loading="lazy" decoding="async" alt="FanaBabel desktop dictionary: a search box on the left and a definition with synonyms, examples and history on the right."><span class="name">FanaBabel</span><span class="what">Local-first dictionary that looks a word up without leaving the book you are reading, with fuzzy search over SQLite.</span><span class="lang">Rust <b class="st">★ 3</b></span>
+        <span class="no">B.04</span><img src="./assets/projects/FanaBabel.webp" srcset="./assets/projects/FanaBabel-640.webp 640w, ./assets/projects/FanaBabel.webp 1280w" sizes="88px" width="1280" height="800" loading="lazy" decoding="async" alt="FanaBabel desktop dictionary: a search box on the left and a definition with synonyms, examples and history on the right."><span class="name">FanaBabel</span><span class="what">Local-first dictionary that looks a word up without leaving the book you are reading, with fuzzy search over SQLite.</span><span class="lang">Rust <b class="st" data-stars="FanaBabel">★ 3</b></span>
       </a></li>
       <li><a href="https://github.com/MasFana/FanaPod">
-        <span class="no">B.05</span><img src="./assets/projects/FanaPod.webp" width="844" height="652" loading="lazy" decoding="async" alt="FanaPod Ratatui dashboard: a table of live Podman containers with CPU and memory beside a shell profile editor."><span class="name">FanaPod</span><span class="what">Podman container stats and shell profiles on one terminal screen, Rust and Ratatui.</span><span class="lang">Rust <b class="st">★ 1</b></span>
+        <span class="no">B.05</span><img src="./assets/projects/FanaPod.webp" srcset="./assets/projects/FanaPod-640.webp 640w, ./assets/projects/FanaPod.webp 844w" sizes="88px" width="844" height="652" loading="lazy" decoding="async" alt="FanaPod Ratatui dashboard: a table of live Podman containers with CPU and memory beside a shell profile editor."><span class="name">FanaPod</span><span class="what">Podman container stats and shell profiles on one terminal screen, Rust and Ratatui.</span><span class="lang">Rust <b class="st" data-stars="FanaPod">★ 1</b></span>
       </a></li>
       <li><a href="https://github.com/MasFana/fanapen">
-        <span class="no">B.06</span><img src="./assets/projects/fanapen.webp" width="1280" height="750" loading="lazy" decoding="async" alt="FanaPen editor: HTML, CSS and JS panes with Monaco editing above a live preview."><span class="name">fanapen</span><span class="what">A CodePen-style playground with Monaco, instant preview and shareable projects, stored in SurrealDB.</span><span class="lang">Svelte <b class="st">★ 1</b></span>
+        <span class="no">B.06</span><img src="./assets/projects/fanapen.webp" srcset="./assets/projects/fanapen-640.webp 640w, ./assets/projects/fanapen.webp 1280w" sizes="88px" width="1280" height="750" loading="lazy" decoding="async" alt="FanaPen editor: HTML, CSS and JS panes with Monaco editing above a live preview."><span class="name">fanapen</span><span class="what">A CodePen-style playground with Monaco, instant preview and shareable projects, stored in SurrealDB.</span><span class="lang">Svelte <b class="st" data-stars="fanapen">★ 1</b></span>
       </a></li>
       <li><a href="https://vecbam.streamlit.app/">
-        <span class="no">B.07</span><img src="./assets/projects/hybrid-cnn-cbam.webp" width="1280" height="900" loading="lazy" decoding="async" alt="Streamlit app titled Deteksi Penyakit Cabai: a model picker and an image upload box."><span class="name">chili leaf CNN</span><span class="what">Streamlit demo that spots chili plant leaf disease with a VGG16 plus EfficientNetB0 hybrid and CBAM attention.</span><span class="lang">Python <b class="st">★ 5</b></span>
+        <span class="no">B.07</span><img src="./assets/projects/hybrid-cnn-cbam.webp" srcset="./assets/projects/hybrid-cnn-cbam-640.webp 640w, ./assets/projects/hybrid-cnn-cbam.webp 1280w" sizes="88px" width="1280" height="900" loading="lazy" decoding="async" alt="Streamlit app titled Deteksi Penyakit Cabai: a model picker and an image upload box."><span class="name">chili leaf CNN</span><span class="what">Streamlit demo that spots chili plant leaf disease with a VGG16 plus EfficientNetB0 hybrid and CBAM attention.</span><span class="lang">Python <b class="st" data-stars="Hybrid-CNN-VGG16-EfficientNetB0-dengan-CBAM">★ 5</b></span>
       </a></li>
       <li><a href="https://github.com/MasFana/fanamd">
-        <span class="no">B.08</span><span class="pc" aria-hidden="true"></span><span class="name">fanamd</span><span class="what">A virtual file system on SurrealDB graph edges, with recursive deletes and Svelte 5 runes.</span><span class="lang">TypeScript <b class="st">★ 1</b></span>
+        <span class="no">B.08</span><span class="pc" aria-hidden="true"></span><span class="name">fanamd</span><span class="what">A virtual file system on SurrealDB graph edges, with recursive deletes and Svelte 5 runes.</span><span class="lang">TypeScript <b class="st" data-stars="fanamd">★ 1</b></span>
       </a></li>
       <li><a href="https://github.com/MasFana/FanyaWaifuBot">
         <span class="no">B.09</span><span class="pc" aria-hidden="true"></span><span class="name">FanyaWaifuBot</span><span class="what">A Telegram companion bot with SQLite FTS5 memory. No product story here, I just kept building it.</span><span class="lang">TypeScript</span>
@@ -292,7 +295,7 @@
         <span class="no">B.10</span><span class="pc" aria-hidden="true"></span><span class="name">FanCrypt</span><span class="what">AES-256-GCM directory encryption that deletes the originals once a file is encrypted. That part is deliberate.</span><span class="lang">Python</span>
       </a></li>
       <li><a href="https://github.com/MasFana/QT-U-NET-MobileNet-BGReplacer">
-        <span class="no">B.11</span><span class="pc" aria-hidden="true"></span><span class="name">QT-U-NET BgReplacer</span><span class="what">Live background replacement at 30 FPS on a USB 2.0 webcam, because that is the webcam I have.</span><span class="lang">Python <b class="st">★ 2</b></span>
+        <span class="no">B.11</span><span class="pc" aria-hidden="true"></span><span class="name">QT-U-NET BgReplacer</span><span class="what">Live background replacement at 30 FPS on a USB 2.0 webcam, because that is the webcam I have.</span><span class="lang">Python <b class="st" data-stars="QT-U-NET-MobileNet-BGReplacer">★ 2</b></span>
       </a></li>
       <li><a href="https://github.com/MasFana?tab=repositories">
         <span class="no">B.12</span><span class="pc" aria-hidden="true"></span><span class="name">and the rest</span><span class="what">121 public repositories in all. Forks are left out of everything on this page.</span><span class="lang">GitHub</span>
@@ -303,28 +306,28 @@
   <hr class="rule">
 
   <!-- 03 / demos served from this domain -->
-  <section class="shell">
+  <section class="shell" id="demos" data-nav="work">
     <div class="head">
       <span class="mono">file 03</span>
       <h2 class="disp">Runnable on this domain</h2>
     </div>
     <p class="sub">Small web demos served from masfana.github.io, coursework included. Each one opens in a tab and runs client-side.</p>
     <div class="strip">
-      <a class="demo" href="https://masfana.github.io/cpp/"><img src="./assets/projects/deasherian-cpp.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Deasherian CPP Terminal: a browser terminal window running a compiled C++ console program."><span>Deasherian CPP<small>six C++ programs compiled to wasm</small></span></a>
-      <a class="demo" href="https://masfana.github.io/iot/"><img src="./assets/projects/iot-dashboard.webp" width="1280" height="800" loading="lazy" decoding="async" alt="IoT dashboard with temperature and humidity gauges and a history chart fed over MQTT."><span>IoT Dashboard<small>MQTT gauges and a history chart</small></span></a>
-      <a class="demo" href="https://masfana.github.io/quest/"><img src="./assets/projects/teyvat-tracker.webp" width="1280" height="1288" loading="lazy" decoding="async" alt="Teyvat progress tracker with a lifetime progress bar, a commission log and an expedition timer."><span>Teyvat Tracker<small>progress saved in localStorage</small></span></a>
-      <a class="demo" href="https://masfana.github.io/ranggarelay/"><img src="./assets/projects/esp32-relay.webp" width="1280" height="800" loading="lazy" decoding="async" alt="ESP32 relay panel with four toggles, a temperature and humidity readout and a connection status line."><span>ESP32 Relays<small>four switches and a sensor over MQTT</small></span></a>
-      <a class="demo" href="https://masfana.github.io/tfjscolor/"><img src="./assets/projects/ki-awet-scanner.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Ki-Awet smart scanner page with a camera view and beef freshness readouts."><span>Ki-Awet Scanner<small>beef freshness from a camera</small></span></a>
-      <a class="demo" href="https://masfana.github.io/trie/"><img src="./assets/projects/trie-visualizer.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Trie visualizer showing nodes linked as words are inserted."><span>Trie Visualizer<small>watch words land in a trie</small></span></a>
-      <a class="demo" href="https://masfana.github.io/vcpp/"><img src="./assets/projects/cpp-lab.webp" width="1280" height="800" loading="lazy" decoding="async" alt="C++ Lab lesson page with nested looping code beside a step-by-step animation."><span>C++ Lab<small>loops and arrays, animated</small></span></a>
-      <a class="demo" href="https://masfana.github.io/indexmenucpp/"><img src="./assets/projects/cpp-memory.webp" width="1280" height="1134" loading="lazy" decoding="async" alt="C++ memory visualizer showing a 2D array and an array of structs as labelled memory cells."><span>C++ Memory<small>2D arrays and structs in memory</small></span></a>
+      <a class="demo" href="https://masfana.github.io/cpp/"><img src="./assets/projects/deasherian-cpp.webp" srcset="./assets/projects/deasherian-cpp-640.webp 640w, ./assets/projects/deasherian-cpp.webp 1280w" sizes="(min-width: 1100px) 22vw, (min-width: 760px) 30vw, 45vw" width="1280" height="800" loading="lazy" decoding="async" alt="Deasherian CPP Terminal: a browser terminal window running a compiled C++ console program."><span>Deasherian CPP<small>six C++ programs compiled to wasm</small></span></a>
+      <a class="demo" href="https://masfana.github.io/iot/"><img src="./assets/projects/iot-dashboard.webp" srcset="./assets/projects/iot-dashboard-640.webp 640w, ./assets/projects/iot-dashboard.webp 1280w" sizes="(min-width: 1100px) 22vw, (min-width: 760px) 30vw, 45vw" width="1280" height="800" loading="lazy" decoding="async" alt="IoT dashboard with temperature and humidity gauges and a history chart fed over MQTT."><span>IoT Dashboard<small>MQTT gauges and a history chart</small></span></a>
+      <a class="demo" href="https://masfana.github.io/quest/"><img src="./assets/projects/teyvat-tracker.webp" srcset="./assets/projects/teyvat-tracker-640.webp 640w, ./assets/projects/teyvat-tracker.webp 1280w" sizes="(min-width: 1100px) 22vw, (min-width: 760px) 30vw, 45vw" width="1280" height="1288" loading="lazy" decoding="async" alt="Teyvat progress tracker with a lifetime progress bar, a commission log and an expedition timer."><span>Teyvat Tracker<small>progress saved in localStorage</small></span></a>
+      <a class="demo" href="https://masfana.github.io/ranggarelay/"><img src="./assets/projects/esp32-relay.webp" srcset="./assets/projects/esp32-relay-640.webp 640w, ./assets/projects/esp32-relay.webp 1280w" sizes="(min-width: 1100px) 22vw, (min-width: 760px) 30vw, 45vw" width="1280" height="800" loading="lazy" decoding="async" alt="ESP32 relay panel with four toggles, a temperature and humidity readout and a connection status line."><span>ESP32 Relays<small>four switches and a sensor over MQTT</small></span></a>
+      <a class="demo" href="https://masfana.github.io/tfjscolor/"><img src="./assets/projects/ki-awet-scanner.webp" srcset="./assets/projects/ki-awet-scanner-640.webp 640w, ./assets/projects/ki-awet-scanner.webp 1280w" sizes="(min-width: 1100px) 22vw, (min-width: 760px) 30vw, 45vw" width="1280" height="800" loading="lazy" decoding="async" alt="Ki-Awet smart scanner page with a camera view and beef freshness readouts."><span>Ki-Awet Scanner<small>beef freshness from a camera</small></span></a>
+      <a class="demo" href="https://masfana.github.io/trie/"><img src="./assets/projects/trie-visualizer.webp" srcset="./assets/projects/trie-visualizer-640.webp 640w, ./assets/projects/trie-visualizer.webp 1280w" sizes="(min-width: 1100px) 22vw, (min-width: 760px) 30vw, 45vw" width="1280" height="800" loading="lazy" decoding="async" alt="Trie visualizer showing nodes linked as words are inserted."><span>Trie Visualizer<small>watch words land in a trie</small></span></a>
+      <a class="demo" href="https://masfana.github.io/vcpp/"><img src="./assets/projects/cpp-lab.webp" srcset="./assets/projects/cpp-lab-640.webp 640w, ./assets/projects/cpp-lab.webp 1280w" sizes="(min-width: 1100px) 22vw, (min-width: 760px) 30vw, 45vw" width="1280" height="800" loading="lazy" decoding="async" alt="C++ Lab lesson page with nested looping code beside a step-by-step animation."><span>C++ Lab<small>loops and arrays, animated</small></span></a>
+      <a class="demo" href="https://masfana.github.io/indexmenucpp/"><img src="./assets/projects/cpp-memory.webp" srcset="./assets/projects/cpp-memory-640.webp 640w, ./assets/projects/cpp-memory.webp 1280w" sizes="(min-width: 1100px) 22vw, (min-width: 760px) 30vw, 45vw" width="1280" height="1134" loading="lazy" decoding="async" alt="C++ memory visualizer showing a 2D array and an array of structs as labelled memory cells."><span>C++ Memory<small>2D arrays and structs in memory</small></span></a>
     </div>
   </section>
 
   <hr class="rule">
 
   <!-- 04 / also published -->
-  <section class="shell">
+  <section class="shell" id="published" data-nav="work">
     <div class="head">
       <span class="mono">file 04</span>
       <h2 class="disp">Also published</h2>
@@ -332,13 +335,13 @@
     <p class="sub">Three starters and examples that get starred more than my own apps do.</p>
     <ul class="bench">
       <li><a href="https://github.com/MasFana/Github-Image-Bucket-API">
-        <span class="no">C.01</span><span class="pc" aria-hidden="true"></span><span class="name">Image Bucket API</span><span class="what">Express API that uploads, lists and deletes images kept in a GitHub repository.</span><span class="lang">Node.js <b class="st">★ 8</b></span>
+        <span class="no">C.01</span><span class="pc" aria-hidden="true"></span><span class="name">Image Bucket API</span><span class="what">Express API that uploads, lists and deletes images kept in a GitHub repository.</span><span class="lang">Node.js <b class="st" data-stars="Github-Image-Bucket-API">★ 8</b></span>
       </a></li>
       <li><a href="https://github.com/MasFana/Nativewind-Starter">
-        <span class="no">C.02</span><span class="pc" aria-hidden="true"></span><span class="name">NativeWind Starter</span><span class="what">Expo and NativeWind template for React Native apps styled with Tailwind classes.</span><span class="lang">React Native <b class="st">★ 8</b></span>
+        <span class="no">C.02</span><span class="pc" aria-hidden="true"></span><span class="name">NativeWind Starter</span><span class="what">Expo and NativeWind template for React Native apps styled with Tailwind classes.</span><span class="lang">React Native <b class="st" data-stars="Nativewind-Starter">★ 8</b></span>
       </a></li>
       <li><a href="https://github.com/MasFana/masfana-mongodb-example-auth">
-        <span class="no">C.03</span><span class="pc" aria-hidden="true"></span><span class="name">MongoDB auth example</span><span class="what">Hono app with register, login, cookie sessions and a protected route, backed by MongoDB on Cloudflare Workers.</span><span class="lang">TypeScript <b class="st">★ 8</b></span>
+        <span class="no">C.03</span><span class="pc" aria-hidden="true"></span><span class="name">MongoDB auth example</span><span class="what">Hono app with register, login, cookie sessions and a protected route, backed by MongoDB on Cloudflare Workers.</span><span class="lang">TypeScript <b class="st" data-stars="masfana-mongodb-example-auth">★ 8</b></span>
       </a></li>
     </ul>
   </section>
@@ -355,21 +358,43 @@
       <div class="prose">
         <p>I am Adrian Fathan Imama, a computer science student in Indonesia. I have started 98 repositories of my own since November 2023 and finished a few dozen of them, which is the ratio I am going with.</p>
         <p>None of these came from a roadmap. Each one is a problem I ran into, an idea for what would fix it, and a program that does the fixing: a rent ledger for a boarding house, a fertilizer quota for the people handing it out, a manga reader that does not fight you with ads, a dictionary that works while you are still reading.</p>
-        <p>Go, Rust, Kotlin, TypeScript and Svelte carry the apps. Python carries the machine learning notebooks. SQLite or Postgres sits underneath. Every stack item below has a repository somewhere above.</p>
+        <p>Go, Rust, Kotlin, TypeScript and Svelte carry the apps. Python carries the machine learning notebooks. SQLite or Postgres sits underneath. Every chip below links to a repository that uses it.</p>
         <ul class="stack">
-          <li>Go</li><li>Rust</li><li>Kotlin</li><li>TypeScript</li><li>Svelte</li><li>Python</li><li>PostgreSQL</li><li>SQLite</li><li>Cloudflare Workers</li><li>Laravel</li><li>TensorFlow</li><li>Tauri</li>
+          <li><a href="https://github.com/MasFana/AnonChat" title="Go, in MasFana/AnonChat" aria-label="Go, used in MasFana/AnonChat">Go</a></li>
+          <li><a href="https://github.com/MasFana/pw-matrix-router" title="Rust, in MasFana/pw-matrix-router" aria-label="Rust, used in MasFana/pw-matrix-router">Rust</a></li>
+          <li><a href="https://github.com/MasFana/FanaCumik-App" title="Kotlin, in MasFana/FanaCumik-App" aria-label="Kotlin, used in MasFana/FanaCumik-App">Kotlin</a></li>
+          <li><a href="https://github.com/MasFana/AnonChat" title="TypeScript, in MasFana/AnonChat" aria-label="TypeScript, used in MasFana/AnonChat">TypeScript</a></li>
+          <li><a href="https://github.com/MasFana/FanaRAG" title="Svelte, in MasFana/FanaRAG" aria-label="Svelte, used in MasFana/FanaRAG">Svelte</a></li>
+          <li><a href="https://github.com/MasFana/BaccoSense" title="Python, in MasFana/BaccoSense" aria-label="Python, used in MasFana/BaccoSense">Python</a></li>
+          <li><a href="https://github.com/MasFana/fana-mail" title="PostgreSQL, in MasFana/fana-mail" aria-label="PostgreSQL, used in MasFana/fana-mail">PostgreSQL</a></li>
+          <li><a href="https://github.com/MasFana/FanaCumik-App" title="SQLite, in MasFana/FanaCumik-App" aria-label="SQLite, used in MasFana/FanaCumik-App">SQLite</a></li>
+          <li><a href="https://github.com/MasFana/FanaCumik-API" title="Cloudflare Workers, in MasFana/FanaCumik-API" aria-label="Cloudflare Workers, used in MasFana/FanaCumik-API">Cloudflare Workers</a></li>
+          <li><a href="https://github.com/MasFana/BaccoSense" title="Laravel, in MasFana/BaccoSense" aria-label="Laravel, used in MasFana/BaccoSense">Laravel</a></li>
+          <li><a href="https://github.com/MasFana/Hybrid-CNN-VGG16-EfficientNetB0-dengan-CBAM" title="TensorFlow, in the chili leaf classifier" aria-label="TensorFlow, used in the chili leaf classifier">TensorFlow</a></li>
+          <li><a href="https://github.com/MasFana/FanaBabel" title="Tauri, in MasFana/FanaBabel" aria-label="Tauri, used in MasFana/FanaBabel">Tauri</a></li>
+          <li><a href="https://github.com/MasFana/AnonChat" title="Tailwind CSS, in MasFana/AnonChat" aria-label="Tailwind CSS, used in MasFana/AnonChat">Tailwind CSS</a></li>
+          <li><a href="https://github.com/MasFana/FanaRAG" title="SvelteKit, in MasFana/FanaRAG" aria-label="SvelteKit, used in MasFana/FanaRAG">SvelteKit</a></li>
+          <li><a href="https://github.com/MasFana/AnonChat" title="React, in MasFana/AnonChat" aria-label="React, used in MasFana/AnonChat">React</a></li>
+          <li><a href="https://github.com/MasFana/FanaCumik-API" title="Hono, in MasFana/FanaCumik-API" aria-label="Hono, used in MasFana/FanaCumik-API">Hono</a></li>
+          <li><a href="https://github.com/MasFana/SvelteKit-D1-Drizzle-Example" title="Cloudflare D1, in MasFana/SvelteKit-D1-Drizzle-Example" aria-label="Cloudflare D1, used in MasFana/SvelteKit-D1-Drizzle-Example">Cloudflare D1</a></li>
+          <li><a href="https://github.com/MasFana/Capstone" title="Docker, in MasFana/Capstone" aria-label="Docker, used in MasFana/Capstone">Docker</a></li>
+          <li><a href="https://github.com/MasFana/FanaCumik-App" title="Compose Multiplatform, in MasFana/FanaCumik-App" aria-label="Compose Multiplatform, used in MasFana/FanaCumik-App">Compose Multiplatform</a></li>
+          <li><a href="https://github.com/MasFana/FanaPod" title="Ratatui, in MasFana/FanaPod" aria-label="Ratatui, used in MasFana/FanaPod">Ratatui</a></li>
         </ul>
       </div>
       <aside class="card-note">
         <h3 class="disp">On the record</h3>
         <dl>
           <dt>Handle</dt><dd><a href="https://github.com/MasFana">MasFana</a></dd>
-          <dt>Public repos</dt><dd>121</dd>
-          <dt>Repos started</dt><dd>98 since Nov 2023</dd>
-          <dt>Top repo</dt><dd><a href="https://sm.fana.my.id/">sveltemark, 76★</a></dd>
-          <dt>Blog</dt><dd><a href="https://tools.fana.my.id">tools.fana.my.id</a></dd>
+          <dt>Public repos</dt><dd data-figure="public_repos">121</dd>
+          <dt>Followers</dt><dd data-figure="followers">78</dd>
+          <dt>Stars, my repos</dt><dd data-figure="stars_total">184</dd>
+          <dt>Own repos</dt><dd><span data-figure="own_repos">98</span> without forks</dd>
+          <dt>Top repo</dt><dd><a href="https://sm.fana.my.id/">SvelteMark, <span data-stars="sveltemark">76</span>★</a></dd>
+          <dt>Blog</dt><dd><a href="https://fana.my.id">fana.my.id</a></dd>
+          <dt>Tools</dt><dd><a href="https://tools.fana.my.id">tools.fana.my.id</a></dd>
         </dl>
-        <p class="sub" style="margin-top:1rem;font-size:.85rem">Figures read from GitHub on 6 December 2026 and kept here as a snapshot.</p>
+        <p class="sub fig-note" data-figures-note>Figures read from the GitHub API on 6 December 2026 and kept in this page as a snapshot.</p>
       </aside>
     </div>
   </section>
@@ -408,7 +433,9 @@
 
   function paint() {
     root.dataset.theme = night ? 'night' : 'paper';
+    btn.hidden = false;
     btn.setAttribute('aria-pressed', String(night));
+    btn.setAttribute('aria-label', night ? 'Night theme' : 'Paper theme');
     btn.textContent = night ? 'Night' : 'Paper';
     try { localStorage.setItem('theme', night ? 'night' : 'paper'); } catch (e) {}
   }
@@ -435,6 +462,75 @@
     cards.forEach(function (c) { io.observe(c); });
   } else {
     cards.forEach(function (c) { c.classList.add('in'); });
+  }
+
+  // which file the reader is in
+  var links = {}, targets = [];
+  document.querySelectorAll('.masthead nav a').forEach(function (a) {
+    var id = a.getAttribute('href').slice(1);
+    links[id] = a;
+    var s = document.getElementById(id);
+    if (s) targets.push(s);
+  });
+  document.querySelectorAll('main section[data-nav]').forEach(function (s) { targets.push(s); });
+  if ('IntersectionObserver' in window && targets.length) {
+    var io2 = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var key = e.target.dataset.nav || e.target.id;
+        for (var k in links) { links[k].classList.remove('current'); links[k].removeAttribute('aria-current'); }
+        if (links[key]) { links[key].classList.add('current'); links[key].setAttribute('aria-current', 'true'); }
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    targets.forEach(function (s) { io2.observe(s); });
+  }
+
+  // the figures come from GitHub; whatever is written in the page stands if the API is asleep
+  var note = document.querySelector('[data-figures-note]');
+  function put(name, value) {
+    document.querySelectorAll('[data-figure="' + name + '"]').forEach(function (el) {
+      el.textContent = value.toLocaleString('en-US');
+    });
+  }
+  function putStars(repo, value) {
+    document.querySelectorAll('[data-stars="' + repo + '"]').forEach(function (el) {
+      el.textContent = el.textContent.replace(/\d+/, value.toLocaleString('en-US'));
+    });
+  }
+  function say(text, live) {
+    note.textContent = text;
+    note.classList.toggle('is-live', !!live);
+  }
+  function get(url) {
+    return fetch(url, { headers: { Accept: 'application/vnd.github+json' } }).then(function (r) {
+      if (!r.ok) throw new Error(r.status);
+      return r.json();
+    });
+  }
+  if (window.fetch && note) {
+    // one request first: if the hourly limit is spent, only that one is wasted
+    get('https://api.github.com/users/MasFana').then(function (user) {
+      put('public_repos', user.public_repos);
+      put('followers', user.followers);
+      return Promise.all([
+        get('https://api.github.com/users/MasFana/repos?per_page=100&page=1'),
+        get('https://api.github.com/users/MasFana/repos?per_page=100&page=2')
+      ]).then(function (res) {
+        var repos = res[0].concat(res[1]).filter(function (r) { return !r.fork; });
+        var total = 0;
+        repos.forEach(function (r) {
+          total += r.stargazers_count;
+          putStars(r.name, r.stargazers_count);
+        });
+        put('own_repos', repos.length);
+        put('stars_total', total);
+        say('Live from the GitHub API: ' + repos.length + ' repositories and ' + total + ' stars. Reload for numbers newer than these.', true);
+      }, function () {
+        say('Repositories and followers are live from the GitHub API. The star counts are the 6 December 2026 snapshot.', false);
+      });
+    }, function () {
+      say('GitHub did not answer, so the 6 December 2026 snapshot written into this page stands.', false);
+    });
   }
 })();
 </script>

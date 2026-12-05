@@ -79,7 +79,6 @@ body {
   font-family: var(--body);
   font-size: 1rem;
   line-height: 1.55;
-  overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   background: var(--ink);
   color: var(--paper);
@@ -162,14 +161,14 @@ a { color: inherit; }
 .masthead nav a {
   text-decoration: none; color: var(--on-ink-muted);
   font: 500 .72rem var(--mono); text-transform: uppercase; letter-spacing: .14em;
-  padding: .35rem 0; border-bottom: 2px solid transparent;
+  padding: .7rem 0; border-bottom: 2px solid transparent;
 }
 .masthead nav a:hover { color: var(--paper); border-bottom-color: var(--spot); }
 
 .theme {
   border: 1px solid var(--hair); background: none; color: var(--paper);
   font: 500 .7rem var(--mono); letter-spacing: .14em; text-transform: uppercase;
-  padding: .45rem .7rem; cursor: pointer; border-radius: 2px; min-height: 34px;
+  padding: .45rem .7rem; cursor: pointer; border-radius: 2px; min-height: 44px; min-width: 44px;
 }
 .theme:hover { border-color: var(--spot); color: var(--spot); }
 
@@ -259,6 +258,7 @@ section { padding-block: clamp(3.5rem, 9vw, 7rem); }
 }
 
 .ep {
+  position: relative;
   display: flex; flex-direction: column;
   background: var(--panel);
   border: 2px solid var(--paper);
@@ -330,11 +330,12 @@ section { padding-block: clamp(3.5rem, 9vw, 7rem); }
 .prose p { margin: 0 0 1rem; max-width: 62ch; }
 .prose a { color: var(--spot); text-underline-offset: 3px; }
 .stack { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .45rem; }
-.stack li {
-  font: 500 .7rem var(--mono); letter-spacing: .1em; text-transform: uppercase;
-  border: 1px solid var(--hair); padding: .3rem .55rem; border-radius: 2px;
-  color: var(--on-ink-muted);
+.stack li { font: 500 .7rem var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+.stack a {
+  display: inline-block; border: 1px solid var(--hair); padding: .5rem .6rem;
+  border-radius: 2px; color: var(--on-ink-muted); text-decoration: none;
 }
+.stack a:hover, .stack a:focus-visible { border-color: var(--spot); color: var(--spot); }
 .card-note {
   border: 2px solid var(--paper); padding: 1.2rem 1.3rem; background: var(--panel);
 }
@@ -365,16 +366,21 @@ footer {
   color: var(--on-ink-muted);
   display: flex; flex-wrap: wrap; gap: .6rem 1.5rem; align-items: baseline;
 }
-footer a { color: var(--on-ink-muted); }
+footer a { color: var(--on-ink-muted); display: inline-block; padding: .35rem 0; }
 footer a:hover { color: var(--spot); }
 footer .sp { margin-left: auto; }
 
 /* links inside a card: the card is a group, the title is the way in */
 .ep h3 a { text-decoration: none; }
 .ep h3 a:hover { color: var(--spot); }
+/* the card looks clickable, so it is: the title link stretches over the frame and
+   the meta links sit above it, which keeps each destination its own tab stop */
+.ep h3 a::after { content: ""; position: absolute; inset: 0; }
 .ep .meta a {
+  position: relative; z-index: 1;
   text-decoration: none; color: var(--on-ink-muted);
   border-bottom: 2px solid transparent;
+  padding: .55rem .45rem; margin: -.55rem 0;
 }
 .ep .meta a:hover { color: var(--spot); border-bottom-color: var(--spot); }
 .ep .meta a.go { margin-left: auto; color: var(--spot); }
@@ -418,4 +424,27 @@ footer .sp { margin-left: auto; }
 .ep .shot.ph b {
   font: 900 clamp(1.6rem, 5vw, 2.4rem) var(--display); text-transform: uppercase;
   color: var(--paper); opacity: .85; letter-spacing: .02em; text-align: center; padding: 0 .5rem;
+}
+
+/* the plate moves a little on hover: a running app, not a flat mockup */
+.ep .shot img { transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+.ep:hover .shot img, .ep:focus-within .shot img { transform: scale(1.045); }
+@media (prefers-reduced-motion: reduce) {
+  .ep .shot img { transition: none; }
+  .ep:hover .shot img, .ep:focus-within .shot img { transform: none; }
+  .demo, .demo:hover { transition: none; transform: none; box-shadow: none; }
+}
+
+/* the masthead says which file you are reading */
+.masthead nav a.current { color: var(--paper); border-bottom-color: var(--spot); }
+
+/* figure status line: a real state, not a badge */
+.fig-note {
+  display: block; margin-top: .9rem;
+  font: 500 .66rem var(--mono); letter-spacing: .1em; text-transform: uppercase;
+  color: var(--on-ink-muted);
+}
+.fig-note.is-live::before {
+  content: ""; display: inline-block; width: 7px; height: 7px; margin-right: .45rem;
+  background: var(--spot); border-radius: 50%; vertical-align: baseline;
 }
