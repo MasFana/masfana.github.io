@@ -123,7 +123,7 @@
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="masthead">
-  <a class="mark" href="#top">Mas<span>Fana</span> <small>file 00</small></a>
+  <a class="mark" href="#top">Mas<span>Fana</span></a>
   <nav aria-label="Sections">
     <a href="#work">Catalogue</a>
     <a href="#about">About</a>
@@ -138,9 +138,8 @@
   <!-- 00 / cover -->
   <section class="cover shell" id="top">
     <div>
-      <p class="slate mono"><svg class="reg-mark" width="14" height="14" aria-hidden="true"><use href="#ic-reg"/></svg>file 00 · self-intro</p>
       <h1 class="disp">Adrian Fathan Imama</h1>
-      <p class="lede">Computer science student in Indonesia, most at home in a terminal. Everything down here starts the same way: <b>I run into a problem, then write the program that fixes it</b>. A rent ledger for a boarding house, a fertilizer quota for the people handing it out, a manga reader that does not fight you with ads.</p>
+      <p class="lede">Informatics student (IF 23) in Indonesia, most at home in a terminal. Everything down here starts the same way: <b>I run into a problem, then write the program that fixes it</b>. A rent ledger for a boarding house, a fertilizer quota for the people handing it out, a manga reader that does not fight you with ads.</p>
       <ul class="facts">
         <li><b data-figure="own_repos">98</b> own repos</li>
         <li><b data-figure="public_repos">121</b> public in all</li>
@@ -158,8 +157,11 @@
           <b>005</b>
           <span>006</span><span>007</span><span>008</span><span>009</span>
         </div>
-        <img src="./assets/fana.webp" srcset="./assets/fana-640.webp 640w, ./assets/fana.webp 1024w" sizes="(min-width: 900px) 40vw, 88vw" width="1024" height="1024" fetchpriority="high" decoding="async" alt="Portrait plate of the author: a manga-style drawing of a young man in a dark suit and tie in front of a burning city skyline.">
-        <figcaption>plate 005 / the author</figcaption>
+        <div class="plate-frame">
+          <img src="./assets/fana.webp" srcset="./assets/fana-640.webp 640w, ./assets/fana.webp 1024w" sizes="(min-width: 900px) 40vw, 88vw" width="1024" height="1024" fetchpriority="high" decoding="async" alt="Portrait plate of the author: a manga-style drawing of a young man in a dark suit and tie in front of a burning city skyline.">
+          <canvas class="plate-shader" aria-hidden="true"></canvas>
+        </div>
+        <figcaption><svg class="reg-mark" width="13" height="13" aria-hidden="true"><use href="#ic-reg"/></svg>plate 005 / the author</figcaption>
       </figure>
       <div class="skill-band" aria-label="Skill set">
         <div class="skill-head">
@@ -434,6 +436,12 @@
     </ul>
   </section>
 
+  <div class="mascot-dock shell">
+    <button class="mascot" type="button" data-mood="portrait" aria-label="FanaCumik mascot, click to change expression">
+      <img src="./assets/mascot/portrait.webp" width="92" height="92" alt="" decoding="async">
+      <span class="mascot-tag" aria-hidden="true">OwO</span>
+    </button>
+  </div>
 </main>
 
 <footer>
@@ -457,6 +465,7 @@
     btn.textContent = night ? 'Night' : 'Paper';
     try { localStorage.setItem('theme', night ? 'night' : 'paper'); } catch (e) {}
   }
+  var setMood = null;
   var flip = function () { night = !night; paint(); };
   btn.addEventListener('click', function () {
     if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -464,6 +473,7 @@
     } else {
       flip();
     }
+    if (setMood) setMood('surprised', '!!', 1200);
   });
   paint();
 
@@ -478,15 +488,18 @@
       marqueeBtn.textContent = paused ? 'Pause' : 'Play';
     });
   }
-  var raf = 0;
-  function progress() {
-    raf = 0;
-    var h = document.documentElement.scrollHeight - innerHeight;
-    bar.style.transform = 'scaleX(' + (h > 0 ? Math.min(scrollY / h, 1) : 0) + ')';
+  var hasScrollTimeline = typeof CSS !== 'undefined' && CSS.supports && CSS.supports('animation-timeline', 'scroll()');
+  if (!hasScrollTimeline && bar) {
+    var raf = 0;
+    var progress = function () {
+      raf = 0;
+      var h = document.documentElement.scrollHeight - innerHeight;
+      bar.style.transform = 'scaleX(' + (h > 0 ? Math.min(scrollY / h, 1) : 0) + ')';
+    };
+    addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(progress); }, { passive: true });
+    addEventListener('resize', progress);
+    progress();
   }
-  addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(progress); }, { passive: true });
-  addEventListener('resize', progress);
-  progress();
 
   var cards = document.querySelectorAll('[data-reveal]');
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
@@ -567,6 +580,219 @@
     }, function () {
       say('GitHub did not answer, so the 6 December 2026 snapshot written into this page stands.', false);
     });
+  }
+
+  // FanaCumik mascot: section-aware mood reactions + click cycle
+  var mascot = document.querySelector('.mascot');
+  if (mascot) {
+    var mImg = mascot.querySelector('img');
+    var mTag = mascot.querySelector('.mascot-tag');
+    var moods = [
+      ['portrait', 'OwO'],
+      ['happy', '^_^'],
+      ['hmm', '...'],
+      ['surprised', '!!'],
+      ['smug', 'heh']
+    ];
+    var moodIdx = 0, moodTimer = 0, currentMood = 'portrait';
+    setMood = function (name, tag, holdMs) {
+      clearTimeout(moodTimer);
+      if (currentMood !== name) {
+        currentMood = name;
+        mascot.dataset.mood = name;
+        mImg.src = './assets/mascot/' + name + '.webp';
+      }
+      if (tag) mTag.textContent = tag;
+      mascot.classList.remove('is-pop');
+      void mascot.offsetWidth;
+      mascot.classList.add('is-pop');
+      if (holdMs) {
+        moodTimer = setTimeout(function () { setMood('portrait', 'OwO'); }, holdMs);
+      }
+    };
+    mascot.addEventListener('click', function () {
+      moodIdx = (moodIdx + 1) % moods.length;
+      setMood(moods[moodIdx][0], moods[moodIdx][1]);
+    });
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      var secMoods = { top: ['portrait', 'OwO'], work: ['happy', '^_^'], bench: ['hmm', '...'], demos: ['hmm', 'hmm'], published: ['smug', 'heh'], about: ['smug', 'IF 23'], contact: ['happy', 'hi!'] };
+      if ('IntersectionObserver' in window) {
+        var mio = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (!e.isIntersecting) return;
+            var m = secMoods[e.target.id];
+            if (m && !moodTimer) setMood(m[0], m[1]);
+          });
+        }, { rootMargin: '-42% 0px -50% 0px' });
+        document.querySelectorAll('main section[id]').forEach(function (s) { mio.observe(s); });
+      }
+      document.querySelectorAll('.ep.lead, .ep.app').forEach(function (el) {
+        el.addEventListener('pointerenter', function () { setMood('happy', '^_^'); });
+      });
+    }
+    addEventListener('load', function () {
+      moods.slice(1).forEach(function (m) { var im = new Image(); im.src = './assets/mascot/' + m[0] + '.webp'; });
+    });
+  }
+
+  // WebGL halftone + ember print shader on portrait plate
+  var reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var frame = document.querySelector('.plate-frame');
+  var plateCanvas = document.querySelector('.plate-shader');
+  var plateImg = frame && frame.querySelector('img');
+  if (!reduceMotion && frame && plateCanvas && plateImg) {
+    var bootShader = function () {
+      var gl = plateCanvas.getContext('webgl', { alpha: false, antialias: false, powerPreference: 'low-power' });
+      if (!gl || !plateImg.naturalWidth) return;
+      var vsSrc = 'attribute vec2 a;varying vec2 v;void main(){v=vec2(a.x*.5+.5,.5-a.y*.5);gl_Position=vec4(a,0.,1.);}';
+      var fsSrc = [
+        'precision mediump float;',
+        'uniform sampler2D uTex;',
+        'uniform vec2 uRes,uMouse;',
+        'uniform float uTime,uHover,uPulse,uPaper;',
+        'varying vec2 v;',
+        'float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}',
+        'void main(){',
+        '  vec2 uv=v;',
+        '  vec2 d=uv-uMouse;',
+        '  float dist=length(d*vec2(uRes.x/uRes.y,1.));',
+        '  float wave=sin(dist*46.-uPulse*18.)*exp(-dist*6.)*exp(-uPulse*3.2)*0.012*step(.001,uPulse);',
+        '  uv+=normalize(d+1e-4)*wave+(uMouse-.5)*uHover*-0.012;',
+        '  float split=(0.0018+0.0045*uHover*exp(-dist*3.5));',
+        '  float r=texture2D(uTex,clamp(uv+vec2(split,0.),0.,1.)).r;',
+        '  vec3 base=texture2D(uTex,clamp(uv,0.,1.)).rgb;',
+        '  vec3 col=vec3(mix(base.r,r,.65),base.g,base.b);',
+        '  float lum=dot(col,vec3(.299,.587,.114));',
+        '  vec2 fc=gl_FragCoord.xy;',
+        '  float ang=.7854;',
+        '  vec2 rf=mat2(cos(ang),-sin(ang),sin(ang),cos(ang))*fc/5.5;',
+        '  float dotVal=smoothstep(.45,.15,length(fract(rf)-.5)-sqrt(1.-lum)*.34);',
+        '  float loupe=smoothstep(.42,.04,dist)*uHover;',
+        '  vec3 ink=mix(vec3(.063,.067,.082),vec3(.957,.937,.906),uPaper*.12);',
+        '  vec3 spot=vec3(1.,.396,.231);',
+        '  vec3 tone=mix(col,mix(col,spot*dotVal+ink*(1.-dotVal)*.35,.55),loupe);',
+        '  float ember=smoothstep(.45,.95,col.r-col.b)*(0.5+0.5*sin(uTime*2.4+uv.y*9.+uv.x*5.));',
+        '  tone+=spot*ember*.09;',
+        '  tone+=(hash(fc+fract(uTime)*.1)-.5)*.035;',
+        '  gl_FragColor=vec4(tone,1.);',
+        '}'
+      ].join('\n');
+      var mk = function (type, src) {
+        var s = gl.createShader(type);
+        gl.shaderSource(s, src);
+        gl.compileShader(s);
+        return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null;
+      };
+      var vs = mk(gl.VERTEX_SHADER, vsSrc), fs = mk(gl.FRAGMENT_SHADER, fsSrc);
+      if (!vs || !fs) return;
+      var prog = gl.createProgram();
+      gl.attachShader(prog, vs); gl.attachShader(prog, fs); gl.linkProgram(prog);
+      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
+      gl.useProgram(prog);
+      var buf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,1,1]), gl.STATIC_DRAW);
+      var loc = gl.getAttribLocation(prog, 'a');
+      gl.enableVertexAttribArray(loc);
+      gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+      var tex = gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, plateImg);
+      var uRes = gl.getUniformLocation(prog, 'uRes');
+      var uMouse = gl.getUniformLocation(prog, 'uMouse');
+      var uTime = gl.getUniformLocation(prog, 'uTime');
+      var uHover = gl.getUniformLocation(prog, 'uHover');
+      var uPulse = gl.getUniformLocation(prog, 'uPulse');
+      var uPaper = gl.getUniformLocation(prog, 'uPaper');
+      var mx = .5, my = .5, tx = .5, ty = .5, hv = 0, thv = 0, pulse = 0, inView = true, sRaf = 0, t0 = performance.now();
+      var resizeC = function () {
+        var dpr = Math.min(devicePixelRatio || 1, 2);
+        var w = Math.max(1, Math.round(frame.clientWidth * dpr));
+        var h = Math.max(1, Math.round(frame.clientHeight * dpr));
+        if (plateCanvas.width !== w || plateCanvas.height !== h) { plateCanvas.width = w; plateCanvas.height = h; gl.viewport(0, 0, w, h); }
+      };
+      var draw = function (now) {
+        sRaf = 0;
+        if (!inView || document.hidden) return;
+        resizeC();
+        mx += (tx - mx) * .16; my += (ty - my) * .16; hv += (thv - hv) * .14;
+        if (pulse > 0) { pulse += .035; if (pulse > 2.2) pulse = 0; }
+        gl.uniform2f(uRes, plateCanvas.width, plateCanvas.height);
+        gl.uniform2f(uMouse, mx, my);
+        gl.uniform1f(uTime, (now - t0) * .001);
+        gl.uniform1f(uHover, hv);
+        gl.uniform1f(uPulse, pulse);
+        gl.uniform1f(uPaper, root.dataset.theme === 'paper' ? 1 : 0);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+        sRaf = requestAnimationFrame(draw);
+      };
+      var kick = function () { if (!sRaf && inView && !document.hidden) sRaf = requestAnimationFrame(draw); };
+      frame.addEventListener('pointermove', function (e) {
+        if (e.pointerType === 'touch') return;
+        var r = frame.getBoundingClientRect();
+        tx = (e.clientX - r.left) / r.width;
+        ty = (e.clientY - r.top) / r.height;
+        thv = 1;
+        kick();
+      });
+      frame.addEventListener('pointerleave', function () { thv = 0; });
+      frame.addEventListener('click', function (e) {
+        var r = frame.getBoundingClientRect();
+        tx = (e.clientX - r.left) / r.width;
+        ty = (e.clientY - r.top) / r.height;
+        pulse = .01;
+        kick();
+      });
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (es) { inView = es[0].isIntersecting; if (inView) kick(); }).observe(frame);
+      }
+      document.addEventListener('visibilitychange', function () { if (!document.hidden) kick(); });
+      plateCanvas.classList.add('is-on');
+      kick();
+    };
+    if (plateImg.complete && plateImg.naturalWidth) bootShader();
+    else plateImg.addEventListener('load', bootShader, { once: true });
+  }
+
+  // Custom print-reticle cursor (fine pointer + no reduced motion only; leaves OS cursor intact)
+  if (!reduceMotion && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    var ret = document.createElement('div');
+    ret.className = 'reticle';
+    ret.setAttribute('aria-hidden', 'true');
+    var rTag = document.createElement('span');
+    rTag.className = 'reticle-tag';
+    ret.appendChild(rTag);
+    document.body.appendChild(ret);
+    var rx = -99, ry = -99, cx = -99, cy = -99, rRaf = 0, rVis = false;
+    var stepRet = function () {
+      rRaf = 0;
+      cx += (rx - cx) * .26;
+      cy += (ry - cy) * .26;
+      ret.style.transform = 'translate3d(' + cx.toFixed(1) + 'px,' + cy.toFixed(1) + 'px,0)';
+      if (Math.abs(rx - cx) > .2 || Math.abs(ry - cy) > .2) rRaf = requestAnimationFrame(stepRet);
+    };
+    document.addEventListener('pointermove', function (e) {
+      if (e.pointerType !== 'mouse') return;
+      rx = e.clientX; ry = e.clientY;
+      if (!rVis) { cx = rx; cy = ry; rVis = true; ret.classList.add('is-vis'); }
+      var t = e.target && e.target.closest ? e.target.closest('.plate-frame, .mascot, .theme, .marquee-toggle, .ep, a, button') : null;
+      if (t) {
+        if (t.classList.contains('plate-frame')) { ret.dataset.state = 'scan'; rTag.textContent = 'SCAN'; }
+        else if (t.classList.contains('mascot')) { ret.dataset.state = 'act'; rTag.textContent = 'POKE'; }
+        else if (t.classList.contains('theme')) { ret.dataset.state = 'act'; rTag.textContent = 'FLIP'; }
+        else if (t.classList.contains('marquee-toggle')) { ret.dataset.state = 'act'; rTag.textContent = t.textContent; }
+        else { ret.dataset.state = 'act'; rTag.textContent = 'OPEN'; }
+      } else {
+        ret.dataset.state = '';
+        rTag.textContent = '';
+      }
+      if (!rRaf) rRaf = requestAnimationFrame(stepRet);
+    }, { passive: true });
+    document.addEventListener('pointerleave', function () { rVis = false; ret.classList.remove('is-vis'); });
   }
 })();
 </script>
