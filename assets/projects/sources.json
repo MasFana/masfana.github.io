@@ -551,11 +551,11 @@
     "image": {
       "file": "assets/projects/fanacumik-app.webp",
       "kind": "screenshot",
-      "source": "/home/masfana/Documents/Projects/KOTLIN/fana-cumik/docs/screenshots/mobile-browse.png, composed onto a 1280x800 ink plate",
-      "width": 1280,
-      "height": 800,
-      "bytes": 59332,
-      "alt": "The FanaCumik app on a phone: a library shelf of manga covers from Asura Scans, with search, filter and sort controls above it."
+      "source": "/home/masfana/Documents/Projects/KOTLIN/fana-cumik/docs/screenshots/mobile-browse.png (520x1125, the dark Android library) scaled 0.858, and /home/masfana/Documents/Projects/KOTLIN/fana-cumik/docs/screenshots/web-browse.png (390x844, the light WebAssembly library in a browser) scaled 1.1436, each fitted into a 446x965 box with a 4px #f4efe7 border, composited at +38+108 and +508+108 on a 1000x1250 canvas of #101216",
+      "width": 1000,
+      "height": 1250,
+      "bytes": 70404,
+      "alt": "The same FanaCumik library on two surfaces side by side: the Android app in its dark theme, and the WebAssembly build in a browser in its light theme."
     },
     "placeholderNeeded": false,
     "evidence": [
@@ -563,8 +563,12 @@
       "gh api repos/MasFana/FanaCumik-App/readme -q .content | base64 -d (KMP reader, app.fmo.qzz.io, docs/screenshots)",
       "read /home/masfana/Documents/Projects/KOTLIN/fana-cumik/libs.versions.toml (ktor 3.6.2, coil 3.4.0, androidx-sqlite 2.6.2)",
       "https://raw.githubusercontent.com/github/linguist/master/lib/linguist/languages.yml (Kotlin color #A97BFF)",
-      "node /tmp/shot/shot.js https://app.fmo.qzz.io .work/projects/fanacumik-app/source.png 1280 800 crop 12000 -> ok,title='Fana Cumik'",
-      "magick mobile-browse.png (520x1125) resized to x716 and centred on a 1280x800 canvas"
+      "the plate shows one library screen on two surfaces: the same FanaCumik library as the Android build (dark) and as the WebAssembly build in a browser (light), captioned ANDROID and WASM WEB",
+      "magick identify .../docs/screenshots/mobile-browse.png -> 520x1125 WEBP (dark Android library); .../docs/screenshots/web-browse.png -> 390x844 WEBP (light WebAssembly library in a browser)",
+      "magick mobile-browse.png -resize 446x965 -> 446x965 exact (source aspect 0.462222 vs plate 0.462176, 0.0100% off); magick web-browse.png -resize 446x965 -> 446x965 exact (0.462085 vs 0.462176, 0.0197% off); neither image distorted; each wrapped in -bordercolor '#f4efe7' -border 4 and composited at +38+108 / +508+108 on a 1000x1250 canvas of #101216 (frame edges verified: 38+454=492, +16 gap, 508+454=962, +38=1000; rows 108..1080, ink ground below)",
+      "magick -font /usr/share/fonts/noto/NotoSansMono-Regular.ttf -pointsize 32 -kerning 4.48 -fill '#b9b4ac' -gravity North -annotate -233+1099 ANDROID -annotate +237+1099 'WASM WEB' -> caption ink x 186..345 (centre 265.5) and x 644..827 (centre 735.5), rows 1099..1122 (baseline 1122), the same box read back from the exported webp at a 25-level threshold (the 6-level box is 2 px wider, codec halo only); both captions sit inside their frame span (38..492 and 508..962) with 148 and 136 px of clearance, 18 rows below the frame row 1080 and 127 rows above the canvas bottom, so nothing is clipped; 32 px, not 20 px: at the card's 374.13 px width 20 px type is 7.5 CSS px, decoration, while 32 px is about 12 CSS px, readable (JetBrains Mono is not installed on this machine, so Noto Sans Mono was the data face used)",
+      "magick plate.png -depth 8 -quality 24 -define webp:method=6 -> fanacumik-app.webp 1000x1250 70404B; magick plate.png -depth 8 -resize 640x800 -quality 24 -define webp:method=6 -> fanacumik-app-640.webp 640x800 36466B",
+      "quality 24, not 82: the two dense library screenshots encode almost flat from q20 to q82 (65446B .. 166722B), and q82 gave 166722B against the ~70KB target, so quality was dropped until the plate fit; the 32 px captions cost 436B at q25 (71828B, over the line), so q24 is the highest setting that stays under it; at card display size (374.13x467.66 CSS px, one third of the plate's linear scale) the loss is not visible"
     ]
   },
   {

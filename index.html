@@ -160,8 +160,8 @@
         </div>
       </article>
 
-      <article class="ep third" data-reveal>
-        <div class="shot"><img src="./assets/projects/fanacumik-app.webp" srcset="./assets/projects/fanacumik-app-640.webp 640w, ./assets/projects/fanacumik-app.webp 1280w" sizes="(min-width: 1080px) 34vw, (min-width: 760px) 46vw, 92vw" width="1280" height="800" loading="lazy" decoding="async" alt="The FanaCumik app on a phone: a library shelf of manga covers from Asura Scans, with a search field, filter and sort controls above it."><span class="no">EP. 02</span></div>
+      <article class="ep third app" data-reveal>
+        <div class="shot"><img src="./assets/projects/fanacumik-app.webp" srcset="./assets/projects/fanacumik-app-640.webp 640w, ./assets/projects/fanacumik-app.webp 1000w" sizes="(min-width: 1080px) 32vw, (min-width: 760px) 46vw, 92vw" width="1000" height="1250" loading="lazy" decoding="async" alt="The same FanaCumik library on two surfaces side by side: the Android app in its dark theme, and the WebAssembly build in a browser in its light theme."><span class="no">EP. 02</span></div>
         <div class="body">
           <h3 class="disp"><a href="https://masfana.github.io/FanaCumik-App/">FanaCumik App</a></h3>
           <p class="need">to carry the same reader to Android, desktop and the browser</p>
@@ -439,7 +439,14 @@
     btn.textContent = night ? 'Night' : 'Paper';
     try { localStorage.setItem('theme', night ? 'night' : 'paper'); } catch (e) {}
   }
-  btn.addEventListener('click', function () { night = !night; paint(); });
+  var flip = function () { night = !night; paint(); };
+  btn.addEventListener('click', function () {
+    if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.startViewTransition(flip);
+    } else {
+      flip();
+    }
+  });
   paint();
 
   var raf = 0;
