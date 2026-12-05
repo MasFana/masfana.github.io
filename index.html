@@ -137,8 +137,9 @@
 
   <!-- 00 / cover -->
   <section class="cover shell" id="top">
-    <div>
-      <h1 class="disp">Adrian Fathan Imama</h1>
+    <div class="cover-copy">
+      <h1 class="disp hero-name">Adrian Fathan</h1>
+      <p class="aka">aka <em>MasFana</em></p>
       <p class="lede">Informatics student (IF 23) in Indonesia, most at home in a terminal. Everything down here starts the same way: <b>I run into a problem, then write the program that fixes it</b>. A rent ledger for a boarding house, a fertilizer quota for the people handing it out, a manga reader that does not fight you with ads.</p>
       <ul class="facts">
         <li><b data-figure="own_repos">98</b> own repos</li>
@@ -148,6 +149,7 @@
       <div class="actions">
         <a class="btn btn-solid" href="#work">Read the catalogue</a>
         <a class="btn" href="https://github.com/MasFana?tab=repositories">MasFana on GitHub</a>
+        <span class="ink-strip" aria-hidden="true"><i></i><i></i><i></i><svg class="reg-mark" width="12" height="12"><use href="#ic-reg"/></svg></span>
       </div>
     </div>
     <div class="cover-side">
@@ -436,9 +438,19 @@
     </ul>
   </section>
 
+  <nav class="chapter-rail" aria-label="Chapter index">
+    <a href="#top" data-ch="top" class="is-active"><span>00</span></a>
+    <a href="#work" data-ch="work"><span>01</span></a>
+    <a href="#bench" data-ch="bench"><span>02</span></a>
+    <a href="#demos" data-ch="demos"><span>03</span></a>
+    <a href="#published" data-ch="published"><span>04</span></a>
+    <a href="#about" data-ch="about"><span>05</span></a>
+    <a href="#contact" data-ch="contact"><span>06</span></a>
+  </nav>
   <div class="mascot-dock shell">
     <button class="mascot" type="button" data-mood="portrait" aria-label="FanaCumik mascot, click to change expression">
-      <img src="./assets/mascot/portrait.webp" width="92" height="92" alt="" decoding="async">
+      <img src="./assets/mascot/portrait.webp" width="108" height="108" alt="" decoding="async">
+      <svg class="mascot-sparks" viewBox="0 0 40 40" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M22 4l3 11 11 3-11 3-3 11-3-11-11-3 11-3zM8 29l2 4 4 2-4 2-2 4-2-4-4-2 4-2z"/></svg>
       <span class="mascot-tag" aria-hidden="true">OwO</span>
     </button>
   </div>
@@ -616,14 +628,17 @@
     });
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
       var secMoods = { top: ['portrait', 'OwO'], work: ['happy', '^_^'], bench: ['hmm', '...'], demos: ['hmm', 'hmm'], published: ['smug', 'heh'], about: ['smug', 'IF 23'], contact: ['happy', 'hi!'] };
+      var railLinks = {};
+      document.querySelectorAll('.chapter-rail a').forEach(function (a) { railLinks[a.dataset.ch] = a; });
       if ('IntersectionObserver' in window) {
         var mio = new IntersectionObserver(function (entries) {
           entries.forEach(function (e) {
             if (!e.isIntersecting) return;
             var m = secMoods[e.target.id];
             if (m && !moodTimer) setMood(m[0], m[1]);
+            for (var k in railLinks) railLinks[k].classList.toggle('is-active', k === e.target.id);
           });
-        }, { rootMargin: '-42% 0px -50% 0px' });
+        }, { rootMargin: '-40% 0px -52% 0px' });
         document.querySelectorAll('main section[id]').forEach(function (s) { mio.observe(s); });
       }
       document.querySelectorAll('.ep.lead, .ep.app').forEach(function (el) {
@@ -635,8 +650,25 @@
     });
   }
 
-  // WebGL halftone + ember print shader on portrait plate
+  // Scroll-velocity boost on skill marquee tracks
   var reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduceMotion && Element.prototype.getAnimations) {
+    var lastY = scrollY, boostT = 0;
+    var setRate = function (r) {
+      document.querySelectorAll('.skill-track').forEach(function (t) {
+        t.getAnimations().forEach(function (a) { a.playbackRate = r; });
+      });
+    };
+    addEventListener('scroll', function () {
+      var dy = Math.abs(scrollY - lastY);
+      lastY = scrollY;
+      setRate(Math.min(3.2, 1 + dy * 0.04));
+      clearTimeout(boostT);
+      boostT = setTimeout(function () { setRate(1); }, 140);
+    }, { passive: true });
+  }
+
+  // Clean WebGL parallax + selective skyline ember & edge-register shader on portrait plate
   var frame = document.querySelector('.plate-frame');
   var plateCanvas = document.querySelector('.plate-shader');
   var plateImg = frame && frame.querySelector('img');
@@ -656,25 +688,25 @@
         '  vec2 uv=v;',
         '  vec2 d=uv-uMouse;',
         '  float dist=length(d*vec2(uRes.x/uRes.y,1.));',
-        '  float wave=sin(dist*46.-uPulse*18.)*exp(-dist*6.)*exp(-uPulse*3.2)*0.012*step(.001,uPulse);',
-        '  uv+=normalize(d+1e-4)*wave+(uMouse-.5)*uHover*-0.012;',
-        '  float split=(0.0018+0.0045*uHover*exp(-dist*3.5));',
-        '  float r=texture2D(uTex,clamp(uv+vec2(split,0.),0.,1.)).r;',
+        '  float wave=sin(dist*40.-uPulse*18.)*exp(-dist*5.5)*exp(-uPulse*3.)*0.014*step(.001,uPulse);',
+        '  uv+=normalize(d+1e-4)*wave+(uMouse-.5)*uHover*-0.008;',
+        '  float lum=dot(texture2D(uTex,clamp(uv,0.,1.)).rgb,vec3(.299,.587,.114));',
+        '  float px=1.5/uRes.x;',
+        '  float edge=abs(lum-dot(texture2D(uTex,clamp(uv+vec2(px,0.),0.,1.)).rgb,vec3(.299,.587,.114)))',
+        '            +abs(lum-dot(texture2D(uTex,clamp(uv+vec2(0.,px),0.,1.)).rgb,vec3(.299,.587,.114)));',
+        '  float loupe=smoothstep(.38,.05,dist)*uHover;',
+        '  float split=px*(1.1+2.2*loupe)*smoothstep(.05,.25,edge);',
         '  vec3 base=texture2D(uTex,clamp(uv,0.,1.)).rgb;',
-        '  vec3 col=vec3(mix(base.r,r,.65),base.g,base.b);',
-        '  float lum=dot(col,vec3(.299,.587,.114));',
-        '  vec2 fc=gl_FragCoord.xy;',
-        '  float ang=.7854;',
-        '  vec2 rf=mat2(cos(ang),-sin(ang),sin(ang),cos(ang))*fc/5.5;',
-        '  float dotVal=smoothstep(.45,.15,length(fract(rf)-.5)-sqrt(1.-lum)*.34);',
-        '  float loupe=smoothstep(.42,.04,dist)*uHover;',
-        '  vec3 ink=mix(vec3(.063,.067,.082),vec3(.957,.937,.906),uPaper*.12);',
-        '  vec3 spot=vec3(1.,.396,.231);',
-        '  vec3 tone=mix(col,mix(col,spot*dotVal+ink*(1.-dotVal)*.35,.55),loupe);',
-        '  float ember=smoothstep(.45,.95,col.r-col.b)*(0.5+0.5*sin(uTime*2.4+uv.y*9.+uv.x*5.));',
-        '  tone+=spot*ember*.09;',
-        '  tone+=(hash(fc+fract(uTime)*.1)-.5)*.035;',
-        '  gl_FragColor=vec4(tone,1.);',
+        '  float r=texture2D(uTex,clamp(uv+vec2(split,0.),0.,1.)).r;',
+        '  float b=texture2D(uTex,clamp(uv-vec2(split,0.),0.,1.)).b;',
+        '  vec3 col=vec3(mix(base.r,r,.7),base.g,mix(base.b,b,.5));',
+        '  float fire=smoothstep(.28,.55,base.r-base.g)*smoothstep(.48,.85,base.r-base.b);',
+        '  float breath=.5+.5*sin(uTime*2.6+uv.y*10.+uv.x*6.);',
+        '  col+=vec3(1.,.41,.18)*fire*(.07+.08*breath+loupe*.06);',
+        '  col+=vec3(1.,.45,.28)*loupe*.045;',
+        '  col=mix(col,col*(1.02-uPaper*.03),1.);',
+        '  col+=(hash(gl_FragCoord.xy+fract(uTime)*.1)-.5)*.022;',
+        '  gl_FragColor=vec4(col,1.);',
         '}'
       ].join('\n');
       var mk = function (type, src) {
@@ -758,41 +790,52 @@
     else plateImg.addEventListener('load', bootShader, { once: true });
   }
 
-  // Custom print-reticle cursor (fine pointer + no reduced motion only; leaves OS cursor intact)
+  // Two-layer Manga Crop-Bracket & Crosshair Cursor (fine pointer + no reduced motion only)
   if (!reduceMotion && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    var core = document.createElement('div');
+    core.className = 'reticle-core';
+    core.setAttribute('aria-hidden', 'true');
     var ret = document.createElement('div');
     ret.className = 'reticle';
     ret.setAttribute('aria-hidden', 'true');
-    var rTag = document.createElement('span');
-    rTag.className = 'reticle-tag';
-    ret.appendChild(rTag);
+    ret.innerHTML = '<i></i><i></i><i></i><i></i><span class="reticle-tag"></span>';
+    var rTag = ret.querySelector('.reticle-tag');
+    document.body.appendChild(core);
     document.body.appendChild(ret);
-    var rx = -99, ry = -99, cx = -99, cy = -99, rRaf = 0, rVis = false;
+    var rx = -99, ry = -99, cx = -99, cy = -99, kx = -99, ky = -99, rRaf = 0, rVis = false;
     var stepRet = function () {
       rRaf = 0;
-      cx += (rx - cx) * .26;
-      cy += (ry - cy) * .26;
-      ret.style.transform = 'translate3d(' + cx.toFixed(1) + 'px,' + cy.toFixed(1) + 'px,0)';
-      if (Math.abs(rx - cx) > .2 || Math.abs(ry - cy) > .2) rRaf = requestAnimationFrame(stepRet);
+      kx += (rx - kx) * .48; ky += (ry - ky) * .48;
+      cx += (rx - cx) * .18; cy += (ry - cy) * .18;
+      var vx = Math.max(-14, Math.min(14, rx - cx));
+      var rot = (vx * .45).toFixed(2);
+      core.style.transform = 'translate3d(' + kx.toFixed(1) + 'px,' + ky.toFixed(1) + 'px,0)';
+      ret.style.transform = 'translate3d(' + cx.toFixed(1) + 'px,' + cy.toFixed(1) + 'px,0) rotate(' + rot + 'deg)';
+      if (Math.abs(rx - cx) > .2 || Math.abs(ry - cy) > .2 || Math.abs(rx - kx) > .2 || Math.abs(ry - ky) > .2) {
+        rRaf = requestAnimationFrame(stepRet);
+      }
     };
     document.addEventListener('pointermove', function (e) {
       if (e.pointerType !== 'mouse') return;
       rx = e.clientX; ry = e.clientY;
-      if (!rVis) { cx = rx; cy = ry; rVis = true; ret.classList.add('is-vis'); }
-      var t = e.target && e.target.closest ? e.target.closest('.plate-frame, .mascot, .theme, .marquee-toggle, .ep, a, button') : null;
+      if (!rVis) { cx = kx = rx; cy = ky = ry; rVis = true; ret.classList.add('is-vis'); core.classList.add('is-vis'); }
+      var t = e.target && e.target.closest ? e.target.closest('.plate-frame, .mascot, .theme, .marquee-toggle, .chapter-rail a, .ep, a, button') : null;
       if (t) {
         if (t.classList.contains('plate-frame')) { ret.dataset.state = 'scan'; rTag.textContent = 'SCAN'; }
         else if (t.classList.contains('mascot')) { ret.dataset.state = 'act'; rTag.textContent = 'POKE'; }
         else if (t.classList.contains('theme')) { ret.dataset.state = 'act'; rTag.textContent = 'FLIP'; }
         else if (t.classList.contains('marquee-toggle')) { ret.dataset.state = 'act'; rTag.textContent = t.textContent; }
         else { ret.dataset.state = 'act'; rTag.textContent = 'OPEN'; }
+      } else if (e.target && e.target.closest && e.target.closest('p, dd, h1, h2, h3')) {
+        ret.dataset.state = 'text'; rTag.textContent = '';
       } else {
-        ret.dataset.state = '';
-        rTag.textContent = '';
+        ret.dataset.state = ''; rTag.textContent = '';
       }
       if (!rRaf) rRaf = requestAnimationFrame(stepRet);
     }, { passive: true });
-    document.addEventListener('pointerleave', function () { rVis = false; ret.classList.remove('is-vis'); });
+    document.addEventListener('pointerdown', function () { ret.classList.add('is-down'); core.classList.add('is-down'); });
+    document.addEventListener('pointerup', function () { ret.classList.remove('is-down'); core.classList.remove('is-down'); });
+    document.addEventListener('pointerleave', function () { rVis = false; ret.classList.remove('is-vis'); core.classList.remove('is-vis'); });
   }
 })();
 </script>
