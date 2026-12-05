@@ -12,8 +12,15 @@
    Panels: 2px ink frames and a hard vermilion offset shadow, the cut-paper
    look of a printed page, not a soft card. A faint halftone dot field sits
    under everything, the screentone on his own share plate.
-   Dials: ENERGY 3 / RHYTHM 3 / MOTION 2. Motion is a hover lift and one
-   scroll reveal, both off under prefers-reduced-motion. */
+   Dials: ENERGY 3 / RHYTHM 3 / MOTION 2. Motion is a hover lift, a fade as a
+   plate arrives, and the crossfade that reprints the sheet when the theme
+   flips. The progress ruler is input-driven state and the sticky blur is a
+   paint cost, so neither is motion and neither is switched off.
+   Sizes: one token per level, --t-meta to --t-cover, so no role on the page can
+   keep a private size and the ladder cannot drift again.
+   The app plate is 4:5 because a phone app's screens are portrait, and that
+   ratio also lands the card on the lead card's row height, so its panel carries
+   no blank the way it did at 16:10. */
 
 /* faces inlined, no @import round trip; latin subset, self-hosted */
 @font-face{font-family:'Fira Sans Condensed';font-style:normal;font-weight:700;font-display:swap;src:url('./fonts/fira-sans-condensed-700.woff2') format('woff2');}
