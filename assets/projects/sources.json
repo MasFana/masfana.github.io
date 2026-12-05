@@ -1,0 +1,1247 @@
+[
+  {
+    "slug": "FanCrypt",
+    "title": "FanCrypt",
+    "repo": "MasFana/FanCrypt",
+    "repoUrl": "https://github.com/MasFana/FanCrypt",
+    "liveUrl": null,
+    "sourceUrl": null,
+    "description": "Simple Directory Encryption use With Caution",
+    "summary": "Python CLI that encrypts and decrypts directories in place with AES-256-GCM and PBKDF2 key derivation.",
+    "need": null,
+    "language": "Python",
+    "color": "#3572A5",
+    "stars": 0,
+    "forks": 0,
+    "tags": [
+      "Python",
+      "AES-GCM",
+      "PBKDF2",
+      "CLI"
+    ],
+    "image": {
+      "file": null,
+      "kind": "none",
+      "source": null,
+      "width": 0,
+      "height": 0,
+      "bytes": 0,
+      "alt": "No image available: the repository contains no screenshots; only main.py, modules/ and markdown/text files."
+    },
+    "placeholderNeeded": true,
+    "evidence": [
+      "gh api repos/MasFana/FanCrypt --jq '{description,language,homepage,stargazers_count,forks_count}' -> Python, 0 stars, 0 forks, homepage null (no live URL)",
+      "gh api repos/MasFana/FanCrypt/contents -> .gitignore, ProjectContext.txt, README.md, main.py, modules/, requirements.txt; no image files",
+      "gh api repos/MasFana/FanCrypt/git/trees/master?recursive=1 | grep -iE '\\.(png|jpe?g|webp|gif|svg)$' -> nothing",
+      "history scan (all commits) found no image file ever committed",
+      "gh api repos/MasFana/FanCrypt/contents/requirements.txt -q .content | base64 -d -> cryptography>=41.0.0, colorama>=0.4.6",
+      "gh api repos/MasFana/FanCrypt/readme -q .content | base64 -d -> 'FANA Encryption Tool', AES-256-GCM, PBKDF2-HMAC-SHA256 480,000 iterations, in-place .enc files, CLI menu",
+      "language color from linguist languages.yml (Python: #3572A5)"
+    ]
+  },
+  {
+    "slug": "FanaBabel",
+    "title": "FanaBabel",
+    "repo": "MasFana/FanaBabel",
+    "repoUrl": "https://github.com/MasFana/FanaBabel",
+    "liveUrl": null,
+    "sourceUrl": "https://raw.githubusercontent.com/MasFana/FanaBabel/master/Screenshot.png",
+    "description": "FanaBabel is a local-first desktop dictionary for looking up unfamiliar words without leaving a book or relying on an internet connection. It provides definitions, synonyms, examples, autocomplete, fuzzy search, and a persistent history of recent lookups.",
+    "summary": "Local-first desktop dictionary for offline English word lookup with definitions, synonyms, fuzzy search and lookup history.",
+    "need": "README: 'An offline-first vocabulary companion for reading English literature' - look up unfamiliar words without leaving a book or relying on an internet connection.",
+    "language": "Rust",
+    "color": "#dea584",
+    "stars": 3,
+    "forks": 0,
+    "tags": [
+      "Rust",
+      "Tauri",
+      "React",
+      "TypeScript"
+    ],
+    "image": {
+      "file": "assets/projects/FanaBabel.webp",
+      "kind": "readme",
+      "source": "https://raw.githubusercontent.com/MasFana/FanaBabel/master/Screenshot.png",
+      "width": 1280,
+      "height": 800,
+      "bytes": 47424,
+      "alt": "Screenshot of the FanaBabel desktop app titled \"reader's dictionary\": a search field with a RUN button, a RECENT list of word cards (kill, dna, keyboard, keyboardable, faanish) with parts of speech, definitions and example quotes, and a DETAILS panel for the selected word 'kill'."
+    },
+    "placeholderNeeded": false,
+    "evidence": [
+      "gh api repos/MasFana/FanaBabel --jq '{description,language,stargazers_count,forks_count}'",
+      "gh api repos/MasFana/FanaBabel/readme -q .content | base64 -d  (README embeds ![FanaBabel application screenshot](Screenshot.png) and the 'vocabulary companion' line)",
+      "gh api repos/MasFana/FanaBabel/contents/Screenshot.png -q .download_url -> curl -o .work/projects/FanaBabel/source.png",
+      "gh api repos/MasFana/FanaBabel/contents/app/package.json -q .content | base64 -d  (react 19, tauri-apps/api, vite, typescript)",
+      "gh api repos/MasFana/FanaBabel/contents/app/src-tauri/Cargo.toml -q .content | base64 -d  (tauri 2, rusqlite, strsim)",
+      "magick identify .work/projects/FanaBabel/source.png -> 1919x1199; magick -resize '1280x>' -quality 82 -strip assets/projects/FanaBabel.webp -> 1280x800 47424B"
+    ]
+  },
+  {
+    "slug": "FanaPod",
+    "title": "FanaPod",
+    "repo": "MasFana/FanaPod",
+    "repoUrl": "https://github.com/MasFana/FanaPod",
+    "liveUrl": null,
+    "sourceUrl": null,
+    "description": "A terminal-based user interface (TUI) for Podman, built with Rust and Ratatui. It provides a dashboard for monitoring container stats and a shell manager for configuring your host environment.",
+    "summary": "Rust and Ratatui terminal UI that monitors Podman containers and manages shell environment variables and PATH.",
+    "need": null,
+    "language": "Makefile",
+    "color": "#427819",
+    "stars": 1,
+    "forks": 0,
+    "tags": [
+      "Rust",
+      "Ratatui",
+      "Crossterm",
+      "Podman"
+    ],
+    "image": {
+      "file": "assets/projects/FanaPod.webp",
+      "kind": "screenshot",
+      "source": "screenshot of live run of podman-tui (FanaPod) against the local Podman engine, captured from a pty",
+      "width": 844,
+      "height": 652,
+      "bytes": 28796,
+      "alt": "Terminal capture of the FanaPod Podman TUI dashboard: a container list (9router exited, 9router-go and headroom up, mqpg exited) with CPU column, a Resource Summary panel (CPU 15.5%, MEM usage, container counts, NetIO/BlockIO), a Container Details panel for 9router, and the keybinding footer."
+    },
+    "placeholderNeeded": false,
+    "evidence": [
+      "gh api repos/MasFana/FanaPod --jq '{description,language,stargazers_count,forks_count}'  (language Makefile)",
+      "gh api repos/MasFana/FanaPod/readme -q .content | base64 -d  (README has only ASCII 'text' previews, no embedded image)",
+      "gh api repos/MasFana/FanaPod/git/trees/master?recursive=1 --jq '.tree[].path' -> repo contains only Cargo.lock/Cargo.toml/README.md/dev.sh/src/target, no png/gif",
+      "gh api repos/MasFana/FanaPod/contents/Cargo.toml -q .content | base64 -d  (ratatui 0.29, crossterm 0.28, tokio, serde; package name podman-tui)",
+      "git clone --depth 1 https://github.com/MasFana/FanaPod.git /tmp/fanapod-src && cargo build  -> /tmp/fanapod-src/target/debug/podman-tui",
+      "python3 /tmp/tui_cap.py (pty + ANSI screen emulator) ran podman-tui with Podman containers present; frame saved to /tmp/fanapod-frame.txt",
+      "rendered that real frame to HTML and shot it (node /tmp/shot/shot.js file://.../.work/build/fanapod.html .work/projects/FanaPod/source.png 1000 688 full) -> 1000x688",
+      "magick -trim +repage -resize '1280x>' -quality 82 -strip assets/projects/FanaPod.webp -> 844x652 28796B"
+    ]
+  },
+  {
+    "slug": "FanyaWaifuBot",
+    "title": "FanyaWaifuBot",
+    "repo": "MasFana/FanyaWaifuBot",
+    "repoUrl": "https://github.com/MasFana/FanyaWaifuBot",
+    "liveUrl": null,
+    "sourceUrl": null,
+    "description": "Proactive, context-aware AI girlfriend companion bot for Telegram. Node.js + TypeScript (ESM), SQLite (FTS5), `grammY`, OpenAI-compatible LLM.",
+    "summary": "Proactive single-owner AI companion bot for Telegram with SQLite memory and an OpenAI-compatible LLM.",
+    "need": null,
+    "language": "TypeScript",
+    "color": "#3178c6",
+    "stars": 0,
+    "forks": 0,
+    "tags": [
+      "TypeScript",
+      "grammY",
+      "SQLite FTS5",
+      "OpenAI-compatible LLM"
+    ],
+    "image": {
+      "file": null,
+      "kind": "none",
+      "source": null,
+      "width": 0,
+      "height": 0,
+      "bytes": 0,
+      "alt": "No image available: the repository contains no screenshots, demo frames or social image; only markdown docs (PRD.md, docs/superpowers)."
+    },
+    "placeholderNeeded": true,
+    "evidence": [
+      "gh api repos/MasFana/FanyaWaifuBot --jq '{description,language,homepage,stargazers_count,forks_count}' -> TypeScript, 0 stars, 0 forks, homepage null (no live URL)",
+      "gh api repos/MasFana/FanyaWaifuBot/contents -> .env.example, PRD.md, docs/, harness/, src, tests; no image files",
+      "gh api repos/MasFana/FanyaWaifuBot/git/trees/main?recursive=1 | grep -iE '\\.(png|jpe?g|webp|gif|svg)$' -> nothing; docs/ only has superpowers/plans and superpowers/specs (markdown)",
+      "gh api repos/MasFana/FanyaWaifuBot/contents/package.json -q .content | base64 -d -> name fanya-telegram, dependencies better-sqlite3 ^12.6.2, grammy ^1.40.1, openai ^6.32.0, zod ^4.3.6",
+      "gh api repos/MasFana/FanyaWaifuBot/readme -q .content | base64 -d -> 'Single-owner: only the locked Telegram ID is served'; Node 20+, pnpm, TELEGRAM_BOT_TOKEN/TELEGRAM_OWNER_ID env, /start /memory commands",
+      "history scan (all 50 commit trees) found no image file ever committed",
+      "language color from linguist languages.yml (TypeScript: #3178c6)"
+    ]
+  },
+  {
+    "slug": "QT-U-NET-MobileNet-BGReplacer",
+    "title": "QT U-NET MobileNet Background Replacer",
+    "repo": "MasFana/QT-U-NET-MobileNet-BGReplacer",
+    "repoUrl": "https://github.com/MasFana/QT-U-NET-MobileNet-BGReplacer",
+    "liveUrl": null,
+    "sourceUrl": null,
+    "description": "A high-performance, real-time AI-powered background replacement application for Linux, built with TensorFlow Lite and PyQt6. Uses a quantized segmentation model to separate person from background and apply various effects.",
+    "summary": "Real-time webcam background replacement on Linux using a quantized TFLite person-segmentation model and PyQt6.",
+    "need": null,
+    "language": "Python",
+    "color": "#3572A5",
+    "stars": 2,
+    "forks": 0,
+    "tags": [
+      "Python",
+      "TensorFlow Lite",
+      "PyQt6",
+      "OpenCV"
+    ],
+    "image": {
+      "file": null,
+      "kind": "none",
+      "source": null,
+      "width": 0,
+      "height": 0,
+      "bytes": 0,
+      "alt": "No image available: the repository has no screenshots or before/after frames; it ships only a.py, model_quantized.tflite and requirements.txt."
+    },
+    "placeholderNeeded": true,
+    "evidence": [
+      "gh api repos/MasFana/QT-U-NET-MobileNet-BGReplacer --jq '{description,language,homepage,stargazers_count,forks_count}' -> Python, 2 stars, 0 forks, homepage null (no live URL)",
+      "gh api repos/MasFana/QT-U-NET-MobileNet-BGReplacer/contents -> README.md, a.py, model_quantized.tflite, requirements.txt only; no image files",
+      "gh api repos/MasFana/QT-U-NET-MobileNet-BGReplacer/git/trees/master?recursive=1 | grep -iE '\\.(png|jpe?g|webp|gif|svg)$' -> nothing (README has no image references either)",
+      "history scan (all commits: 'Add Clahe Median Blur and Bilateral Filter', 'Add MD', 'Initial Commit') found no image file ever committed",
+      "gh api repos/MasFana/QT-U-NET-MobileNet-BGReplacer/contents/requirements.txt -q .content | base64 -d -> ai-edge-litert==2.0.3, opencv-python==4.12.0.88, PyQt6==6.10.0, numpy==2.2.6",
+      "a.py (raw.githubusercontent.com/MasFana/QT-U-NET-MobileNet-BGReplacer/master/a.py) -> cv2.VideoCapture(0, cv2.CAP_V4L2) PyQt6 GUI; needs a live /dev/video webcam, so no honest headless screenshot was taken",
+      "language color from linguist languages.yml (Python: #3572A5)"
+    ]
+  },
+  {
+    "slug": "anonchat",
+    "title": "AnonChat",
+    "repo": "MasFana/AnonChat",
+    "repoUrl": "https://github.com/MasFana/AnonChat",
+    "liveUrl": "https://chat.fana.my.id/",
+    "sourceUrl": "screenshot of https://chat.fana.my.id/",
+    "description": "AnonChat is an anonymous real-time chat and polling app built with GO, Next.js 15 (App Router), MongoDB, Tailwind CSS, and Server-Sent Events (SSE). It allows anyone to create or join chat rooms, send messages, run polls, and interact without needing an account.",
+    "summary": "Anonymous chat rooms and live polls served by one Go process over Server-Sent Events; no account needed.",
+    "need": null,
+    "language": "Go",
+    "color": "#00ADD8",
+    "stars": 4,
+    "forks": 0,
+    "tags": [
+      "go",
+      "nextjs",
+      "tailwindcss",
+      "sse"
+    ],
+    "image": {
+      "file": "assets/projects/anonchat.webp",
+      "kind": "screenshot",
+      "source": "screenshot of https://chat.fana.my.id/",
+      "width": 1280,
+      "height": 900,
+      "bytes": 25054,
+      "alt": "AnonChat dark landing page: 'Real-time Anonymous Chat with Live Polls', Create Room button and Join by Room ID input, counters showing 0 Rooms / 0 Users / 0 Owners, an empty Public Rooms list, and a 'Static web client · SSE' footer"
+    },
+    "placeholderNeeded": false,
+    "evidence": [
+      "gh api repos/MasFana/AnonChat -> description, language=Go, stars=4, forks=0, homepage=https://chat.fana.my.id/",
+      "gh api repos/MasFana/AnonChat/readme -> 'One Go process serves embedded static Next.js export plus same-origin HTTP/SSE API', in-memory room state, no database",
+      "gh api repos/MasFana/AnonChat/contents/go.mod -> module anonchat, go 1.23; contents/package.json -> next 15.5.3, react 19.1.0, tailwindcss ^4; contents/web/embed.go -> //go:embed dist/*",
+      "node /tmp/shot/shot.js https://chat.fana.my.id/ .work/projects/anonchat/source.png 1280 900 crop 5000 -> {\"ok\":true} ; curl https://chat.fana.my.id/healthz -> 200",
+      "magick .work/projects/anonchat/source.png -resize '1280x>' -quality 82 -strip assets/projects/anonchat.webp -> 1280x900, 25054 bytes",
+      "language color from linguist languages.yml (Go: #00ADD8)"
+    ]
+  },
+  {
+    "slug": "buku-kost",
+    "title": "Buku Kost",
+    "repo": "MasFana/buku-kost",
+    "repoUrl": "https://github.com/MasFana/buku-kost",
+    "liveUrl": "https://buku-kost.pages.dev",
+    "sourceUrl": "screenshot of https://buku-kost.pages.dev",
+    "description": "Aplikasi PWA offline-first untuk mencatat kamar kost, tagihan sewa, kas masuk/keluar, dan sinkronisasi Cloudflare D1",
+    "summary": "Offline-first PWA to record kost rooms, residents, monthly rent bills and cash, syncing to Cloudflare D1.",
+    "need": null,
+    "language": "TypeScript",
+    "color": "#3178c6",
+    "stars": 0,
+    "forks": 0,
+    "tags": [
+      "svelte",
+      "sveltekit",
+      "dexie",
+      "cloudflare-d1"
+    ],
+    "image": {
+      "file": "assets/projects/buku-kost.webp",
+      "kind": "screenshot",
+      "source": "screenshot of https://buku-kost.pages.dev",
+      "width": 1280,
+      "height": 900,
+      "bytes": 21340,
+      "alt": "Buku Kost home screen: 'Beranda' with a yellow 'Belum Ada Kamar' card and 'Tambah Kamar' button, 'Kas Desember 2026' showing Uang Masuk Rp 0 and Uang Keluar Rp 0, a signed-out Akun row, and a bottom nav (Beranda, Kamar, Keuangan)"
+    },
+    "placeholderNeeded": false,
+    "evidence": [
+      "gh api repos/MasFana/buku-kost -> description, language=TypeScript, stars=0, forks=0, homepage=https://buku-kost.pages.dev",
+      "gh api repos/MasFana/buku-kost/readme -> features (IndexedDB/Dexie offline-first, D1 sync), stack list, docs/screenshots",
+      "gh api repos/MasFana/buku-kost/contents/package.json -> deps dexie; devDeps @sveltejs/kit 3, @sveltejs/adapter-static, wrangler, tailwindcss 4",
+      "node /tmp/shot/shot.js https://buku-kost.pages.dev .work/projects/buku-kost/source.png 1280 900 crop 6000 -> {\"ok\":true,\"title\":\"Beranda · Buku Kost\"} (console: one 401 from a sync endpoint)",
+      "magick .work/projects/buku-kost/source.png -resize '1280x>' -quality 82 -strip assets/projects/buku-kost.webp -> 1280x900, 21340 bytes",
+      "language color from linguist languages.yml (TypeScript: #3178c6)"
+    ]
+  },
+  {
+    "slug": "cpp-lab",
+    "title": "C++ Lab — Belajar Interaktif",
+    "repo": "MasFana/masfana.github.io",
+    "repoUrl": "https://github.com/MasFana/masfana.github.io",
+    "liveUrl": "https://masfana.github.io/vcpp/",
+    "sourceUrl": "screenshot of http://127.0.0.1:8899/vcpp/ (local copy of https://masfana.github.io/vcpp/, served over HTTP because the Vite bundle is loaded from absolute /vcpp/assets paths that file:// blocks)",
+    "description": null,
+    "summary": "Interactive C++ learning lab that animates nested loops, nested branching and 1D/2D arrays step by step.",
+    "need": null,
+    "language": "JavaScript",
+    "color": "#f1e05a",
+    "stars": 0,
+    "forks": 0,
+    "tags": [
+      "React",
+      "Vite",
+      "JavaScript",
+      "CSS"
+    ],
+    "image": {
+      "file": "assets/projects/cpp-lab.webp",
+      "kind": "screenshot",
+      "source": "screenshot of http://127.0.0.1:8899/vcpp/ (identical files to https://masfana.github.io/vcpp/)",
+      "width": 1280,
+      "height": 800,
+      "bytes": 45022,
+      "alt": "Dark GitHub-styled 'C++ Lab' lesson page: a 'Materi' sidebar listing Nested Looping, Percabangan Bersarang, Array 1 Dimensi, Array 2 Dimensi and Visualisasi Gabungan, a 'Nested Looping' lesson with Indonesian explanation, a main.cpp/io.h code panel with line 4 'int main() {' highlighted, a 'Peta Scope' panel showing 'Iterasi ke-0' with separate Outer loop and inner loop i boxes, an 'Inner for mati' note, an empty output box saying '(belum ada output)', and a 'Yang perlu diperhatikan' notes card"
+    },
+    "placeholderNeeded": false,
+    "evidence": [
+      "node /tmp/shot/shot.js file:///home/masfana/Documents/Projects/masfana.github.io/vcpp/index.html .work/shots/cpp-lab.png 1280 800 crop 6000 -> {\"ok\":true,\"title\":\"C++ Lab — Belajar Interaktif\",\"height\":0,\"consoleErrors\":[\"Access to CSS stylesheet at 'file:///vcpp/assets/index-BKFGVPVP.css' from origin 'null' has been blocked by CORS policy\",\"Access to script at 'file:///vcpp/assets/index-CJO2Sl0a.js' ... blocked by CORS policy\"]} (blank over file://: the build uses absolute /vcpp/ paths)",
+      "node /tmp/shot/shot.js http://127.0.0.1:8899/vcpp/ .work/shots/cpp-lab.png 1280 800 crop 6000 -> {\"ok\":true,\"title\":\"C++ Lab — Belajar Interaktif\",\"height\":996,\"consoleErrors\":[]} (final capture, python3 -m http.server 8899 in the repo root)",
+      "curl https://masfana.github.io/vcpp/ sha256 fc83747bfdf9 == local vcpp/index.html sha256 fc83747bfdf9 -> liveUrl serves the same file",
+      "vcpp/index.html -> title and meta description 'Materi pembelajaran C++ interaktif: Nested Looping, Nested Branching, Array 1D & 2D dengan visualisasi langkah demi langkah.'; loads /vcpp/assets/index-CJO2Sl0a.js and index-BKFGVPVP.css; Google Fonts Inter",
+      "vcpp/assets/index-CJO2Sl0a.js contains react-dom and the bundler's modulepreload polyfill (Vite build output)",
+      "no GitHub repo exists for this demo: repo field set to the site repo it is served from; masfana.github.io's gh api description does not describe this page, so description is null",
+      "language color from https://raw.githubusercontent.com/github/linguist/master/lib/linguist/languages.yml (JavaScript: #f1e05a)",
+      "magick .work/projects/cpp-lab/source.png -resize '1280x>' -quality 82 -strip assets/projects/cpp-lab.webp -> 1280x800, 45022 bytes"
+    ]
+  },
+  {
+    "slug": "cpp-memory",
+    "title": "Visualisasi Memori C++: Array 2D & Array of Structs",
+    "repo": "MasFana/masfana.github.io",
+    "repoUrl": "https://github.com/MasFana/masfana.github.io",
+    "liveUrl": "https://masfana.github.io/indexmenucpp/",
+    "sourceUrl": "screenshot of https://masfana.github.io/indexmenucpp/ (sha256 of live index.html identical to local indexmenucpp/index.html)",
+    "description": null,
+    "summary": "Step-by-step C++ memory visualizer showing loop variables and the layout of a 2D array and an array of structs.",
+    "need": null,
+    "language": "JavaScript",
+    "color": "#f1e05a",
+    "stars": 0,
+    "forks": 0,
+    "tags": [
+      "Tailwind CSS",
+      "JavaScript",
+      "JetBrains Mono",
+      "C++17"
+    ],
+    "image": {
+      "file": "assets/projects/cpp-memory.webp",
+      "kind": "screenshot",
+      "source": "screenshot of https://masfana.github.io/indexmenucpp/",
+      "width": 1280,
+      "height": 1134,
+      "bytes": 98598,
+      "alt": "Dark step-by-step C++ memory visualizer: header 'Visualisasi Dereferensi Indeks & Attribut Struct' with Reset/Prev/Play/Next and speed controls over 'Langkah 0 / 51'; a main.cpp editor labelled 'C++17 Compiler Sim' showing the menu source with line 3 highlighted; a 'VARIABEL LOOP' card reading int i; an 'int keranjang[10][2]' table whose cells 2-9 hold '?' placeholders; a 'daftarMenu[5]' array-of-struct card list with id/nama/harga/stok columns holding menu rows (Nasi Goreng, Mie Ayam, Es Teh, Kopi Hitam, Roti Bakar); an out-of-bounds memory warning panel; a stdout terminal panel; an expression-evaluator card; and three 'CARA MEMBACA' explanation cards"
+    },
+    "placeholderNeeded": false,
+    "evidence": [
+      "node /tmp/shot/shot.js file:///home/masfana/Documents/Projects/masfana.github.io/indexmenucpp/index.html .work/shots/cpp-memory.png 1280 800 full 4000 -> {\"ok\":true,\"title\":\"Visualisasi Memori C++: Array 2D & Array of Structs\",\"fullPage\":true,\"height\":1134,\"consoleErrors\":[]}",
+      "curl https://masfana.github.io/indexmenucpp/ sha256 6c1e431977a3 == local indexmenucpp/index.html sha256 6c1e431977a3 -> liveUrl serves the same file",
+      "indexmenucpp/index.html: cdn.tailwindcss.com and Google Fonts Inter + JetBrains Mono; visible text includes 'C++17 Compiler Sim', 'PEMBEDAH EKSPRESI (EXPRESSION EVALUATOR)', 'VARIABEL LOOP', 'Array 2 Dimensi (10 Baris x 2 Kolom)', 'Terminal Output (std::cout)'",
+      "no GitHub repo exists for this demo: repo field set to the site repo it is served from; masfana.github.io's gh api description does not describe this page, so description is null",
+      "language color from https://raw.githubusercontent.com/github/linguist/master/lib/linguist/languages.yml (JavaScript: #f1e05a)",
+      "magick .work/projects/cpp-memory/source.png -resize '1280x>' -quality 82 -strip assets/projects/cpp-memory.webp -> 1280x1134, 98598 bytes"
+    ]
+  },
+  {
+    "slug": "deasherian-cpp",
+    "title": "Deasherian CPP Terminal",
+    "repo": "MasFana/masfana.github.io",
+    "repoUrl": "https://github.com/MasFana/masfana.github.io",
+    "liveUrl": "https://masfana.github.io/cpp/",
+    "sourceUrl": "screenshot of http://127.0.0.1:8899/cpp/ (local copy of https://masfana.github.io/cpp/, served over HTTP because the Emscripten wasm modules cannot load over file://)",
+    "description": null,
+    "summary": "Browser terminal (xterm.js PTY) that runs six C++ console programs compiled to WebAssembly with Emscripten.",
+    "need": null,
+    "language": "JavaScript",
+    "color": "#f1e05a",
+    "stars": 0,
+    "forks": 0,
+    "tags": [
+      "WebAssembly",
+      "Emscripten",
+      "xterm.js",
+      "C++"
+    ],
+    "image": {
+      "file": "assets/projects/deasherian-cpp.webp",
+      "kind": "screenshot",
+      "source": "screenshot of http://127.0.0.1:8899/cpp/ (identical files to https://masfana.github.io/cpp/)",
+      "width": 1280,
+      "height": 800,
+      "bytes": 16654,
+      "alt": "Dark terminal app split in two: left sidebar titled 'Asher's Programs' listing HOLAJEK (selected), KASIRSEDERHANA, MANAJEMENGUDANG, MANAJEMENMAHASISWA, MANAJEMENPERPUS and SISTEMPARKIRKAMPUS, and a right xterm pane titled '$ HOLAJEK' with Clear and Restart buttons showing the running Indonesian menu program (Tampilkan/Tambah/Hapus/Edit Data Driver, Tambah/Penarikan Saldo Driver, Keluar) ending in 'Total Pendapatan Admin: Rp0' and 'Pilih menu:'"
+    },
+    "placeholderNeeded": false,
+    "evidence": [
+      "node /tmp/shot/shot.js file:///home/masfana/Documents/Projects/masfana.github.io/cpp/index.html .work/shots/deasherian-cpp.png 1280 800 crop 3500 -> {\"ok\":true,\"title\":\"Deasherian CPP Terminal\",\"consoleErrors\":[\"Fetch API cannot load file:///.../cpp/wasm/manifest.json. URL scheme \\\"file\\\" is not supported.\"]} (wasm blocked over file://)",
+      "node /tmp/shot/shot.js http://127.0.0.1:8899/cpp/ .work/shots/deasherian-cpp.png 1280 800 crop 5000 -> {\"ok\":true,\"title\":\"Deasherian CPP - HOLAJEK\",\"consoleErrors\":[]} (final capture, python3 -m http.server 8899 in the repo root)",
+      "curl https://masfana.github.io/cpp/ sha256 b5b1086d3f51 == local cpp/index.html sha256 b5b1086d3f51 -> liveUrl serves the same file",
+      "cpp/index.html: imports https://esm.sh/@xterm/xterm@5.5.0, https://esm.sh/@xterm/addon-fit@0.10.0, https://esm.sh/xterm-pty@0.9.4; cpp/emscripten-pty.js contains 'Emscripten'",
+      "ls cpp/wasm -> HOLAJEK.mjs/.wasm, KASIRSEDERHANA, MANAJEMENGUDANG, MANAJEMENMAHASISWA, MANAJEMENPERPUS, SISTEMPARKIRKAMPUS + manifest.json (6 compiled programs)",
+      "no GitHub repo exists for this demo: repo field set to the site repo it is served from; masfana.github.io's gh api description does not describe this page, so description is null",
+      "language color from https://raw.githubusercontent.com/github/linguist/master/lib/linguist/languages.yml (JavaScript: #f1e05a)",
+      "magick .work/projects/deasherian-cpp/source.png -resize '1280x>' -quality 82 -strip assets/projects/deasherian-cpp.webp -> 1280x800, 16654 bytes"
+    ]
+  },
+  {
+    "slug": "esp32-relay",
+    "title": "ESP32 Relay Control",
+    "repo": "MasFana/masfana.github.io",
+    "repoUrl": "https://github.com/MasFana/masfana.github.io",
+    "liveUrl": "https://masfana.github.io/ranggarelay/",
+    "sourceUrl": "screenshot of https://masfana.github.io/ranggarelay/ (sha256 of live index.html identical to local ranggarelay/index.html)",
+    "description": null,
+    "summary": "Web panel that toggles four ESP32 relays and reads temperature and humidity over MQTT.",
+    "need": null,
+    "language": "JavaScript",
+    "color": "#f1e05a",
+    "stars": 0,
+    "forks": 0,
+    "tags": [
+      "MQTT",
+      "WebSocket",
+      "ESP32",
+      "JavaScript"
+    ],
+    "image": {
+      "file": "assets/projects/esp32-relay.webp",
+      "kind": "screenshot",
+      "source": "screenshot of https://masfana.github.io/ranggarelay/",
+      "width": 1280,
+      "height": 800,
+      "bytes": 13348,
+      "alt": "Light page headed 'ESP32 Relay Control' with two cards: 'Relay Control' holding four switch toggles labelled Relay 1 to Relay 4, all off, and 'Sensor Data' whose Temperature reads '-- °C' and Humidity reads '-- %'; below both cards a green banner reads 'Connected to MQTT broker'"
+    },
+    "placeholderNeeded": false,
+    "evidence": [
+      "node /tmp/shot/shot.js file:///home/masfana/Documents/Projects/masfana.github.io/ranggarelay/index.html .work/shots/esp32-relay.png 1280 800 crop 3500 -> {\"ok\":true,\"title\":\"ESP32 Relay Control\",\"height\":590,\"consoleErrors\":[]}",
+      "curl https://masfana.github.io/ranggarelay/ sha256 e4e5d9754219 == local ranggarelay/index.html sha256 e4e5d9754219 -> liveUrl serves the same file",
+      "ranggarelay/index.html: script https://cdnjs.cloudflare.com/ajax/libs/mqtt/4.3.7/mqtt.min.js and manager mqtt.connect(`wss://${mqttConfig.host}:${mqttConfig.port}/mqtt`); visible text 'Relay Control', 'Sensor Data', 'Connected to MQTT broker'",
+      "no GitHub repo exists for this demo: repo field set to the site repo it is served from; masfana.github.io's gh api description does not describe this page, so description is null",
+      "language color from https://raw.githubusercontent.com/github/linguist/master/lib/linguist/languages.yml (JavaScript: #f1e05a)",
+      "magick .work/projects/esp32-relay/source.png -resize '1280x>' -quality 82 -strip assets/projects/esp32-relay.webp -> 1280x800, 13348 bytes"
+    ]
+  },
+  {
+    "slug": "fana-cumik",
+    "title": "FanaCumik",
+    "repo": "MasFana/fana-cumik",
+    "repoUrl": "https://github.com/MasFana/fana-cumik",
+    "liveUrl": "https://fmo.qzz.io",
+    "sourceUrl": "https://fmo.qzz.io",
+    "description": "FanaCumik is a modern manga aggregator designed to provide a seamless reading experience. Built with SvelteKit and deployed on Cloudflare Workers, it scrapes content in real-time, strips away ads and trackers, and delivers chapters with zero bloat.",
+    "summary": "SvelteKit manga aggregator on Cloudflare Workers; scrapes sources in real time and serves ad-free chapters.",
+    "need": "Whether you are a reader looking for a clean UI or a developer wanting to learn about scraping and edge rendering, this project is for you.",
+    "language": "TypeScript",
+    "color": "#3178c6",
+    "stars": 19,
+    "forks": 4,
+    "tags": [
+      "SvelteKit",
+      "TypeScript",
+      "TailwindCSS",
+      "Cloudflare Workers"
+    ],
+    "image": {
+      "file": "assets/projects/fana-cumik.webp",
+      "kind": "screenshot",
+      "source": "screenshot of https://fmo.qzz.io",
+      "width": 1280,
+      "height": 800,
+      "bytes": 214160,
+      "alt": "FanaCumik live site Browse page: dark header with logo and Browse/Sources/History links, a source picker set to Asura Scans and a search box, and a grid of manga cover thumbnails with titles."
+    },
+    "placeholderNeeded": false,
+    "extraImages": [
+      {
+        "path": "/home/masfana/Documents/Projects/KOTLIN/fana-cumik/FanaCumik-Mascot-Vector.svg",
+        "repo": "MasFana/FanaCumik-App",
+        "source": "https://github.com/MasFana/FanaCumik-App/blob/main/FanaCumik-Mascot-Vector.svg",
+        "alt": "FanaCumik mascot vector logo (1828x1879 SVG)"
+      },
+      {
+        "path": "/home/masfana/Documents/Projects/KOTLIN/fana-cumik/docs/og.png",
+        "repo": "MasFana/FanaCumik-App",
+        "source": "https://github.com/MasFana/FanaCumik-App/blob/main/docs/og.png",
+        "alt": "FanaCumik Open Graph social banner (1200x630 PNG)"
+      }
+    ],
+    "evidence": [
+      "gh api repos/MasFana/fana-cumik --jq '{description,language,stargazers_count,forks_count,homepage}'",
+      "gh api repos/MasFana/fana-cumik/readme -H 'Accept: application/vnd.github.raw' (tagline, features, need sentence)",
+      "gh api repos/MasFana/fana-cumik/contents/package.json (svelte, tailwindcss, wrangler devDeps)",
+      "https://raw.githubusercontent.com/github/linguist/master/lib/linguist/languages.yml (TypeScript color #3178c6)",
+      "node /tmp/shot/shot.js https://fmo.qzz.io .work/projects/fana-cumik/source.png 1280 800 crop 6000 -> ok,title='Asura Scans — Latest Manga | FanaCumik'",
+      "magick identify: FanaCumik-Mascot-Vector.svg 1828x1879; docs/og.png 1200x630"
+    ]
+  },
+  {
+    "slug": "fanacumik-api",
+    "title": "FanaCumik API",
+    "repo": "MasFana/FanaCumik-API",
+    "repoUrl": "https://github.com/MasFana/FanaCumik-API",
+    "liveUrl": "https://api.fmo.qzz.io",
+    "sourceUrl": "https://api.fmo.qzz.io/docs",
+    "description": "Manga source API for the FanaCumik app, on Cloudflare Workers.",
+    "summary": "Cloudflare Worker (Hono) serving a JSON manga API for the FanaCumik app from 13 site adapters.",
+    "need": null,
+    "language": "TypeScript",
+    "color": "#3178c6",
+    "stars": 0,
+    "forks": 0,
+    "tags": [
+      "Hono",
+      "Cloudflare Workers",
+      "TypeScript",
+      "OpenAPI"
+    ],
+    "image": {
+      "file": "assets/projects/fanacumik-api.webp",
+      "kind": "screenshot",
+      "source": "screenshot of https://api.fmo.qzz.io/docs",
+      "width": 1280,
+      "height": 800,
+      "bytes": 31246,
+      "alt": "FanaCumik API Swagger UI at /docs showing version 1.0.0 OAS 3.1 with grouped GET routes for sources, manga (latest, search, details) and chapters (pages)."
+    },
+    "placeholderNeeded": false,
+    "evidence": [
+      "gh api repos/MasFana/FanaCumik-API --jq '{description,language,stargazers_count,forks_count,homepage}'",
+      "gh api repos/MasFana/FanaCumik-API/readme -q .content | base64 -d (Hono Worker, one file per site, 13 adapters, OpenAPI 3.1, routes)",
+      "gh api repos/MasFana/FanaCumik-API/contents/package.json -q .content | base64 -d (dependencies hono ^4.13.16)",
+      "https://raw.githubusercontent.com/github/linguist/master/lib/linguist/languages.yml (TypeScript color #3178c6)",
+      "node /tmp/shot/shot.js https://api.fmo.qzz.io/docs .work/projects/fanacumik-api/source.png 1280 800 crop 6000 -> ok,title='FanaCumik API'"
+    ]
+  },
+  {
+    "slug": "fanacumik-app",
+    "title": "Fana Cumik",
+    "repo": "MasFana/FanaCumik-App",
+    "repoUrl": "https://github.com/MasFana/FanaCumik-App",
+    "liveUrl": "https://masfana.github.io/FanaCumik-App/",
+    "sourceUrl": "https://app.fmo.qzz.io",
+    "description": "Minimalist Kotlin Multiplatform manga & webtoon reader for Android, Desktop and Web (Wasm)",
+    "summary": "Kotlin Multiplatform manga and webtoon reader for Android, Desktop, and Web (Wasm), backed by the FanaCumik API.",
+    "need": null,
+    "language": "Kotlin",
+    "color": "#A97BFF",
+    "stars": 2,
+    "forks": 0,
+    "tags": [
+      "Kotlin Multiplatform",
+      "Compose Multiplatform",
+      "Ktor",
+      "WebAssembly"
+    ],
+    "image": {
+      "file": "assets/projects/fanacumik-app.webp",
+      "kind": "screenshot",
+      "source": "screenshot of https://app.fmo.qzz.io",
+      "width": 1280,
+      "height": 800,
+      "bytes": 13134,
+      "alt": "Fana Cumik Web (Wasm) app on a desktop viewport: light theme Sources screen listing sources such as [EN] Asura Scans (marked Recent), [EN] MangaDex, [EN] Mgeko, [ID] Komikapk and [ID] Komiku."
+    },
+    "placeholderNeeded": false,
+    "evidence": [
+      "gh api repos/MasFana/FanaCumik-App --jq '{description,language,stargazers_count,forks_count,homepage}'",
+      "gh api repos/MasFana/FanaCumik-App/readme -q .content | base64 -d (KMP reader, app.fmo.qzz.io, docs/screenshots)",
+      "read /home/masfana/Documents/Projects/KOTLIN/fana-cumik/libs.versions.toml (ktor 3.6.2, coil 3.4.0, androidx-sqlite 2.6.2)",
+      "https://raw.githubusercontent.com/github/linguist/master/lib/linguist/languages.yml (Kotlin color #A97BFF)",
+      "node /tmp/shot/shot.js https://app.fmo.qzz.io .work/projects/fanacumik-app/source.png 1280 800 crop 12000 -> ok,title='Fana Cumik'"
+    ]
+  },
+  {
+    "slug": "fanagacha",
+    "title": "FanaGacha",
+    "repo": "MasFana/FanaGacha",
+    "repoUrl": "https://github.com/MasFana/FanaGacha",
+    "liveUrl": "https://gacha.fana.my.id/",
+    "sourceUrl": "https://gacha.fana.my.id/",
+    "description": "IdksumsumAboutPertemuan13PWEBLikeoldTimes",
+    "summary": "Laravel gacha web app with SSR and AJAX modes, player balances, a top-players leaderboard and SQLite storage.",
+    "need": null,
+    "language": "Blade",
+    "color": "#f7523f",
+    "stars": 0,
+    "forks": 0,
+    "tags": [
+      "Laravel",
+      "PHP",
+      "TailwindCSS",
+      "SQLite"
+    ],
+    "image": {
+      "file": "assets/projects/fanagacha.webp",
+      "kind": "screenshot",
+      "source": "screenshot of https://gacha.fana.my.id/",
+      "width": 1280,
+      "height": 800,
+      "bytes": 10076,
+      "alt": "FanaGacha live login screen on a black background: white card titled FANAGACHA with SSR/AJAX toggle buttons, name/email and password fields and an orange MASUK / DAFTAR button."
+    },
+    "placeholderNeeded": false,
+    "evidence": [
+      "gh api repos/MasFana/FanaGacha --jq '{description,language,stargazers_count,forks_count,homepage}'",
+      "gh api repos/MasFana/FanaGacha/readme -q .content | base64 -d (Laravel install, SQLite, users.balance, User::top leaderboard, SSR + AJAX controllers)",
+      "gh api repos/MasFana/FanaGacha/contents/composer.json -q .content | base64 -d (php ^8.3, laravel/framework ^13.8)",
+      "gh api repos/MasFana/FanaGacha/contents/package.json -q .content | base64 -d (tailwindcss ^4.0.0, vite ^8.0.0)",
+      "https://raw.githubusercontent.com/github/linguist/master/lib/linguist/languages.yml (Blade color #f7523f)",
+      "node /tmp/shot/shot.js https://gacha.fana.my.id/ .work/projects/fanagacha/source.png 1280 800 crop 6000 -> ok,title='FanaGacha'"
+    ]
+  },
+  {
+    "slug": "fanamd",
+    "title": "Fanamd",
+    "repo": "MasFana/fanamd",
+    "repoUrl": "https://github.com/MasFana/fanamd",
+    "liveUrl": null,
+    "sourceUrl": null,
+    "description": "Fanamd is an open-source proof-of-concept for managing a virtual file system (VFS) using SurrealDB's advanced graph and relationship features. Built with Svelte 5 and TypeScript, it demonstrates how to implement hierarchical data structures, recursive operations, and real-time optimistic UI updates",
+    "summary": "Virtual file system manager demo built on SurrealDB graph relations, recursive deletes and Svelte 5 runes.",
+    "need": "README: 'open-source proof-of-concept for managing a virtual file system (VFS) using SurrealDB's advanced graph and relationship features ... demonstrates how to implement hierarchical data structures, recursive operations, and real-time optimistic UI updates.'",
+    "language": "TypeScript",
+    "color": "#3178c6",
+    "stars": 1,
+    "forks": 0,
+    "tags": [
+      "SurrealDB",
+      "SvelteKit",
+      "Svelte 5",
+      "Tailwind CSS"
+    ],
+    "image": {
+      "file": null,
+      "kind": "none",
+      "source": null,
+      "width": 0,
+      "height": 0,
+      "bytes": 0,
+      "alt": "No image available: the repository contains no screenshots, banner or social image."
+    },
+    "placeholderNeeded": true,
+    "evidence": [
+      "gh api repos/MasFana/fanamd --jq '{description,language,homepage,stargazers_count,forks_count}' -> TypeScript, 1 star, 0 forks, homepage empty (no live URL)",
+      "gh api repos/MasFana/fanamd/contents -> README.md, docker-compose.yaml, docs/ (markdown only), src, static; no image files",
+      "gh api repos/MasFana/fanamd/git/trees/master?recursive=1 | grep -iE '\\.(png|jpe?g|webp|gif|svg)$' -> only src/lib/assets/favicon.svg",
+      "gh api repos/MasFana/fanamd/deployments -> []; localhost:5173 dev server only, no public deployment",
+      "gh api repos/MasFana/fanamd/contents/package.json -q .content | base64 -d -> dependencies surrealdb ^1.3.2, valibot ^1.2.0, vitest ^4.0.18; devDeps @sveltejs/kit ^2.50.2, svelte ^5.49.2, tailwindcss ^4.1.18, wrangler ^4.67.0",
+      "gh api repos/MasFana/fanamd/readme -q .content | base64 -d -> docker run surrealdb/surrealdb, pnpm dev, docs/ARCHITECTURE.md on RELATE/contains edges and fn::recursive_delete",
+      "history scan (all 50 commit trees) found no image file ever committed",
+      "language color from linguist languages.yml (TypeScript: #3178c6)"
+    ]
+  },
+  {
+    "slug": "fanapen",
+    "title": "FanaPen",
+    "repo": "MasFana/fanapen",
+    "repoUrl": "https://github.com/MasFana/fanapen",
+    "liveUrl": null,
+    "sourceUrl": "https://raw.githubusercontent.com/MasFana/fanapen/master/Screenshot/Editor.jpeg",
+    "description": "FanaPen is a modern, open-source CodePen-style playground built with SvelteKit 5. Write HTML, CSS, and JS side by side in Monaco, see a live preview instantly, and share your projects with the world.",
+    "summary": "CodePen-style online playground for HTML, CSS and JS with Monaco editing, instant preview and shareable projects.",
+    "need": null,
+    "language": "Svelte",
+    "color": "#ff3e00",
+    "stars": 1,
+    "forks": 0,
+    "tags": [
+      "SvelteKit",
+      "Svelte 5",
+      "Monaco Editor",
+      "SurrealDB"
+    ],
+    "image": {
+      "file": "assets/projects/fanapen.webp",
+      "kind": "readme",
+      "source": "https://raw.githubusercontent.com/MasFana/fanapen/master/Screenshot/Editor.jpeg",
+      "width": 1280,
+      "height": 750,
+      "bytes": 26182,
+      "alt": "FanaPen editor page in dark theme with a 'FanaPen Sigma' title bar and green 'Saved' badge: Monaco tabs index.html / styles.css / script.js showing HTML source on the left, and on the right the rendered live preview of that HTML with the FanaPen logo, 'Welcome to FanaPen', a 'Start Coding' button, plus Delete and Save buttons in the top bar."
+    },
+    "placeholderNeeded": false,
+    "evidence": [
+      "gh api repos/MasFana/fanapen --jq '{description,language,homepage,stargazers_count,forks_count}' -> Svelte, 1 star, 0 forks, homepage empty (no live URL)",
+      "gh api repos/MasFana/fanapen/contents -> repo has Screenshot/ (Home.jpeg, Editor.jpeg, Dashboard.jpeg, Preview.jpeg) and logo.webp",
+      "gh api repos/MasFana/fanapen/readme -q .content | base64 -d -> README 'Screenshots' table embeds ./Screenshot/Editor.jpeg; Tech Stack lists SvelteKit 5, Monaco Editor, SurrealDB, Cloudflare Workers",
+      "gh api repos/MasFana/fanapen/contents/package.json -q .content | base64 -d -> dependencies monaco-editor ^0.55.1, surrealdb ^2.0.0; devDeps @sveltejs/kit ^2.50.2, svelte ^5.49.2, tailwindcss ^4.1.18, wrangler ^4.66.0",
+      "gh api repos/MasFana/fanapen/deployments -> [] and /environments -> total_count 0; probes of fanapen.pages.dev / fanapen.workers.dev -> DNS NXDOMAIN, so no live URL",
+      "gh api repos/MasFana/fanapen/contents/Screenshot/Editor.jpeg -q .content | base64 -d -> .work/projects/fanapen/source.jpeg (1600x937)",
+      "magick .work/projects/fanapen/source.jpeg -resize '1280x>' -quality 82 -strip assets/projects/fanapen.webp -> 1280x750 26182B",
+      "language color from linguist languages.yml (Svelte: #ff3e00)"
+    ]
+  },
+  {
+    "slug": "github-image-bucket-api",
+    "title": "Github Image Bucket API",
+    "repo": "MasFana/Github-Image-Bucket-API",
+    "repoUrl": "https://github.com/MasFana/Github-Image-Bucket-API",
+    "liveUrl": null,
+    "sourceUrl": "https://raw.githubusercontent.com/MasFana/Github-Image-Bucket-API/master/UI.png",
+    "description": "Simple Image Bucket API using Github Repo and HTML CSS as The UI",
+    "summary": "Express API that uploads, lists and deletes images kept in a GitHub repository, with a small HTML UI.",
+    "need": "README: it is a proof of concept for using a GitHub repository as an image hosting service.",
+    "language": "CSS",
+    "color": "#663399",
+    "stars": 8,
+    "forks": 2,
+    "tags": [
+      "Express",
+      "Multer",
+      "Axios",
+      "Node.js"
+    ],
+    "image": {
+      "file": "assets/projects/github-image-bucket-api.webp",
+      "kind": "readme",
+      "source": "https://raw.githubusercontent.com/MasFana/Github-Image-Bucket-API/master/UI.png",
+      "width": 824,
+      "height": 497,
+      "bytes": 25414,
+      "alt": "Dark 'Upload Image to GitHub' page from the README: 'Select an image:' with a Choose File control showing 'No file chosen' and an Upload button, over a table with Name, URL and Actions columns listing 'UKM LOBBY (3000 x 3000 px) (1).png' and 'WhatsApp Image 2024-11-01 at 22.13.38_6aa1ae10.jpg' with raw.githubusercontent.com links and a Delete button per row"
+    },
+    "placeholderNeeded": false,
+    "evidence": [
+      "gh api repos/MasFana/Github-Image-Bucket-API -> description='Simple Image Bucket API using Github Repo and HTML CSS as The UI', language=CSS, stars=8, forks=2, homepage=null, default_branch=master",
+      "gh api repos/MasFana/Github-Image-Bucket-API/readme -> line 4 '![UI](UI.png)' (README image)",
+      "gh api repos/MasFana/Github-Image-Bucket-API/contents/UI.png -> download_url https://raw.githubusercontent.com/MasFana/Github-Image-Bucket-API/master/UI.png, size 64916",
+      "curl -sL https://raw.githubusercontent.com/MasFana/Github-Image-Bucket-API/master/UI.png -> .work/projects/github-image-bucket-api/source.png (PNG 824x497)",
+      "gh api repos/MasFana/Github-Image-Bucket-API/contents/package.json -> deps express, multer, axios, dotenv, fs",
+      "gh api repos/MasFana/Github-Image-Bucket-API/readme -> 'proof of concept for using a GitHub repository as an image hosting service', endpoints POST /upload, GET /files, DELETE /delete",
+      "language color from https://raw.githubusercontent.com/github/linguist/master/lib/linguist/languages.yml (CSS: #663399)",
+      "magick .work/projects/github-image-bucket-api/source.png -resize '1280x>' -quality 82 -strip assets/projects/github-image-bucket-api.webp -> 824x497, 25414 bytes"
+    ]
+  },
+  {
+    "slug": "hybrid-cnn-cbam",
+    "title": "Hybrid CNN VGG16 + EfficientNetB0 dengan CBAM",
+    "repo": "MasFana/Hybrid-CNN-VGG16-EfficientNetB0-dengan-CBAM",
+    "repoUrl": "https://github.com/MasFana/Hybrid-CNN-VGG16-EfficientNetB0-dengan-CBAM",
+    "liveUrl": "https://vecbam.streamlit.app/",
+    "sourceUrl": "screenshot of https://vecbam.streamlit.app/",
+    "description": "Hybrid CNN VGG16 EfficientNetB0 dengan CBAM berdasarkan paper Rani R, Bharany S, Elkamchouchi DH, Ur Rehman A, Singh R, Hussen S. VGG-EffAttnNet: Hybrid Deep Learning Model for Automated Chili Plant Disease Classification Using VGG16 and EfficientNetB0 With Attention Mechanism.",
+    "summary": "Streamlit app spotting chili plant leaf disease with a VGG16 plus EfficientNetB0 hybrid CNN and CBAM attention.",
+    "need": "README: the model is 'Berdasarkan paper Rani R, Bharany S, Elkamchouchi DH, Ur Rehman A, Singh R, Hussen S. VGG-EffAttnNet: Hybrid Deep Learning Model for Automated Chili Plant Disease Classification Using VGG16 and EfficientNetB0 With Attention Mechanism.'",
+    "language": "Jupyter Notebook",
+    "color": "#DA5B0B",
+    "stars": 5,
+    "forks": 0,
+    "tags": [
+      "TensorFlow",
+      "PyTorch",
+      "Streamlit",
+      "EfficientNetB0"
+    ],
+    "image": {
+      "file": "assets/projects/hybrid-cnn-cbam.webp",
+      "kind": "screenshot",
+      "source": "screenshot of https://vecbam.streamlit.app/",
+      "width": 1280,
+      "height": 900,
+      "bytes": 16636,
+      "alt": "Live Streamlit page titled 'Deteksi Penyakit Cabai Model PyTorch' with a light 'Konfigurasi' sidebar (backend model dropdown set to PyTorch, 'Aktifkan Uncertainty (MC Dropout)' checkbox, Jumlah Sampel MC Dropout slider) and a green 'Model PyTorch siap digunakan.' notice above a file uploader accepting '200MB per file • JPG, PNG'."
+    },
+    "placeholderNeeded": false,
+    "evidence": [
+      "gh api repos/MasFana/Hybrid-CNN-VGG16-EfficientNetB0-dengan-CBAM --jq '{description,language,homepage,stargazers_count,forks_count}' -> Jupyter Notebook, 5 stars, 0 forks, homepage https://vecbam.streamlit.app/",
+      "gh api repos/MasFana/Hybrid-CNN-VGG16-EfficientNetB0-dengan-CBAM/readme -q .content | base64 -d -> title, class.png/metric.png/conf.png/model_torchviz.png figures, VGG-EffAttnNet paper citation, arsitektur VGG16 + EfficientNetB0 + residual CBAM, 6-class softmax",
+      "node /tmp/shot/wake2.js https://vecbam.streamlit.app ... -> app was asleep ('This app has gone to sleep'), clicked 'Yes, get this app back up!', waited for cold start, screenshot shows the running app 'Deteksi Penyakit Cabai Model PyTorch'",
+      "gh api repos/MasFana/Hybrid-CNN-VGG16-EfficientNetB0-dengan-CBAM/contents/requirements.txt -q .content | base64 -d -> streamlit>=1.33.0, tensorflow>=2.13.0, torch>=2.1.0, torchvision>=0.16.0, pillow>=10.0.0, numpy>=1.23.0",
+      "cp /tmp/hybrid_live3.png .work/projects/hybrid-cnn-cbam/source.png (1280x900)",
+      "magick .work/projects/hybrid-cnn-cbam/source.png -resize '1280x>' -quality 82 -strip assets/projects/hybrid-cnn-cbam.webp -> 1280x900 16636B",
+      "language color from linguist languages.yml (Jupyter Notebook: #DA5B0B)"
+    ]
+  },
+  {
+    "slug": "iot-dashboard",
+    "title": "IoT Dashboard",
+    "repo": "MasFana/masfana.github.io",
+    "repoUrl": "https://github.com/MasFana/masfana.github.io",
+    "liveUrl": "https://masfana.github.io/iot/",
+    "sourceUrl": "screenshot of https://masfana.github.io/iot/ (sha256 of live index.html identical to local iot/index.html)",
+    "description": null,
+    "summary": "MQTT dashboard that plots live device temperature and humidity with gauges, a history chart and connection status.",
+    "need": null,
+    "language": "JavaScript",
+    "color": "#f1e05a",
+    "stars": 0,
+    "forks": 0,
+    "tags": [
+      "MQTT.js",
+      "Chart.js",
+      "Tailwind CSS",
+      "JavaScript"
+    ],
+    "image": {
+      "file": "assets/projects/iot-dashboard.webp",
+      "kind": "screenshot",
+      "source": "screenshot of https://masfana.github.io/iot/",
+      "width": 1280,
+      "height": 800,
+      "bytes": 10466,
+      "alt": "Light IoT dashboard with two grey summary cards reading 'Temperature - Loading ^\\\\\\^ °C' and 'Humidity - Loading ^\\\\\\^ %', and a wide 'History' panel below holding an empty Chart.js line chart with a 'Temperature (°C)' red and 'Humidity (%)' cyan legend and a flat 0.0-1.0 axis, because no MQTT broker data has arrived"
+    },
+    "placeholderNeeded": false,
+    "evidence": [
+      "node /tmp/shot/shot.js file:///home/masfana/Documents/Projects/masfana.github.io/iot/index.html .work/shots/iot-dashboard.png 1280 800 crop 3500 -> {\"ok\":true,\"title\":\"IoT Dashboard\",\"height\":913,\"consoleErrors\":[]}",
+      "curl https://masfana.github.io/iot/ sha256 80d2d007c0b6 == local iot/index.html sha256 80d2d007c0b6 -> liveUrl serves the same file",
+      "iot/index.html: cdn.tailwindcss.com, cdn.jsdelivr.net/npm/chart.js@4.4.0, unpkg.com/mqtt; visible text 'Temperature', 'Humidity', 'History'",
+      "no GitHub repo exists for this demo: repo field set to the site repo it is served from; masfana.github.io's gh api description does not describe this page, so description is null",
+      "language color from https://raw.githubusercontent.com/github/linguist/master/lib/linguist/languages.yml (JavaScript: #f1e05a)",
+      "magick .work/projects/iot-dashboard/source.png -resize '1280x>' -quality 82 -strip assets/projects/iot-dashboard.webp -> 1280x800, 10466 bytes"
+    ]
+  },
+  {
+    "slug": "ki-awet-scanner",
+    "title": "Ki-Awet Smart Scanner",
+    "repo": "MasFana/masfana.github.io",
+    "repoUrl": "https://github.com/MasFana/masfana.github.io",
+    "liveUrl": "https://masfana.github.io/tfjscolor/",
+    "sourceUrl": "screenshot of https://masfana.github.io/tfjscolor/ (sha256 of live index.html identical to local tfjscolor/index.html)",
+    "description": null,
+    "summary": "Mobile camera scanner that runs a TensorFlow.js model to score beef freshness, dominant colour and shelf life.",
+    "need": null,
+    "language": "JavaScript",
+    "color": "#f1e05a",
+    "stars": 0,
+    "forks": 0,
+    "tags": [
+      "TensorFlow.js",
+      "MediaDevices API",
+      "Font Awesome",
+      "JavaScript"
+    ],
+    "image": {
+      "file": "assets/projects/ki-awet-scanner.webp",
+      "kind": "screenshot",
+      "source": "screenshot of https://masfana.github.io/tfjscolor/",
+      "width": 1280,
+      "height": 800,
+      "bytes": 5472,
+      "alt": "Mostly black phone-styled 'Ki-Awet Scanner' page: a white rounded header bar with a back chevron and the title, an empty black camera preview area (headless Chromium has no camera, so getUserMedia renders nothing) and a large purple circular shutter button labelled 'Ambil Gambar' at the bottom"
+    },
+    "placeholderNeeded": false,
+    "evidence": [
+      "node /tmp/shot/shot.js file:///home/masfana/Documents/Projects/masfana.github.io/tfjscolor/index.html .work/shots/ki-awet-scanner.png 1280 800 crop 3500 -> {\"ok\":true,\"title\":\"Ki-Awet Smart Scanner\",\"height\":800,\"consoleErrors\":[]}",
+      "curl https://masfana.github.io/tfjscolor/ sha256 51358cc8fc4e == local tfjscolor/index.html sha256 51358cc8fc4e -> liveUrl serves the same file",
+      "tfjscolor/index.html: script https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest, font-awesome 6.0.0, navigator.mediaDevices.getUserMedia; views #cameraView and #resultView",
+      "page text: 'Ki-Awet Scanner', 'Ambil Gambar', 'Hasil Analisa', 'Dominant Color Detected', 'Waktu Scan', 'Akurasi AI', 'Produk: Daging Sapi', 'Prediksi Keawetan - Suhu Ruang (26°) 18 - 24 Jam / Kulkas (4°) 2 - 3 Hari', 'Scan Lagi'",
+      "WARNING: the captured frame is the app's real default state - body background #000 with an empty camera view, because the headless browser has no camera device and the result view only appears after a capture; no other real image exists for this page",
+      "no GitHub repo exists for this demo: repo field set to the site repo it is served from; masfana.github.io's gh api description does not describe this page, so description is null",
+      "language color from https://raw.githubusercontent.com/github/linguist/master/lib/linguist/languages.yml (JavaScript: #f1e05a)",
+      "magick .work/projects/ki-awet-scanner/source.png -resize '1280x>' -quality 82 -strip assets/projects/ki-awet-scanner.webp -> 1280x800, 5472 bytes"
+    ]
+  },
+  {
+    "slug": "laravel-shortlink",
+    "title": "Laravel ShortLink",
+    "repo": "MasFana/laravel-shortlink",
+    "repoUrl": "https://github.com/MasFana/laravel-shortlink",
+    "liveUrl": "https://s.fana.my.id",
+    "sourceUrl": "screenshot of https://s.fana.my.id",
+    "description": "Sebuah aplikasi web Laravel sederhana untuk membuat, mengedit, dan melacak URL pendek seperti Bitly.",
+    "summary": "Laravel web app that creates, edits and tracks short URLs with click counts, like Bitly.",
+    "need": null,
+    "language": "PHP",
+    "color": "#4F5D95",
+    "stars": 1,
+    "forks": 0,
+    "tags": [
+      "laravel",
+      "php",
+      "sqlite"
+    ],
+    "image": {
+      "file": "assets/projects/laravel-shortlink.webp",
+      "kind": "screenshot",
+      "source": "screenshot of https://s.fana.my.id",
+      "width": 1280,
+      "height": 900,
+      "bytes": 31628,
+      "alt": "MasFana's ShortLink dashboard on a dark theme: URL and Custom Link (Optional) inputs with a blue 'Generate Short Link' button, above a table of live links (masfana, laos, repo, laos-arena, Quiz) with original URLs, click counts (697005, 303051, 141486, 14, 37), and Edit/Delete actions"
+    },
+    "placeholderNeeded": false,
+    "evidence": [
+      "gh api repos/MasFana/laravel-shortlink -> description (Indonesian), language=PHP, stars=1, forks=0, homepage=https://s.fana.my.id, topics=[]",
+      "gh api repos/MasFana/laravel-shortlink/readme -> features (generate/edit/delete short URLs, redirect and click tracking), DB_CONNECTION=sqlite, short_links table with click_count",
+      "gh api repos/MasFana/laravel-shortlink/contents/composer.json -> php ^8.2, laravel/framework ^12.0",
+      "node /tmp/shot/shot.js https://s.fana.my.id .work/projects/laravel-shortlink/source.png 1280 900 crop 5000 -> {\"ok\":true,\"title\":\"MasFana's ShortLink\"}",
+      "magick .work/projects/laravel-shortlink/source.png -resize '1280x>' -quality 82 -strip assets/projects/laravel-shortlink.webp -> 1280x900, 31628 bytes",
+      "language color from linguist languages.yml (PHP: #4F5D95)"
+    ]
+  },
+  {
+    "slug": "masfana-mongodb-example-auth",
+    "title": "masfana-mongodb-example-auth",
+    "repo": "MasFana/masfana-mongodb-example-auth",
+    "repoUrl": "https://github.com/MasFana/masfana-mongodb-example-auth",
+    "liveUrl": null,
+    "sourceUrl": "https://opengraph.githubassets.com/1/MasFana/masfana-mongodb-example-auth",
+    "description": "Hono Authentication Example App using masfana-mongodb-api-sdk, Cloudflare, and Cloudflare Workers",
+    "summary": "Hono example app with register/login/logout, cookie sessions and a protected route, backed by MongoDB on Cloudflare Workers.",
+    "need": "README: example of a lightweight authentication system for the Edge, built on Hono, masfana-mongodb-api-sdk and Cloudflare Workers.",
+    "language": "TypeScript",
+    "color": "#3178c6",
+    "stars": 8,
+    "forks": 2,
+    "tags": [
+      "Hono",
+      "Cloudflare Workers",
+      "MongoDB",
+      "TypeScript"
+    ],
+    "image": {
+      "file": "assets/projects/masfana-mongodb-example-auth.webp",
+      "kind": "og",
+      "source": "https://opengraph.githubassets.com/1/MasFana/masfana-mongodb-example-auth",
+      "width": 1200,
+      "height": 600,
+      "bytes": 34018,
+      "alt": "GitHub social card for MasFana/masfana-mongodb-example-auth: repository name in large type, the profile avatar, the description 'Hono Authentication Example App using masfana-mongodb-api-sdk, Cloudflare, and Cloudflare Workers', and counters reading 1 Contributor, 0 Issues, 8 Stars, 2 Forks"
+    },
+    "placeholderNeeded": false,
+    "evidence": [
+      "gh api repos/MasFana/masfana-mongodb-example-auth -> description verbatim, language=TypeScript, stars=8, forks=2, homepage=null, default_branch=master",
+      "gh api repos/MasFana/masfana-mongodb-example-auth/readme -> no image reference (grepped for ![ and image extensions: none)",
+      "gh api 'repos/MasFana/masfana-mongodb-example-auth/git/trees/HEAD?recursive=1' -> only .gitignore, README.md, bun.lockb, package.json, src/index.ts, tsconfig.json, wrangler.toml (no screenshots, no public/ folder); no deployed URL is given in the README, so the app cannot be screenshotted",
+      "fallback used: the repo's own OG/social card, curl -sL https://opengraph.githubassets.com/1/MasFana/masfana-mongodb-example-auth -> .work/projects/masfana-mongodb-example-auth/source.png (PNG 1200x600; card counters match gh api: 8 stars, 2 forks)",
+      "gh api repos/MasFana/masfana-mongodb-example-auth/contents/package.json -> hono ^4.5.11, hono-sessions ^0.5.8, masfana-mongodb-api-sdk ^1.0.4, bcrypt, jose, google-auth-library, wrangler",
+      "README routes: POST /register, POST /login, GET /logout, GET /protected, GET / (login/registration forms)",
+      "language color from https://raw.githubusercontent.com/github/linguist/master/lib/linguist/languages.yml (TypeScript: #3178c6)",
+      "magick .work/projects/masfana-mongodb-example-auth/source.png -resize '1280x>' -quality 82 -strip assets/projects/masfana-mongodb-example-auth.webp -> 1200x600, 34018 bytes"
+    ]
+  },
+  {
+    "slug": "nativewind-starter",
+    "title": "NativeWind Starter",
+    "repo": "MasFana/Nativewind-Starter",
+    "repoUrl": "https://github.com/MasFana/Nativewind-Starter",
+    "liveUrl": null,
+    "sourceUrl": "https://opengraph.githubassets.com/1/MasFana/Nativewind-Starter",
+    "description": "A starter template for building React Native apps using Expo and NativeWind. This setup combines the ease of Expo with the power of NativeWind for Tailwind CSS styling",
+    "summary": "Expo and NativeWind starter template for React Native apps styled with Tailwind CSS classes.",
+    "need": "README: a streamlined development environment for building cross-platform apps with Tailwind CSS styling through NativeWind.",
+    "language": "JavaScript",
+    "color": "#f1e05a",
+    "stars": 8,
+    "forks": 3,
+    "tags": [
+      "Expo",
+      "React Native",
+      "NativeWind",
+      "Tailwind CSS"
+    ],
+    "image": {
+      "file": "assets/projects/nativewind-starter.webp",
+      "kind": "og",
+      "source": "https://opengraph.githubassets.com/1/MasFana/Nativewind-Starter",
+      "width": 1200,
+      "height": 600,
+      "bytes": 32478,
+      "alt": "GitHub social card for MasFana/Nativewind-Starter: repository name, the profile avatar, the truncated description 'A starter template for building React Native apps using Expo and NativeWind. This setup combines the ease of Expo with...' and counters reading 1 Contributor, 0 Issues, 8 Stars, 3 Forks"
+    },
+    "placeholderNeeded": false,
+    "evidence": [
+      "gh api repos/MasFana/Nativewind-Starter -> description verbatim, language=JavaScript, stars=8, forks=3, homepage=null, default_branch=master",
+      "gh api repos/MasFana/Nativewind-Starter/readme -> no image reference anywhere (grepped for ![ , .png/.jpg/.webp/.gif/.svg and <img: none)",
+      "gh api repos/MasFana/Nativewind-Starter/contents/assets -> only Expo app assets: adaptive-icon.png, favicon.png, icon.png (1024x1024 placeholder art), splash.png; no app screenshot exists in the repo",
+      "no README image and no runnable web build (Expo + react-native only, no react-native-web dependency) -> used the repo's own OG/social card: curl -sL https://opengraph.githubassets.com/1/MasFana/Nativewind-Starter -> .work/projects/nativewind-starter/source.png (PNG 1200x600)",
+      "gh api repos/MasFana/Nativewind-Starter/contents/package.json -> expo ^52.0.11, nativewind ^4.1.23, react 18.3.1, react-native 0.76.3, tailwindcss ^3.4.15",
+      "language color from https://raw.githubusercontent.com/github/linguist/master/lib/linguist/languages.yml (JavaScript: #f1e05a)",
+      "magick .work/projects/nativewind-starter/source.png -resize '1280x>' -quality 82 -strip assets/projects/nativewind-starter.webp -> 1200x600, 32478 bytes"
+    ]
+  },
+  {
+    "slug": "pw-matrix-router",
+    "title": "pw-matrix-router",
+    "repo": "MasFana/pw-matrix-router",
+    "repoUrl": "https://github.com/MasFana/pw-matrix-router",
+    "liveUrl": null,
+    "sourceUrl": "https://raw.githubusercontent.com/MasFana/pw-matrix-router/master/docs/screenshots/router-window-dark.png",
+    "description": "PipeWire audio router for Linux: one stereo source to many outputs at their own sample rates, with per-output volume, delay, and a native GPUI window.",
+    "summary": "Linux PipeWire router splitting one stereo source to many outputs at their own sample rates, with per-output volume and delay.",
+    "need": null,
+    "language": "Rust",
+    "color": "#dea584",
+    "stars": 0,
+    "forks": 0,
+    "tags": [
+      "Rust",
+      "PipeWire",
+      "GPUI",
+      "DSP"
+    ],
+    "image": {
+      "file": "assets/projects/pw-matrix-router.webp",
+      "kind": "readme",
+      "source": "https://raw.githubusercontent.com/MasFana/pw-matrix-router/master/docs/screenshots/router-window-dark.png",
+      "width": 1200,
+      "height": 813,
+      "bytes": 53024,
+      "alt": "Screenshot of the pw-matrix-router GPUI window: master volume and mute/auto-sync controls, an output table with JadeAudio JA11 Analog Stereo and Ryzen HD Audio Controller routed at 50% with latency offsets, per-output volume and delay, stereo input meters, a 16-band spectrum, and a balance bar."
+    },
+    "placeholderNeeded": false,
+    "evidence": [
+      "gh api repos/MasFana/pw-matrix-router --jq '{description,language,stargazers_count,forks_count}'",
+      "gh api repos/MasFana/pw-matrix-router/readme -q .content | base64 -d  (README embeds ![Router window ...](docs/screenshots/router-window-dark.png))",
+      "gh api repos/MasFana/pw-matrix-router/git/trees/master?recursive=1 --jq '.tree[].path' (image paths)",
+      "gh api repos/MasFana/pw-matrix-router/contents/docs/screenshots/router-window-dark.png -q .download_url -> curl -o .work/projects/pw-matrix-router/source.png",
+      "gh api repos/MasFana/pw-matrix-router/contents/Cargo.toml -q .content | base64 -d  (deps: gpui-kit, keywords pipewire/audio/router/resampling)",
+      "magick identify .work/projects/pw-matrix-router/source.png -> 1200x813; magick ... -resize '1280x>' -quality 82 -strip assets/projects/pw-matrix-router.webp -> 1200x813 53024B"
+    ]
+  },
+  {
+    "slug": "rust-bench",
+    "title": "rust-bench",
+    "repo": "MasFana/rust-bench",
+    "repoUrl": "https://github.com/MasFana/rust-bench",
+    "liveUrl": null,
+    "sourceUrl": null,
+    "description": "HTTP load and stress tester: closed/open models, CO-corrected latency, JSON output, SLO exit codes. Static x64 and arm64 musl builds.",
+    "summary": "HTTP load tester in Rust with closed and open models, coordinated-omission-corrected latency, JSON output and SLO exit codes.",
+    "need": null,
+    "language": "Rust",
+    "color": "#dea584",
+    "stars": 0,
+    "forks": 0,
+    "tags": [
+      "Rust",
+      "Tokio",
+      "reqwest",
+      "HdrHistogram"
+    ],
+    "image": {
+      "file": "assets/projects/rust-bench.webp",
+      "kind": "screenshot",
+      "source": "screenshot of real run of dist/rust-bench-x64 (closed model, 20 workers, local HTTP server at http://127.0.0.1:8199/)",
+      "width": 1180,
+      "height": 520,
+      "bytes": 43170,
+      "alt": "Terminal capture of a real rust-bench run: header 'rust-bench -> GET http://127.0.0.1:8199/ | model=closed | duration=6s | threads=12', per-second progress lines, and the report with 19480 requests, 2776.8 req/s, latency percentiles p50 1.69 ms to p99.99 2725.89 ms and status codes 200=19480."
+    },
+    "placeholderNeeded": false,
+    "evidence": [
+      "gh api repos/MasFana/rust-bench --jq '{description,language,stargazers_count,forks_count}'",
+      "gh api repos/MasFana/rust-bench/readme -q .content | base64 -d  (no embedded image; README is text only)",
+      "gh api repos/MasFana/rust-bench/git/trees/main?recursive=1 --jq '.tree[].path' -> no png/gif anywhere in repo",
+      "gh api repos/MasFana/rust-bench/contents/dist/rust-bench-x64 -q .download_url -> curl -o .work/projects/rust-bench/bin-x64; file -> static-pie x86-64 ELF",
+      "real run: python3 -m http.server 8199 & ./.work/projects/rust-bench/bin-x64 http://127.0.0.1:8199/ -c 20 -d 6s > .work/projects/rust-bench/demo-out.txt   (exit 0, output captured verbatim)",
+      "rendered captured stdout to HTML and shot with playwright (node /tmp/shot/shot.js file://.../.work/build/rb.html ... .work/projects/rust-bench/source.png 1180 520 full) -> 1180x520",
+      "magick -resize '1280x>' -quality 82 -strip assets/projects/rust-bench.webp -> 1180x520 43170B"
+    ]
+  },
+  {
+    "slug": "sveltemark",
+    "title": "SvelteMark",
+    "repo": "MasFana/sveltemark",
+    "repoUrl": "https://github.com/MasFana/sveltemark",
+    "liveUrl": "https://sm.fana.my.id/",
+    "sourceUrl": "screenshot of https://sm.fana.my.id/app",
+    "description": "A privacy-first, open-source, local-only markdown editor built with Svelte 5.  Your notes never leave your device. No accounts. No tracking. No cloud.",
+    "summary": "Local-only markdown editor with live CodeMirror preview, Mermaid diagrams and KaTeX math; notes stay in the browser.",
+    "need": "Privacy-first and local-only: README says notes never leave the device, data lives in the browser's IndexedDB, with no accounts, no tracking, no cloud.",
+    "language": "Svelte",
+    "color": "#ff3e00",
+    "stars": 76,
+    "forks": 6,
+    "tags": [
+      "svelte",
+      "sveltekit",
+      "codemirror",
+      "dexie"
+    ],
+    "image": {
+      "file": "assets/projects/sveltemark.webp",
+      "kind": "screenshot",
+      "source": "screenshot of https://sm.fana.my.id/app",
+      "width": 1280,
+      "height": 800,
+      "bytes": 66470,
+      "alt": "SvelteMark editor: dark editor pane with markdown source on the left and rendered 'Welcome to SvelteMark!' preview with SM logo on the right, plus toolbar and file explorer sidebar"
+    },
+    "placeholderNeeded": false,
+    "evidence": [
+      "gh api repos/MasFana/sveltemark -> description, language=Svelte, stars=76, forks=6, homepage=https://sm.fana.my.id/",
+      "gh api repos/MasFana/sveltemark/readme -> features, local-first IndexedDB/Dexie philosophy, screenshot list",
+      "gh api repos/MasFana/sveltemark/contents/package.json -> deps codemirror, dexie, katex, mermaid",
+      "node /tmp/shot/shot.js https://sm.fana.my.id/app .work/projects/sveltemark/source.png 1280 800 -> {\"ok\":true,\"title\":\"SvelteMark - Markdown Editor App | Privacy-First Editor\"}",
+      "magick .work/projects/sveltemark/source.png -resize '1280x>' -quality 82 -strip assets/projects/sveltemark.webp -> 1280x800, 66470 bytes",
+      "language color from https://raw.githubusercontent.com/github/linguist/master/lib/linguist/languages.yml (Svelte: #ff3e00)"
+    ]
+  },
+  {
+    "slug": "teyvat-tracker",
+    "title": "Teyvat Progress Tracker",
+    "repo": "MasFana/masfana.github.io",
+    "repoUrl": "https://github.com/MasFana/masfana.github.io",
+    "liveUrl": "https://masfana.github.io/quest/",
+    "sourceUrl": "screenshot of https://masfana.github.io/quest/ (sha256 of live index.html identical to local quest/index.html)",
+    "description": null,
+    "summary": "Genshin Impact progress dashboard: lifetime progress bar, commission log, expedition timer and commission stats, saved in localStorage.",
+    "need": null,
+    "language": "JavaScript",
+    "color": "#f1e05a",
+    "stars": 0,
+    "forks": 0,
+    "tags": [
+      "Tailwind CSS",
+      "Flatpickr",
+      "Font Awesome",
+      "localStorage"
+    ],
+    "image": {
+      "file": "assets/projects/teyvat-tracker.webp",
+      "kind": "screenshot",
+      "source": "screenshot of https://masfana.github.io/quest/",
+      "width": 1280,
+      "height": 1288,
+      "bytes": 51566,
+      "alt": "Gold-on-navy Genshin-styled page titled 'Teyvat Progress Tracker - Monitor your journey across Teyvat': Lifetime Progress bar (Nov 5, 2004 to Nov 5, 2064, 36.80%, 22.03 years completed of 60), a Commission Log form with an empty 'No commissions yet' state, a character portrait next to an Expedition Timer showing 00:00:00 with Start, Pause, Reset and Lap buttons, and four Commission Stats cards all reading 0"
+    },
+    "placeholderNeeded": false,
+    "evidence": [
+      "node /tmp/shot/shot.js file:///home/masfana/Documents/Projects/masfana.github.io/quest/index.html .work/shots/teyvat-tracker.png 1280 800 full 4000 -> {\"ok\":true,\"title\":\"Teyvat Progress Tracker\",\"height\":1288,\"consoleErrors\":[]}",
+      "curl https://masfana.github.io/quest/ sha256 bf5c62f30d1e == local quest/index.html sha256 bf5c62f30d1e -> liveUrl serves the same file",
+      "quest/index.html: CDN links cdn.tailwindcss.com (v3.4.17), cdn.jsdelivr.net/npm/flatpickr, font-awesome 6.4.0; localStorage used twice",
+      "quest/index.html visible text: 'Monitor your journey across Teyvat', 'Lifetime Progress', 'Commission Log', 'Expedition Timer', 'Commission Stats'",
+      "no GitHub repo exists for this demo (searched all 3 pages of users/MasFana/repos): repo field set to the site repo it is served from",
+      "repo description not set: masfana.github.io's gh api description ('Portofolio Website MasFana :)') does not describe this page, so description is null",
+      "language color from https://raw.githubusercontent.com/github/linguist/master/lib/linguist/languages.yml (JavaScript: #f1e05a)",
+      "magick .work/projects/teyvat-tracker/source.png -resize '1280x>' -quality 82 -strip assets/projects/teyvat-tracker.webp -> 1280x1288, 51566 bytes"
+    ]
+  },
+  {
+    "slug": "trie-visualizer",
+    "title": "MasFana's Trie",
+    "repo": "MasFana/masfana.github.io",
+    "repoUrl": "https://github.com/MasFana/masfana.github.io",
+    "liveUrl": "https://masfana.github.io/trie/",
+    "sourceUrl": "screenshot of file:///home/masfana/Documents/Projects/masfana.github.io/trie/index.html (identical bytes to https://masfana.github.io/trie/), taken after inserting words through the page's own Insert control",
+    "description": null,
+    "summary": "Step-by-step trie visualizer that animates how comma-separated words are inserted into a trie.",
+    "need": null,
+    "language": "JavaScript",
+    "color": "#f1e05a",
+    "stars": 0,
+    "forks": 0,
+    "tags": [
+      "jQuery",
+      "jQuery UI",
+      "JavaScript"
+    ],
+    "image": {
+      "file": "assets/projects/trie-visualizer.webp",
+      "kind": "screenshot",
+      "source": "screenshot of file:///home/masfana/Documents/Projects/masfana.github.io/trie/index.html after using the page's Insert control",
+      "width": 1280,
+      "height": 800,
+      "bytes": 14432,
+      "alt": "Dark page headed 'Visualisasi Trie' with disabled Lookup/Insert/Remove buttons and a Key field on top, a white textarea with an 'Insert' button at the top right, a vertical chain of white circular trie nodes labelled m, a, s, f, a, n, a joined by arrows with a red-highlighted 't' node beside 'm' and the message \"'t not found, creating child.\", green 'Animation Running' text, and a bottom bar with Skip Back, Step Back, Pause, Step Forward, Skip Forward, an Animation Speed slider and W:1280 h:672 / Change Canvas Size / Move Controls"
+    },
+    "placeholderNeeded": false,
+    "evidence": [
+      "node /tmp/shot/shot.js file:///home/masfana/Documents/Projects/masfana.github.io/trie/index.html .work/shots/trie-visualizer.png 1280 800 crop 3500 -> {\"ok\":true,\"title\":\"MasFana's Trie\",\"height\":848,\"consoleErrors\":[]} (empty canvas: the page starts with only the root node)",
+      "final capture used .work/trie-shot.js (playwright, viewport 1280x800): fill #inputString with 'masfana, trie, github', click the page's Insert button, wait 6000ms -> {\"ok\":true,\"title\":\"MasFana's Trie\",\"height\":848,\"consoleErrors\":[]}",
+      "curl https://masfana.github.io/trie/ sha256 7a927ee4bb94 == local trie/index.html sha256 7a927ee4bb94 -> liveUrl serves the same file",
+      "trie/index.html scripts: ThirdParty/jquery-1.5.2.min.js, ThirdParty/jquery-ui-1.8.11.custom.min.js, own AnimationLibrary/*.js (AnimatedCircle, AnimatedLinkedList, AnimationMain, ObjectManager) and AlgorithmLibrary/Trie.js",
+      "no GitHub repo exists for this demo: repo field set to the site repo it is served from; masfana.github.io's gh api description does not describe this page, so description is null",
+      "language color from https://raw.githubusercontent.com/github/linguist/master/lib/linguist/languages.yml (JavaScript: #f1e05a)",
+      "magick .work/projects/trie-visualizer/source.png -resize '1280x>' -quality 82 -strip assets/projects/trie-visualizer.webp -> 1280x800, 14432 bytes"
+    ]
+  },
+  {
+    "slug": "uangku",
+    "title": "Uangku",
+    "repo": "MasFana/uangku",
+    "repoUrl": "https://github.com/MasFana/uangku",
+    "liveUrl": "https://akularping.my.id",
+    "sourceUrl": "screenshot of https://akularping.my.id/ (logged-in dashboard after registering with a throwaway test account)",
+    "description": "Personal finance tracker for Indonesian rupiah. SvelteKit 5 runes on Cloudflare Workers with D1 and KV.",
+    "summary": "Personal finance tracker for Indonesian rupiah: expenses, income and wallet transfers on Cloudflare Workers.",
+    "need": null,
+    "language": "TypeScript",
+    "color": "#3178c6",
+    "stars": 0,
+    "forks": 0,
+    "tags": [
+      "sveltekit",
+      "cloudflare-workers",
+      "drizzle-orm",
+      "better-auth"
+    ],
+    "image": {
+      "file": "assets/projects/uangku.webp",
+      "kind": "screenshot",
+      "source": "screenshot of https://akularping.my.id/",
+      "width": 1280,
+      "height": 900,
+      "bytes": 34404,
+      "alt": "Uangku dashboard (light theme, Indonesian) with green 'TOTAL SALDO BERSIH Rp0' card, 'Pemasukan/Pengeluaran Bulan Ini' figures, a six-month cash flow chart for Jul-Des 2026, empty Dompet and Pengeluaran per Kategori panels, and top nav Beranda/Transaksi/Analisis/Dompet/Kategori/Setelan"
+    },
+    "placeholderNeeded": false,
+    "evidence": [
+      "gh api repos/MasFana/uangku -> description, language=TypeScript, stars=0, forks=0, homepage=https://akularping.my.id",
+      "gh api repos/MasFana/uangku/readme -> 'Register with any email address' on the test deployment, home-light/home-dark screenshots",
+      "gh api repos/MasFana/uangku/contents/uangku-app/package.json -> deps better-auth, @lucide/svelte, tailwindcss 4; devDeps drizzle-orm, @sveltejs/adapter-cloudflare, @cloudflare/vitest-plugin",
+      "node /tmp/shot/uangku-reg2.js (playwright) -> registered qa.<ts>@example.com, landed on https://akularping.my.id/ dashboard, body shows TOTAL SALDO BERSIH Rp0",
+      "node /tmp/shot/shot.js https://akularping.my.id .work/projects/uangku/source.png -> {\"ok\":true,\"title\":\"Masuk — Uangku\"} (login page, replaced by the logged-in capture above)",
+      "magick .work/projects/uangku/source.png -resize '1280x>' -quality 82 -strip assets/projects/uangku.webp -> 1280x900, 34404 bytes",
+      "language color from linguist languages.yml (TypeScript: #3178c6)"
+    ]
+  },
+  {
+    "slug": "wasapi-router-go",
+    "title": "wasapi-router-go",
+    "repo": "MasFana/wasapi-router-go",
+    "repoUrl": "https://github.com/MasFana/wasapi-router-go",
+    "liveUrl": null,
+    "sourceUrl": "https://raw.githubusercontent.com/MasFana/wasapi-router-go/master/ui.png",
+    "description": "⚡ Ultra-low-latency Windows WASAPI real-time audio router, multi-device splitter & DSP spectrum TUI in pure Go with lock-free SPSC & Hermite cubic ASRC.",
+    "summary": "Low-latency Go audio router that mirrors system audio across many Windows and Linux devices with real-time resampling and a spectrum TUI.",
+    "need": "README: broadcasting real-time audio across multiple independent soundcards raises two challenges - asynchronous crystal clock drift (underruns, crackle) and heterogeneous hardware buffer latencies (acoustic echo between speakers).",
+    "language": "Go",
+    "color": "#00ADD8",
+    "stars": 4,
+    "forks": 0,
+    "tags": [
+      "Go",
+      "Bubble Tea",
+      "Lip Gloss",
+      "WASAPI"
+    ],
+    "image": {
+      "file": "assets/projects/wasapi-router-go.webp",
+      "kind": "readme",
+      "source": "https://raw.githubusercontent.com/MasFana/wasapi-router-go/master/ui.png",
+      "width": 1235,
+      "height": 498,
+      "bytes": 52578,
+      "alt": "Screenshot of the wasapi-router-go terminal UI in a Windows PowerShell window: a ROUTING MATRIX panel of three endpoints (Headphones, Speakers, CABLE Input) with latency and OS+DSP volume, and a MASTER DSP TELEMETRY panel with L/R dBFS meters, PAN/PHASE, and a 16-band harmonic RTA spectrum with peak hold."
+    },
+    "placeholderNeeded": false,
+    "evidence": [
+      "gh api repos/MasFana/wasapi-router-go --jq '{description,language,stargazers_count,forks_count}'",
+      "gh api repos/MasFana/wasapi-router-go/readme -q .content | base64 -d  (README embeds ![WASAPI RT-Matrix Terminal UI Preview](ui.png))",
+      "gh api repos/MasFana/wasapi-router-go/git/trees/master?recursive=1 --jq '.tree[].path' -> only image is ui.png",
+      "gh api repos/MasFana/wasapi-router-go/contents/ui.png -q .download_url -> curl -o .work/projects/wasapi-router-go/source.png",
+      "gh api repos/MasFana/wasapi-router-go/contents/go.mod -q .content | base64 -d  (module wasapi-router-go; bubbletea, lipgloss, go-wca)",
+      "magick identify .work/projects/wasapi-router-go/source.png -> 1235x498; magick -resize '1280x>' -quality 82 -strip assets/projects/wasapi-router-go.webp -> 1235x498 52578B"
+    ]
+  }
+]
