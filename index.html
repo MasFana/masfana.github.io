@@ -668,45 +668,42 @@
     }, { passive: true });
   }
 
-  // Clean WebGL parallax + selective skyline ember & edge-register shader on portrait plate
+  // Transparent additive WebGL ember sparks, pointer heat-loupe & click shockwave over portrait img
   var frame = document.querySelector('.plate-frame');
   var plateCanvas = document.querySelector('.plate-shader');
   var plateImg = frame && frame.querySelector('img');
   if (!reduceMotion && frame && plateCanvas && plateImg) {
     var bootShader = function () {
-      var gl = plateCanvas.getContext('webgl', { alpha: false, antialias: false, powerPreference: 'low-power' });
-      if (!gl || !plateImg.naturalWidth) return;
+      var gl = plateCanvas.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, powerPreference: 'low-power' });
+      if (!gl) return;
       var vsSrc = 'attribute vec2 a;varying vec2 v;void main(){v=vec2(a.x*.5+.5,.5-a.y*.5);gl_Position=vec4(a,0.,1.);}';
       var fsSrc = [
         'precision mediump float;',
-        'uniform sampler2D uTex;',
         'uniform vec2 uRes,uMouse;',
-        'uniform float uTime,uHover,uPulse,uPaper;',
+        'uniform float uTime,uHover,uPulse;',
         'varying vec2 v;',
         'float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}',
         'void main(){',
         '  vec2 uv=v;',
         '  vec2 d=uv-uMouse;',
         '  float dist=length(d*vec2(uRes.x/uRes.y,1.));',
-        '  float wave=sin(dist*40.-uPulse*18.)*exp(-dist*5.5)*exp(-uPulse*3.)*0.014*step(.001,uPulse);',
-        '  uv+=normalize(d+1e-4)*wave+(uMouse-.5)*uHover*-0.008;',
-        '  float lum=dot(texture2D(uTex,clamp(uv,0.,1.)).rgb,vec3(.299,.587,.114));',
-        '  float px=1.5/uRes.x;',
-        '  float edge=abs(lum-dot(texture2D(uTex,clamp(uv+vec2(px,0.),0.,1.)).rgb,vec3(.299,.587,.114)))',
-        '            +abs(lum-dot(texture2D(uTex,clamp(uv+vec2(0.,px),0.,1.)).rgb,vec3(.299,.587,.114)));',
-        '  float loupe=smoothstep(.38,.05,dist)*uHover;',
-        '  float split=px*(1.1+2.2*loupe)*smoothstep(.05,.25,edge);',
-        '  vec3 base=texture2D(uTex,clamp(uv,0.,1.)).rgb;',
-        '  float r=texture2D(uTex,clamp(uv+vec2(split,0.),0.,1.)).r;',
-        '  float b=texture2D(uTex,clamp(uv-vec2(split,0.),0.,1.)).b;',
-        '  vec3 col=vec3(mix(base.r,r,.7),base.g,mix(base.b,b,.5));',
-        '  float fire=smoothstep(.28,.55,base.r-base.g)*smoothstep(.48,.85,base.r-base.b);',
-        '  float breath=.5+.5*sin(uTime*2.6+uv.y*10.+uv.x*6.);',
-        '  col+=vec3(1.,.41,.18)*fire*(.07+.08*breath+loupe*.06);',
-        '  col+=vec3(1.,.45,.28)*loupe*.045;',
-        '  col=mix(col,col*(1.02-uPaper*.03),1.);',
-        '  col+=(hash(gl_FragCoord.xy+fract(uTime)*.1)-.5)*.022;',
-        '  gl_FragColor=vec4(col,1.);',
+        '  float glow=0.;',
+        '  for(int i=0;i<8;i++){',
+        '    float fi=float(i);',
+        '    float spd=.07+hash(vec2(fi,1.3))*.11;',
+        '    float px=fract(hash(vec2(fi,4.7))+sin(uTime*.6+fi)*.035+(uMouse.x-.5)*uHover*.04);',
+        '    float py=1.-fract(hash(vec2(fi,9.1))+uTime*spd);',
+        '    float rad=.006+hash(vec2(fi,2.9))*.011;',
+        '    float e=smoothstep(rad,0.,length(uv-vec2(px,py)));',
+        '    glow+=e*smoothstep(.05,.3,py)*smoothstep(.98,.55,py)*.85;',
+        '  }',
+        '  float loupe=smoothstep(.34,.02,dist)*uHover;',
+        '  float ring=smoothstep(.018,.0,abs(dist-.24))*uHover*.38;',
+        '  float shock=smoothstep(.035,.0,abs(dist-uPulse*.58))*exp(-uPulse*2.6)*step(.001,uPulse)*.9;',
+        '  float skyline=smoothstep(.88,.18,uv.y)*smoothstep(0.,.55,abs(uv.x-.46))*(.04+.03*sin(uTime*2.+uv.y*7.));',
+        '  float alpha=clamp(glow*.72+loupe*.16+ring+shock+skyline,0.,1.);',
+        '  vec3 col=mix(vec3(1.,.41,.23),vec3(1.,.74,.45),clamp(glow+shock,0.,1.));',
+        '  gl_FragColor=vec4(col*alpha,alpha);',
         '}'
       ].join('\n');
       var mk = function (type, src) {
@@ -727,30 +724,23 @@
       var loc = gl.getAttribLocation(prog, 'a');
       gl.enableVertexAttribArray(loc);
       gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-      var tex = gl.createTexture();
-      gl.bindTexture(gl.TEXTURE_2D, tex);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, plateImg);
       var uRes = gl.getUniformLocation(prog, 'uRes');
       var uMouse = gl.getUniformLocation(prog, 'uMouse');
       var uTime = gl.getUniformLocation(prog, 'uTime');
       var uHover = gl.getUniformLocation(prog, 'uHover');
       var uPulse = gl.getUniformLocation(prog, 'uPulse');
-      var uPaper = gl.getUniformLocation(prog, 'uPaper');
       var mx = .5, my = .5, tx = .5, ty = .5, hv = 0, thv = 0, pulse = 0, inView = true, sRaf = 0, t0 = performance.now();
       var resizeC = function () {
-        var dpr = Math.min(devicePixelRatio || 1, 2);
-        var w = Math.max(1, Math.round(frame.clientWidth * dpr));
-        var h = Math.max(1, Math.round(frame.clientHeight * dpr));
+        var w = Math.max(1, frame.clientWidth);
+        var h = Math.max(1, frame.clientHeight);
         if (plateCanvas.width !== w || plateCanvas.height !== h) { plateCanvas.width = w; plateCanvas.height = h; gl.viewport(0, 0, w, h); }
       };
       var draw = function (now) {
         sRaf = 0;
         if (!inView || document.hidden) return;
         resizeC();
+        gl.clearColor(0, 0, 0, 0);
+        gl.clear(gl.COLOR_BUFFER_BIT);
         mx += (tx - mx) * .16; my += (ty - my) * .16; hv += (thv - hv) * .14;
         if (pulse > 0) { pulse += .035; if (pulse > 2.2) pulse = 0; }
         gl.uniform2f(uRes, plateCanvas.width, plateCanvas.height);
@@ -758,7 +748,6 @@
         gl.uniform1f(uTime, (now - t0) * .001);
         gl.uniform1f(uHover, hv);
         gl.uniform1f(uPulse, pulse);
-        gl.uniform1f(uPaper, root.dataset.theme === 'paper' ? 1 : 0);
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
         sRaf = requestAnimationFrame(draw);
       };
@@ -769,9 +758,13 @@
         tx = (e.clientX - r.left) / r.width;
         ty = (e.clientY - r.top) / r.height;
         thv = 1;
+        plateImg.style.transform = 'scale(1.03) translate(' + ((.5 - tx) * 8).toFixed(1) + 'px,' + ((.5 - ty) * 8).toFixed(1) + 'px)';
         kick();
       });
-      frame.addEventListener('pointerleave', function () { thv = 0; });
+      frame.addEventListener('pointerleave', function () {
+        thv = 0;
+        plateImg.style.transform = '';
+      });
       frame.addEventListener('click', function (e) {
         var r = frame.getBoundingClientRect();
         tx = (e.clientX - r.left) / r.width;
@@ -779,6 +772,7 @@
         pulse = .01;
         kick();
       });
+      plateCanvas.addEventListener('webglcontextlost', function (e) { e.preventDefault(); plateCanvas.classList.remove('is-on'); });
       if ('IntersectionObserver' in window) {
         new IntersectionObserver(function (es) { inView = es[0].isIntersecting; if (inView) kick(); }).observe(frame);
       }
@@ -786,8 +780,7 @@
       plateCanvas.classList.add('is-on');
       kick();
     };
-    if (plateImg.complete && plateImg.naturalWidth) bootShader();
-    else plateImg.addEventListener('load', bootShader, { once: true });
+    bootShader();
   }
 
   // Two-layer Manga Crop-Bracket & Crosshair Cursor (fine pointer + no reduced motion only)

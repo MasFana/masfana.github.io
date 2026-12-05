@@ -302,10 +302,10 @@ section { padding-block: clamp(2.5rem, 9vw, 7rem); }
   transform: rotate(.8deg);
   transition: transform .22s ease, box-shadow .22s ease;
 }
-.plate-frame img { display: block; width: 100%; height: auto; }
+.plate-frame img { display: block; width: 100%; height: auto; transition: transform .28s cubic-bezier(.22, 1, .36, 1); will-change: transform; }
 .plate-shader {
   position: absolute; inset: 0; width: 100%; height: 100%; display: block;
-  pointer-events: none; opacity: 0; transition: opacity .35s ease;
+  pointer-events: none; mix-blend-mode: screen; opacity: 0; transition: opacity .35s ease;
 }
 .plate-shader.is-on { opacity: 1; }
 .plate:hover .plate-frame { transform: rotate(0deg); box-shadow: 12px 12px 0 0 var(--spot); }
@@ -631,7 +631,7 @@ footer .sp { margin-left: auto; }
 .ep .shot img { transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
 .ep:hover .shot img, .ep:focus-within .shot img { transform: scale(1.045); }
 @media (prefers-reduced-motion: reduce) {
-  .ep .shot img, .ep .shot::before, .ep .no, .plate-frame, .plate::before, .plate::after, .bench img, .pub-grid a, .card-note, .btn, .links a, .skill-track li, .skill-track .ico, .mascot, .mascot-sparks, .aka em::after, .ink-strip i { transition: none; transform: none; animation: none; }
+  .ep .shot img, .ep .shot::before, .ep .no, .plate-frame, .plate-frame img, .plate::before, .plate::after, .bench img, .pub-grid a, .card-note, .btn, .links a, .skill-track li, .skill-track .ico, .mascot, .mascot-sparks, .aka em::after, .ink-strip i { transition: none; transform: none; animation: none; }
   .plate-shader, .reticle, .reticle-core { display: none !important; }
   .ep:hover .shot img, .ep:focus-within .shot img, .ep:hover .shot::before, .ep:hover .no, .ep:focus-visible .no, .plate:hover .plate-frame, .plate:hover::before, .plate:hover::after, .bench a:hover img, .bench a:focus-visible img, .pub-grid a:hover, .pub-grid a:focus-visible, .card-note:hover, .card-note:focus-within, .btn:hover, .btn:focus-visible, .links a:hover, .links a:focus-visible, .skill-track li:hover, .skill-track li:hover .ico, .mascot:hover { transform: none; }
   .demo, .demo:hover, .demo:focus-visible { transition: none; transform: none; box-shadow: none; }
