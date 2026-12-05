@@ -58,7 +58,7 @@
       "jobTitle": "Fullstack developer",
       "description": "Computer science student in Indonesia building web apps, terminal tools and machine learning demos.",
       "image": "https://masfana.github.io/assets/fana.webp",
-      "knowsAbout": ["Go", "Rust", "Kotlin", "TypeScript", "Svelte", "SvelteKit", "React", "Python", "PostgreSQL", "SQLite", "Cloudflare Workers", "Cloudflare D1", "Laravel", "Tailwind CSS", "TensorFlow", "Tauri", "Hono", "Docker", "Compose Multiplatform", "Ratatui"],
+      "knowsAbout": ["Go", "Rust", "Kotlin", "TypeScript", "JavaScript", "Svelte", "SvelteKit", "React", "Python", "PHP", "Laravel", "C++", "Tailwind CSS", "Hono", "PostgreSQL", "SQLite", "Cloudflare Workers", "Cloudflare D1", "Docker", "Compose Multiplatform", "Ratatui", "TensorFlow", "Tauri"],
       "address": { "@type": "PostalAddress", "addressCountry": "ID" },
       "sameAs": [
         "https://github.com/MasFana",
@@ -127,15 +127,31 @@
         <a class="btn" href="https://github.com/MasFana?tab=repositories">MasFana on GitHub</a>
       </div>
     </div>
-    <figure class="plate">
-      <div class="ruler" aria-hidden="true">
-        <span>001</span><span>002</span><span>003</span><span>004</span>
-        <b>005</b>
-        <span>006</span><span>007</span><span>008</span><span>009</span>
+    <div class="cover-side">
+      <figure class="plate">
+        <div class="ruler" aria-hidden="true">
+          <span>001</span><span>002</span><span>003</span><span>004</span>
+          <b>005</b>
+          <span>006</span><span>007</span><span>008</span><span>009</span>
+        </div>
+        <img src="./assets/fana.webp" srcset="./assets/fana-640.webp 640w, ./assets/fana.webp 1024w" sizes="(min-width: 900px) 40vw, 88vw" width="1024" height="1024" fetchpriority="high" decoding="async" alt="Portrait plate of the author: a manga-style drawing of a young man in a dark suit and tie in front of a burning city skyline.">
+        <figcaption>plate 005 / the author</figcaption>
+      </figure>
+      <div class="skill-band" aria-label="Skill set">
+        <div class="skill-head">
+          <span class="mono">Skill set</span>
+          <button class="marquee-toggle" type="button" hidden aria-pressed="false">Pause</button>
+        </div>
+        <div class="skill-viewport">
+          <ul class="skill-track">
+            <li>Go</li><li>Rust</li><li>Kotlin</li><li>TypeScript</li><li>JavaScript</li><li>Svelte</li><li>SvelteKit</li><li>React</li><li>Python</li><li>PHP</li><li>Laravel</li><li>C++</li><li>Tailwind CSS</li><li>Hono</li><li>PostgreSQL</li><li>SQLite</li><li>Cloudflare Workers</li><li>Cloudflare D1</li><li>Docker</li><li>Compose Multiplatform</li><li>Ratatui</li><li>TensorFlow</li><li>Tauri</li>
+          </ul>
+          <ul class="skill-track skill-track--dupe" aria-hidden="true">
+            <li>Go</li><li>Rust</li><li>Kotlin</li><li>TypeScript</li><li>JavaScript</li><li>Svelte</li><li>SvelteKit</li><li>React</li><li>Python</li><li>PHP</li><li>Laravel</li><li>C++</li><li>Tailwind CSS</li><li>Hono</li><li>PostgreSQL</li><li>SQLite</li><li>Cloudflare Workers</li><li>Cloudflare D1</li><li>Docker</li><li>Compose Multiplatform</li><li>Ratatui</li><li>TensorFlow</li><li>Tauri</li>
+          </ul>
+        </div>
       </div>
-      <img src="./assets/fana.webp" srcset="./assets/fana-640.webp 640w, ./assets/fana.webp 1024w" sizes="(min-width: 900px) 40vw, 88vw" width="1024" height="1024" fetchpriority="high" decoding="async" alt="Portrait plate of the author: a manga-style drawing of a young man in a dark suit and tie in front of a burning city skyline.">
-      <figcaption>plate 005 / the author</figcaption>
-    </figure>
+    </div>
   </section>
 
   <hr class="rule">
@@ -146,7 +162,7 @@
       <span class="mono">file 01</span>
       <h2 class="disp">Live and shipped</h2>
     </div>
-    <p class="sub">Ten things you can open right now. Each one started as a problem I ran into, and every plate below is a screenshot of the running app, not a mockup.</p>
+    <p class="sub">Ten deployed apps you can open right now. Every plate below is captured from the running software, not a mockup.</p>
 
     <div class="episodes">
 
@@ -155,7 +171,7 @@
         <div class="body">
           <h3 class="disp"><a href="https://fmo.qzz.io">FanaCumik</a></h3>
           <p class="need">for reading manga on a phone, without the ads</p>
-          <p class="desc">SvelteKit manga aggregator on Cloudflare Workers. It scrapes sources in real time, strips trackers and serves chapters with zero bloat.</p>
+          <p class="desc">SvelteKit manga aggregator on Cloudflare Workers. It scrapes sources in real time, strips trackers and serves clean chapter pages.</p>
           <p class="meta"><span class="st" data-stars="fana-cumik">★ 19</span><span>TypeScript</span><a class="go" href="https://fmo.qzz.io">Open app</a><a href="https://github.com/MasFana/fana-cumik">Source</a></p>
         </div>
       </article>
@@ -215,7 +231,7 @@
         <div class="body">
           <h3 class="disp"><a href="https://s.fana.my.id">ShortLink</a></h3>
           <p class="need">for links I keep pasting</p>
-          <p class="desc">Laravel app that creates, edits and tracks short URLs with click counts. It runs on s.fana.my.id.</p>
+          <p class="desc">Laravel app that creates, edits and tracks short URLs with per-link click counts and quick redirects.</p>
           <p class="meta"><span class="st" data-stars="laravel-shortlink">★ 1</span><span>PHP</span><a class="go" href="https://s.fana.my.id">Open app</a><a href="https://github.com/MasFana/laravel-shortlink">Source</a></p>
         </div>
       </article>
@@ -261,7 +277,7 @@
       <span class="mono">file 02</span>
       <h2 class="disp">Still on the bench</h2>
     </div>
-    <p class="sub">Tools and experiments with no homepage. The plates are real captures: committed screenshots where the repo has one, and shots of the program actually running where it does not.</p>
+    <p class="sub">Desktop utilities, terminal interfaces and ML experiments from GitHub. Every thumbnail is a real capture from the repository or running binary.</p>
 
     <ul class="bench">
       <li><a href="https://github.com/MasFana/pw-matrix-router">
@@ -332,16 +348,16 @@
       <span class="mono">file 04</span>
       <h2 class="disp">Also published</h2>
     </div>
-    <p class="sub">Three starters and examples that get starred more than my own apps do.</p>
-    <ul class="bench">
+    <p class="sub">Three starter templates and API examples that keep getting picked up from search.</p>
+    <ul class="pub-grid">
       <li><a href="https://github.com/MasFana/Github-Image-Bucket-API">
-        <span class="no">C.01</span><span class="pc" aria-hidden="true"></span><span class="name">Image Bucket API</span><span class="what">Express API that uploads, lists and deletes images kept in a GitHub repository.</span><span class="lang">Node.js <b class="st" data-stars="Github-Image-Bucket-API">★ 8</b></span>
+        <span class="no">C.01</span><span class="name">Image Bucket API</span><span class="what">Express API that uploads, lists and deletes images kept in a GitHub repository.</span><span class="lang">Node.js <b class="st" data-stars="Github-Image-Bucket-API">★ 8</b></span>
       </a></li>
       <li><a href="https://github.com/MasFana/Nativewind-Starter">
-        <span class="no">C.02</span><span class="pc" aria-hidden="true"></span><span class="name">NativeWind Starter</span><span class="what">Expo and NativeWind template for React Native apps styled with Tailwind classes.</span><span class="lang">React Native <b class="st" data-stars="Nativewind-Starter">★ 8</b></span>
+        <span class="no">C.02</span><span class="name">NativeWind Starter</span><span class="what">Expo and NativeWind template for React Native apps styled with Tailwind classes.</span><span class="lang">React Native <b class="st" data-stars="Nativewind-Starter">★ 8</b></span>
       </a></li>
       <li><a href="https://github.com/MasFana/masfana-mongodb-example-auth">
-        <span class="no">C.03</span><span class="pc" aria-hidden="true"></span><span class="name">MongoDB auth example</span><span class="what">Hono app with register, login, cookie sessions and a protected route, backed by MongoDB on Cloudflare Workers.</span><span class="lang">TypeScript <b class="st" data-stars="masfana-mongodb-example-auth">★ 8</b></span>
+        <span class="no">C.03</span><span class="name">MongoDB auth example</span><span class="what">Hono app with register, login, cookie sessions and a protected route, backed by MongoDB on Cloudflare Workers.</span><span class="lang">TypeScript <b class="st" data-stars="masfana-mongodb-example-auth">★ 8</b></span>
       </a></li>
     </ul>
   </section>
@@ -356,31 +372,9 @@
     </div>
     <div class="about">
       <div class="prose">
-        <p>I am Adrian Fathan Imama, a computer science student in Indonesia. I have started 98 repositories of my own since November 2023 and finished a few dozen of them, which is the ratio I am going with.</p>
-        <p>None of these came from a roadmap. Each one is a problem I ran into, an idea for what would fix it, and a program that does the fixing: a rent ledger for a boarding house, a fertilizer quota for the people handing it out, a manga reader that does not fight you with ads, a dictionary that works while you are still reading.</p>
-        <p>Go, Rust, Kotlin, TypeScript and Svelte carry the apps. Python carries the machine learning notebooks. SQLite or Postgres sits underneath. Every chip below links to a repository that uses it.</p>
-        <ul class="stack">
-          <li><a href="https://github.com/MasFana/AnonChat" title="Go, in MasFana/AnonChat" aria-label="Go, used in MasFana/AnonChat">Go</a></li>
-          <li><a href="https://github.com/MasFana/pw-matrix-router" title="Rust, in MasFana/pw-matrix-router" aria-label="Rust, used in MasFana/pw-matrix-router">Rust</a></li>
-          <li><a href="https://github.com/MasFana/FanaCumik-App" title="Kotlin, in MasFana/FanaCumik-App" aria-label="Kotlin, used in MasFana/FanaCumik-App">Kotlin</a></li>
-          <li><a href="https://github.com/MasFana/AnonChat" title="TypeScript, in MasFana/AnonChat" aria-label="TypeScript, used in MasFana/AnonChat">TypeScript</a></li>
-          <li><a href="https://github.com/MasFana/FanaRAG" title="Svelte, in MasFana/FanaRAG" aria-label="Svelte, used in MasFana/FanaRAG">Svelte</a></li>
-          <li><a href="https://github.com/MasFana/BaccoSense" title="Python, in MasFana/BaccoSense" aria-label="Python, used in MasFana/BaccoSense">Python</a></li>
-          <li><a href="https://github.com/MasFana/fana-mail" title="PostgreSQL, in MasFana/fana-mail" aria-label="PostgreSQL, used in MasFana/fana-mail">PostgreSQL</a></li>
-          <li><a href="https://github.com/MasFana/FanaCumik-App" title="SQLite, in MasFana/FanaCumik-App" aria-label="SQLite, used in MasFana/FanaCumik-App">SQLite</a></li>
-          <li><a href="https://github.com/MasFana/FanaCumik-API" title="Cloudflare Workers, in MasFana/FanaCumik-API" aria-label="Cloudflare Workers, used in MasFana/FanaCumik-API">Cloudflare Workers</a></li>
-          <li><a href="https://github.com/MasFana/BaccoSense" title="Laravel, in MasFana/BaccoSense" aria-label="Laravel, used in MasFana/BaccoSense">Laravel</a></li>
-          <li><a href="https://github.com/MasFana/Hybrid-CNN-VGG16-EfficientNetB0-dengan-CBAM" title="TensorFlow, in the chili leaf classifier" aria-label="TensorFlow, used in the chili leaf classifier">TensorFlow</a></li>
-          <li><a href="https://github.com/MasFana/FanaBabel" title="Tauri, in MasFana/FanaBabel" aria-label="Tauri, used in MasFana/FanaBabel">Tauri</a></li>
-          <li><a href="https://github.com/MasFana/AnonChat" title="Tailwind CSS, in MasFana/AnonChat" aria-label="Tailwind CSS, used in MasFana/AnonChat">Tailwind CSS</a></li>
-          <li><a href="https://github.com/MasFana/FanaRAG" title="SvelteKit, in MasFana/FanaRAG" aria-label="SvelteKit, used in MasFana/FanaRAG">SvelteKit</a></li>
-          <li><a href="https://github.com/MasFana/AnonChat" title="React, in MasFana/AnonChat" aria-label="React, used in MasFana/AnonChat">React</a></li>
-          <li><a href="https://github.com/MasFana/FanaCumik-API" title="Hono, in MasFana/FanaCumik-API" aria-label="Hono, used in MasFana/FanaCumik-API">Hono</a></li>
-          <li><a href="https://github.com/MasFana/SvelteKit-D1-Drizzle-Example" title="Cloudflare D1, in MasFana/SvelteKit-D1-Drizzle-Example" aria-label="Cloudflare D1, used in MasFana/SvelteKit-D1-Drizzle-Example">Cloudflare D1</a></li>
-          <li><a href="https://github.com/MasFana/Capstone" title="Docker, in MasFana/Capstone" aria-label="Docker, used in MasFana/Capstone">Docker</a></li>
-          <li><a href="https://github.com/MasFana/FanaCumik-App" title="Compose Multiplatform, in MasFana/FanaCumik-App" aria-label="Compose Multiplatform, used in MasFana/FanaCumik-App">Compose Multiplatform</a></li>
-          <li><a href="https://github.com/MasFana/FanaPod" title="Ratatui, in MasFana/FanaPod" aria-label="Ratatui, used in MasFana/FanaPod">Ratatui</a></li>
-        </ul>
+        <p>I am Adrian Fathan Imama, an Informatics student (IF 23) in Indonesia who goes by MasFana online. I opened this GitHub account in late 2023 and have started 98 repositories of my own since, keeping the ones that still solve something daily.</p>
+        <p>I work mostly from a Linux terminal with Podman containers, keyboard-driven TUI tools and low-memory Alpine or Cloudflare Workers boxes. My GitHub bio is "I Like Learning Something New OwO", which is still the pattern: learning a new language, runtime or neural-network paper by building with it end to end, alongside anime-inspired bots and class toys.</p>
+        <p>When I work out a topic for coursework or experiments, I write short study notes in Indonesian on <a href="https://fana.my.id">fana.my.id</a> covering web backends, mobile UI, computer vision and thesis ideas, and keep small browser utilities at <a href="https://tools.fana.my.id">tools.fana.my.id</a>.</p>
       </div>
       <aside class="card-note">
         <h3 class="disp">On the record</h3>
@@ -420,7 +414,7 @@
 
 <footer>
   <span>Adrian Fathan Imama · <time datetime="2026">2026</time></span>
-  <span>No trackers, no analytics, no third-party requests. Fonts and images come from this domain.</span>
+  <span>No trackers, no analytics. Only the GitHub API is called for live star counts; fonts and images stay on this domain.</span>
   <span class="sp"><a href="https://github.com/MasFana/masfana.github.io">Source of this page</a></span>
 </footer>
 
@@ -449,6 +443,17 @@
   });
   paint();
 
+  var marqueeBtn = document.querySelector('.marquee-toggle');
+  if (marqueeBtn) {
+    marqueeBtn.hidden = false;
+    marqueeBtn.addEventListener('click', function () {
+      var paused = root.hasAttribute('data-marquee-paused');
+      if (paused) { root.removeAttribute('data-marquee-paused'); }
+      else { root.setAttribute('data-marquee-paused', ''); }
+      marqueeBtn.setAttribute('aria-pressed', String(!paused));
+      marqueeBtn.textContent = paused ? 'Pause' : 'Play';
+    });
+  }
   var raf = 0;
   function progress() {
     raf = 0;

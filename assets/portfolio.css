@@ -12,12 +12,15 @@
    Panels: 2px ink frames and a hard vermilion offset shadow, the cut-paper
    look of a printed page, not a soft card. A faint halftone dot field sits
    under everything, the screentone on his own share plate.
-   Dials: ENERGY 3 / RHYTHM 3 / MOTION 2. Motion is a hover lift, a fade as a
-   plate arrives, and the crossfade that reprints the sheet when the theme
-   flips. The progress ruler is input-driven state and the sticky blur is a
-   paint cost, so neither is motion and neither is switched off.
+   Dials: ENERGY 3 / RHYTHM 3 / MOTION 2. Motion is a hover lift that levels each
+   card, a clip-path print reveal, a looping skill marquee under the portrait
+   with a WCAG 2.2.2 pause toggle, and the crossfade that reprints the sheet
+   when the theme flips. The progress ruler is input-driven state and the sticky
+   blur is a paint cost, so neither is switched off under reduced motion.
    Sizes: one token per level, --t-meta to --t-cover, so no role on the page can
    keep a private size and the ladder cannot drift again.
+   Asymmetry: deterministic per-card tilt (--tilt) and slight vertical nudge
+   give the catalogue a desk-pinned feel while leveling flat on hover/focus.
    The app plate is 4:5 because a phone app's screens are portrait, and that
    ratio also lands the card on the lead card's row height, so its panel carries
    no blank the way it did at 16:10. */
@@ -92,6 +95,7 @@ html { scroll-behavior: smooth; }
 
 body {
   margin: 0;
+  overflow-x: clip;
   font-family: var(--body);
   font-size: var(--t-body);
   line-height: 1.55;
@@ -206,7 +210,7 @@ section { padding-block: clamp(2.5rem, 9vw, 7rem); }
 @media (min-width: 900px) {
   .cover { grid-template-columns: 1.35fr .9fr; align-items: center; }
 }
-.slate {
+.cover-side { display: grid; gap: 1.5rem; min-width: 0; }
   display: inline-flex; align-items: center; gap: .6rem;
   color: var(--spot);
 }
@@ -248,14 +252,61 @@ section { padding-block: clamp(2.5rem, 9vw, 7rem); }
 .plate img {
   width: 100%; border: 3px solid var(--paper);
   box-shadow: 10px 10px 0 0 var(--spot);
+  transform: rotate(.8deg);
+  transition: transform .22s ease, box-shadow .22s ease;
 }
+.plate:hover img { transform: rotate(0deg); box-shadow: 12px 12px 0 0 var(--spot); }
 .plate figcaption {
   margin-top: 1rem; font: 500 var(--t-meta) var(--mono); letter-spacing: .1em;
   text-transform: uppercase; color: var(--on-ink-muted);
 }
 @media (max-width: 899px) {
   .plate .ruler { display: none; }
-  .plate img { box-shadow: 7px 7px 0 0 var(--spot); }
+  .plate img { box-shadow: 7px 7px 0 0 var(--spot); transform: rotate(.45deg); }
+}
+
+/* skill marquee under the author plate: accessible infinite ticker + pause button */
+.skill-band { border-top: 2px solid var(--paper); border-bottom: 1px solid var(--hair); padding: .55rem 0 .7rem; min-width: 0; }
+.skill-head { display: flex; align-items: center; justify-content: space-between; gap: .8rem; margin-bottom: .45rem; }
+.skill-head .mono { color: var(--spot); }
+.marquee-toggle {
+  border: 1px solid var(--hair); background: none; color: var(--paper);
+  font: 500 var(--t-meta) var(--mono); letter-spacing: .12em; text-transform: uppercase;
+  padding: .35rem .75rem; min-height: 44px; min-width: 44px; border-radius: 2px;
+}
+.marquee-toggle:hover { border-color: var(--spot); color: var(--spot); }
+.skill-viewport {
+  display: flex; overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+}
+.skill-track {
+  display: flex; align-items: center; gap: .5rem; margin: 0; padding: .2rem .5rem .2rem 0;
+  list-style: none; flex-shrink: 0; width: max-content;
+  animation: skill-marquee 42s linear infinite;
+}
+.skill-track li {
+  font: 500 var(--t-meta) var(--mono); letter-spacing: .08em; text-transform: uppercase;
+  border: 1px solid var(--hair); background: var(--panel); color: var(--paper);
+  padding: .36rem .62rem; border-radius: 2px; white-space: nowrap;
+  transform: rotate(var(--bt, 0deg));
+  transition: border-color .16s ease, transform .16s ease;
+}
+.skill-track li:nth-child(4n+1) { --bt: -.9deg; border-color: color-mix(in srgb, var(--spot) 55%, var(--hair)); }
+.skill-track li:nth-child(4n+2) { --bt: .75deg; }
+.skill-track li:nth-child(4n+3) { --bt: -.55deg; }
+.skill-track li:nth-child(4n) { --bt: .6deg; }
+.skill-track li:hover { border-color: var(--spot); transform: rotate(0deg) translateY(-1px); }
+.skill-viewport:hover .skill-track,
+.skill-viewport:focus-within .skill-track,
+html[data-marquee-paused] .skill-track { animation-play-state: paused; }
+@keyframes skill-marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-100%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skill-viewport { overflow: visible; mask-image: none; }
+  .skill-track { animation: none; width: auto; flex-wrap: wrap; padding-right: 0; }
+  .skill-track--dupe, .marquee-toggle { display: none; }
 }
 
 /* ---- section heads ---- */
@@ -280,12 +331,30 @@ section { padding-block: clamp(2.5rem, 9vw, 7rem); }
   background: var(--panel);
   border: 2px solid var(--paper);
   text-decoration: none; color: inherit;
+  transform: translateY(var(--nudge, 0px)) rotate(var(--tilt, 0deg));
   transition: transform .18s ease, box-shadow .18s ease;
 }
-.ep:hover, .ep:focus-visible { transform: translate(-3px, -3px); box-shadow: 6px 6px 0 0 var(--spot); }
+.ep:nth-child(1)  { --tilt: -.4deg; --nudge: 0px; }
+.ep:nth-child(2)  { --tilt: .85deg; --nudge: 6px; }
+.ep:nth-child(3)  { --tilt: .6deg; --nudge: 0px; }
+.ep:nth-child(4)  { --tilt: -.75deg; --nudge: 10px; }
+.ep:nth-child(5)  { --tilt: -.7deg; --nudge: 0px; }
+.ep:nth-child(6)  { --tilt: .65deg; --nudge: 10px; }
+.ep:nth-child(7)  { --tilt: -.5deg; --nudge: 3px; }
+.ep:nth-child(8)  { --tilt: .8deg; --nudge: 0px; }
+.ep:nth-child(9)  { --tilt: -.65deg; --nudge: 8px; }
+.ep:nth-child(10) { --tilt: .55deg; --nudge: 2px; }
+@media (max-width: 759px) {
+  .ep { --nudge: 0px; transform: rotate(calc(var(--tilt, 0deg) * .5)); }
+}
+.ep:hover, .ep:focus-visible {
+  transform: translate(-4px, calc(var(--nudge, 0px) - 4px)) rotate(0deg);
+  box-shadow: 7px 7px 0 0 var(--spot);
+  z-index: 3;
+}
 @media (prefers-reduced-motion: reduce) {
-  .ep, .ep:hover, .ep:focus-visible { transition: none; transform: none; }
-  .ep:hover, .ep:focus-visible { outline: 3px solid var(--spot); }
+  .ep { transition: none; --nudge: 0px; transform: none; }
+  .ep:hover, .ep:focus-visible { transform: none; box-shadow: 7px 7px 0 0 var(--spot); outline: 3px solid var(--spot); }
 }
 
 .ep .shot {
@@ -301,11 +370,15 @@ section { padding-block: clamp(2.5rem, 9vw, 7rem); }
   background-size: 5px 5px; opacity: .12; mix-blend-mode: multiply;
 }
 .ep .no {
-  position: absolute; top: 0; left: 0; z-index: 2;
+  position: absolute; top: .55rem; left: .55rem; z-index: 2;
   background: var(--spot); color: var(--spot-ink);
+  border: 2px solid var(--paper);
+  box-shadow: 3px 3px 0 0 var(--ink);
   font: 700 var(--t-meta) var(--mono); letter-spacing: .14em;
-  padding: .35rem .6rem;
+  padding: .3rem .55rem;
+  transform: rotate(-2deg);
 }
+.ep:nth-child(even) .no { transform: rotate(1.6deg); }
 .ep .body { padding: 1rem 1.1rem 1.2rem; display: flex; flex-direction: column; gap: .55rem; flex: 1; }
 .ep h3 { font-size: var(--t-item); }
 .ep.lead h3 { font-size: var(--t-lead); }
@@ -339,28 +412,55 @@ section { padding-block: clamp(2.5rem, 9vw, 7rem); }
 .strip { display: grid; gap: 1rem; margin-top: 2rem; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
 /* eight demo tiles one per row is a 2907px scroll on a phone; two up, half the height */
 @media (max-width: 759px) { .strip { grid-template-columns: repeat(2, 1fr); gap: .6rem; } }
-.demo { border: 2px solid var(--paper); text-decoration: none; color: inherit; background: var(--panel); transition: transform .18s ease, box-shadow .18s ease; }
+.demo {
+  border: 2px solid var(--paper); text-decoration: none; color: inherit; background: var(--panel);
+  transform: rotate(var(--tilt, 0deg));
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.demo:nth-child(4n+1) { --tilt: -.85deg; }
+.demo:nth-child(4n+2) { --tilt: .65deg; }
+.demo:nth-child(4n+3) { --tilt: -.55deg; }
+.demo:nth-child(4n)   { --tilt: .85deg; }
 .demo img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-bottom: 2px solid var(--paper); }
 .demo span { display: block; padding: .7rem .8rem; font: 600 var(--t-deck) var(--display); text-transform: uppercase; letter-spacing: .04em; }
-.demo:hover { box-shadow: 5px 5px 0 0 var(--spot); transform: translate(-2px, -2px); }
-.demo:hover small { color: var(--spot); }
+.demo:hover, .demo:focus-visible { box-shadow: 5px 5px 0 0 var(--spot); transform: translate(-3px, -3px) rotate(0deg); z-index: 2; }
+.demo:hover small, .demo:focus-visible small { color: var(--spot); }
 .demo small { display: block; font: 500 var(--t-body)/1.45 var(--mono); letter-spacing: .04em; color: var(--on-ink-muted); text-transform: none; }
+
+/* ---- published ledger (three horizontal specimen cells, distinct from bench rows) ---- */
+.pub-grid { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; gap: 1rem; }
+@media (min-width: 820px) { .pub-grid { grid-template-columns: repeat(3, 1fr); } }
+.pub-grid a {
+  display: flex; flex-direction: column; gap: .55rem; height: 100%;
+  border: 2px solid var(--paper); background: var(--panel); padding: 1.1rem 1.15rem;
+  text-decoration: none; color: inherit;
+  transform: rotate(var(--tilt, 0deg));
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.pub-grid li:nth-child(1) a { --tilt: -.65deg; }
+.pub-grid li:nth-child(2) a { --tilt: .55deg; }
+.pub-grid li:nth-child(3) a { --tilt: -.5deg; }
+.pub-grid a:hover, .pub-grid a:focus-visible { transform: translate(-3px, -3px) rotate(0deg); box-shadow: 6px 6px 0 0 var(--spot); }
+.pub-grid .no { font: 700 var(--t-meta) var(--mono); color: var(--spot); letter-spacing: .12em; }
+.pub-grid .name { font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: var(--t-item); }
+.pub-grid .what { color: var(--on-ink-muted); font-size: var(--t-body); }
+.pub-grid .lang {
+  margin-top: auto; padding-top: .6rem; border-top: 1px solid var(--hair);
+  display: flex; justify-content: space-between; gap: .5rem;
+  font: 500 var(--t-meta) var(--mono); text-transform: uppercase; letter-spacing: .1em; color: var(--on-ink-muted);
+}
+.pub-grid .st { color: var(--spot); }
 
 /* ---- about ---- */
 .about { display: grid; gap: clamp(1.5rem, 4vw, 3.5rem); }
-@media (min-width: 900px) { .about { grid-template-columns: 1.2fr .8fr; } }
+@media (min-width: 900px) { .about { grid-template-columns: 1.2fr .8fr; align-items: start; } }
 .prose p { margin: 0 0 1rem; max-width: 62ch; font-size: var(--t-body); }
 .prose a { color: var(--spot); text-underline-offset: 3px; }
-.stack { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .45rem; }
-.stack li { font: 500 var(--t-meta) var(--mono); letter-spacing: .1em; text-transform: uppercase; }
-.stack a {
-  display: inline-block; border: 1px solid var(--hair); padding: .5rem .6rem;
-  border-radius: 2px; color: var(--on-ink-muted); text-decoration: none;
-}
-.stack a:hover, .stack a:focus-visible { border-color: var(--spot); color: var(--spot); }
 .card-note {
   border: 2px solid var(--paper); padding: 1.2rem 1.3rem; background: var(--panel);
+  transform: rotate(-.6deg); transition: transform .2s ease, box-shadow .2s ease;
 }
+.card-note:hover, .card-note:focus-within { transform: rotate(0deg); box-shadow: 6px 6px 0 0 var(--spot); }
 .card-note h3 { font-size: var(--t-item); margin-bottom: .7rem; }
 .card-note dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: .35rem 1rem; align-items: baseline; }
 .card-note dt { font: 500 var(--t-meta) var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--on-ink-muted); }
@@ -423,22 +523,25 @@ footer .sp { margin-left: auto; }
 .bench img {
   width: 88px; height: 56px; object-fit: cover;
   border: 2px solid var(--paper); align-self: center;
+  transition: transform .18s ease, box-shadow .18s ease;
 }
+.bench a:hover img, .bench a:focus-visible img { transform: scale(1.1) rotate(-2deg); box-shadow: 4px 4px 0 0 var(--spot); }
 @media (min-width: 700px) {
   .bench a { grid-template-columns: 5.5rem 88px 13rem 1fr auto; }
 }
 .bench .pc { display: block; width: 88px; }
 .bench .st { font: 500 var(--t-meta) var(--mono); color: var(--spot); letter-spacing: .1em; }
 
-/* reveal: guides the eye down a long catalogue; off when reduced motion is set.
-   The fade is an animation, not a transition: a transition declared here would win
-   the shorthand over .ep's own one (same specificity, later in the file) and stall
-   the card hover lift at .5s while the box-shadow snaps. */
+/* reveal: printed-proof clip-path reveal; never animates transform so card tilts
+   and hover lift transition stay untouched, and clip-path reverts to none on settle */
 @media (prefers-reduced-motion: no-preference) {
-  [data-reveal] { opacity: 0; }
-  [data-reveal].in { opacity: 1; animation: reveal-fade .5s ease; }
+  [data-reveal] { opacity: 0; clip-path: inset(0 0 14px 0); }
+  [data-reveal].in { opacity: 1; clip-path: none; animation: reveal-print .42s cubic-bezier(.22, 1, .36, 1); }
 }
-@keyframes reveal-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes reveal-print {
+  from { opacity: 0; clip-path: inset(0 0 16px 0); }
+  to   { opacity: 1; clip-path: inset(0 0 0 0); }
+}
 
 /* placeholder panel for a repo with no real shot yet */
 .ep .shot.ph {
@@ -457,9 +560,9 @@ footer .sp { margin-left: auto; }
 .ep .shot img { transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
 .ep:hover .shot img, .ep:focus-within .shot img { transform: scale(1.045); }
 @media (prefers-reduced-motion: reduce) {
-  .ep .shot img { transition: none; }
-  .ep:hover .shot img, .ep:focus-within .shot img { transform: none; }
-  .demo, .demo:hover { transition: none; transform: none; box-shadow: none; }
+  .ep .shot img, .plate img, .bench img, .pub-grid a, .card-note { transition: none; transform: none; }
+  .ep:hover .shot img, .ep:focus-within .shot img, .plate:hover img, .bench a:hover img, .bench a:focus-visible img, .pub-grid a:hover, .pub-grid a:focus-visible, .card-note:hover, .card-note:focus-within { transform: none; }
+  .demo, .demo:hover, .demo:focus-visible { transition: none; transform: none; box-shadow: none; }
 }
 
 /* the masthead says which file you are reading */
