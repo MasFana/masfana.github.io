@@ -1,17 +1,62 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://masfana.github.io/</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://masfana.github.io/assets/og.png</image:loc>
+      <image:title>Adrian Fathan Imama (MasFana) portfolio preview</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://masfana.github.io/assets/fana.webp</image:loc>
+      <image:title>Adrian Fathan Imama (MasFana) portrait</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://masfana.github.io/assets/projects/fana-cumik.webp</image:loc>
+      <image:title>FanaCumik web comic reader screenshot</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://masfana.github.io/assets/projects/fanacumik-app.webp</image:loc>
+      <image:title>FanaCumik Android app screenshot</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://masfana.github.io/assets/projects/sveltemark.webp</image:loc>
+      <image:title>Sveltemark markdown editor screenshot</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://masfana.github.io/assets/projects/buku-kost.webp</image:loc>
+      <image:title>BukuKost boarding house manager screenshot</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://masfana.github.io/assets/projects/uangku.webp</image:loc>
+      <image:title>Uangku personal finance tracker screenshot</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://masfana.github.io/assets/projects/anonchat.webp</image:loc>
+      <image:title>AnonChat real-time anonymous chat screenshot</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://masfana.github.io/assets/projects/laravel-shortlink.webp</image:loc>
+      <image:title>Laravel Shortlink URL shortener screenshot</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://masfana.github.io/assets/projects/if-tabrak.webp</image:loc>
+      <image:title>IF-Tabrak informatics portal screenshot</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://masfana.github.io/assets/projects/fanagacha.webp</image:loc>
+      <image:title>FanaGacha gacha simulator screenshot</image:title>
+    </image:image>
   </url>
-  <url><loc>https://masfana.github.io/cpp/</loc><lastmod>2026-12-06</lastmod><priority>0.6</priority></url>
-  <url><loc>https://masfana.github.io/iot/</loc><lastmod>2026-12-06</lastmod><priority>0.6</priority></url>
-  <url><loc>https://masfana.github.io/quest/</loc><lastmod>2026-12-06</lastmod><priority>0.6</priority></url>
-  <url><loc>https://masfana.github.io/ranggarelay/</loc><lastmod>2026-12-06</lastmod><priority>0.6</priority></url>
-  <url><loc>https://masfana.github.io/tfjscolor/</loc><lastmod>2026-12-06</lastmod><priority>0.6</priority></url>
-  <url><loc>https://masfana.github.io/trie/</loc><lastmod>2026-12-06</lastmod><priority>0.6</priority></url>
-  <url><loc>https://masfana.github.io/vcpp/</loc><lastmod>2026-12-06</lastmod><priority>0.6</priority></url>
-  <url><loc>https://masfana.github.io/indexmenucpp/</loc><lastmod>2026-12-06</lastmod><priority>0.6</priority></url>
+  <url><loc>https://masfana.github.io/cpp/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://masfana.github.io/iot/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://masfana.github.io/quest/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://masfana.github.io/ranggarelay/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://masfana.github.io/tfjscolor/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://masfana.github.io/trie/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://masfana.github.io/vcpp/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://masfana.github.io/indexmenucpp/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
 </urlset>
